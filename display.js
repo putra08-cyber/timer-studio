@@ -15,11 +15,11 @@ function readTheme(){try{return JSON.parse(localStorage.getItem(themeKey)||"{}")
 applyTheme(readTheme());
 const fullBtn=$("fullscreenToggle");
 function syncFullscreen(){fullBtn.textContent=document.fullscreenElement?"⤢ Keluar layar penuh":"⛶ Layar penuh"}
-fullBtn.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector(".stage").requestFullscreen()}catch(e){console.warn("Fullscreen unavailable",e)}});
+window.toggleDisplayFullscreen=async function(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector(".stage").requestFullscreen()}catch(e){console.warn("Fullscreen unavailable",e)}};
 document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
 document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="f"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=="INPUT"&&e.target.tagName!=="SELECT"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();fullBtn.click()}});
-$("themeToggle").addEventListener("click",()=>{$("themePanel").hidden=!$("themePanel").hidden});
-$("saveTheme").addEventListener("click",()=>{const t={theme:$("themeSelect").value,size:$("sizeSelect").value,timerFont:$("timerFontSelect").value,headingFont:$("headingFontSelect").value,timerColor:$("timerColorPalette").dataset.selected||document.querySelector(".stage").dataset.timerColor||"#f7c66a",headingColor:$("headingColorPalette").dataset.selected||document.querySelector(".stage").dataset.headingColor||"#f3f4f6",progress:$("progressToggle").checked,warn5:$("warn5").checked,warn1:$("warn1").checked,warn10:$("warn10").checked,sound:$("soundToggle").checked,finishSound:$("finishSound").checked};localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("themePanel").hidden=true});
+window.toggleThemePanel=function(){$("themePanel").hidden=!$("themePanel").hidden};
+window.applyDisplaySettings=function(){const t={theme:$("themeSelect").value,size:$("sizeSelect").value,timerFont:$("timerFontSelect").value,headingFont:$("headingFontSelect").value,timerColor:$("timerColorPalette").dataset.selected||document.querySelector(".stage").dataset.timerColor||"#f7c66a",headingColor:$("headingColorPalette").dataset.selected||document.querySelector(".stage").dataset.headingColor||"#f3f4f6",progress:$("progressToggle").checked,warn5:$("warn5").checked,warn1:$("warn1").checked,warn10:$("warn10").checked,sound:$("soundToggle").checked,finishSound:$("finishSound").checked};localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("themePanel").hidden=true};
 window.addEventListener("storage",e=>{if(e.key===themeKey)applyTheme(readTheme())});
 
 function fromRow(r){return{id:r.id,name:r.name,duration:Math.round(r.duration_seconds/60),remaining:r.remaining_seconds,status:r.status,endsAt:r.ends_at?new Date(r.ends_at).getTime():null,color:r.color||"mint-bg"}}
