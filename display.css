@@ -7,3 +7,17 @@
 .stage[data-warning="1"] #clock{color:#ff9b70}
 .stage[data-warning="10"] #clock{color:#ff647c;animation:warningPulse 1s ease-in-out infinite alternate}
 @keyframes warningPulse{from{opacity:1}to{opacity:.58}}
+
+/* Immersive fullscreen: expand timer card and scale the clock to the viewport. */
+.stage:fullscreen{width:100vw;height:100vh;height:100dvh;min-height:0;padding:clamp(12px,2.2vh,28px) clamp(16px,2.5vw,40px);background:#000;display:flex;flex-direction:column;overflow:hidden}
+.stage:fullscreen header{flex:0 0 auto}
+.stage:fullscreen .timer{width:100%;max-width:none;flex:1 1 auto;min-height:0;margin:clamp(10px,2vh,24px) auto;padding:clamp(18px,3vh,44px) clamp(20px,4vw,64px);border-radius:clamp(12px,1.5vw,24px);display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.stage:fullscreen .caption{font-size:clamp(11px,1.3vw,18px);letter-spacing:clamp(2px,.35vw,5px)}
+.stage:fullscreen h1{font-size:clamp(28px,4.2vw,64px);margin:clamp(10px,2.2vh,28px) 0}
+.stage:fullscreen #clock{font-size:clamp(140px,32vw,48vh);font-size:clamp(140px,32vw,48dvh);line-height:.98;letter-spacing:-.08em;margin:clamp(8px,2vh,24px) 0 clamp(18px,4vh,48px);white-space:nowrap}
+.stage:fullscreen .track{height:clamp(5px,.8vh,10px);flex:0 0 auto}
+.stage:fullscreen .bottom{font-size:clamp(10px,1.1vw,15px);margin-top:clamp(10px,1.8vh,22px)}
+.stage:fullscreen footer{flex:0 0 auto;padding:clamp(8px,1.5vh,18px);font-size:clamp(9px,.9vw,12px)}
+.stage:fullscreen[data-size="large"] #clock{font-size:clamp(160px,38vw,54dvh)}
+.stage:fullscreen[data-size="huge"] #clock{font-size:clamp(180px,44vw,60dvh)}
+@media(max-width:700px){.stage:fullscreen{padding:10px}.stage:fullscreen .timer{padding:16px 12px}.stage:fullscreen #clock{font-size:clamp(100px,30vw,42dvh);letter-spacing:-.07em}.stage:fullscreen[data-size="large"] #clock{font-size:clamp(120px,34vw,46dvh)}.stage:fullscreen[data-size="huge"] #clock{font-size:clamp(140px,38vw,50dvh)}}
