@@ -21,3 +21,17 @@
 .stage:fullscreen[data-size="large"] #clock{font-size:clamp(160px,38vw,54dvh)}
 .stage:fullscreen[data-size="huge"] #clock{font-size:clamp(180px,44vw,60dvh)}
 @media(max-width:700px){.stage:fullscreen{padding:10px}.stage:fullscreen .timer{padding:16px 12px}.stage:fullscreen #clock{font-size:clamp(100px,30vw,42dvh);letter-spacing:-.07em}.stage:fullscreen[data-size="large"] #clock{font-size:clamp(120px,34vw,46dvh)}.stage:fullscreen[data-size="huge"] #clock{font-size:clamp(140px,38vw,50dvh)}}
+
+/* Display font choices */
+.stage[data-timer-font="dm-mono"] #clock{font-family:"DM Mono",monospace}
+.stage[data-timer-font="roboto-mono"] #clock{font-family:"Roboto Mono",monospace}
+.stage[data-timer-font="orbitron"] #clock{font-family:"Orbitron",sans-serif;letter-spacing:-.045em}
+.stage[data-timer-font="inter"] #clock{font-family:Inter,sans-serif;letter-spacing:-.055em}
+.stage[data-timer-font="manrope"] #clock{font-family:Manrope,sans-serif;letter-spacing:-.055em}
+.stage[data-timer-font="oswald"] #clock{font-family:Oswald,sans-serif;letter-spacing:-.035em}
+.stage[data-heading-font="manrope"] #name{font-family:Manrope,sans-serif}
+.stage[data-heading-font="inter"] #name{font-family:Inter,sans-serif}
+.stage[data-heading-font="oswald"] #name{font-family:Oswald,sans-serif}
+.stage[data-heading-font="orbitron"] #name{font-family:Orbitron,sans-serif}
+.stage[data-heading-font="dm-mono"] #name{font-family:"DM Mono",monospace}
+.stage[data-heading-font="roboto-mono"] #name{font-family:"Roboto Mono",monospace}
