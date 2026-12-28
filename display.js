@@ -28,19 +28,14 @@ $("name").textContent=room.name;$("clock").textContent=fmt(left);$("duration").t
 $("state").textContent=room.status==="running"?"TIMER BERJALAN":room.status==="paused"?"TIMER DIJEDA":room.status==="finished"||left===0?"WAKTU HABIS":"MENUNGGU TIMER DIMULAI";
 $("progress").style.width=Math.min(100,Math.max(0,left/(room.duration*60)*100))+"%"}
 loadLocal();finishPlayed=room?.status==="finished";paint();
-if(window.supabase?.createClient){
+const token=new URLSearchParams(location.search).get("token");
+if(token&&window.supabase?.createClient){
 client=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
-client.auth.getSession().then(async({data})=>{
-if(!data.session)return;
-const {data:row,error}=await client.from("timer_rooms").select("*").eq("id",id).maybeSingle();
-if(!error&&row){room=fromRow(row);paint()}
-channel=client.channel("display-room-"+id).on("postgres_changes",{event:"*",schema:"public",table:"timer_rooms",filter:"id=eq."+id},payload=>{
-if(payload.eventType==="DELETE"){room=null;paint();return}
-if(payload.new){room=fromRow(payload.new);paint()}
-}).subscribe();
-}).catch(()=>{});
+async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(!error&&data?.length){room=fromRow(data[0]);paint()}else if(!room){room=null;paint()}}
+refreshPublic().catch(()=>{});
+setInterval(()=>refreshPublic().catch(()=>{}),1000);
 }
-setInterval(()=>{loadLocal();paint()},250);
+setInterval(()=>{if(!token){loadLocal();paint()}},250);
 window.addEventListener("storage",()=>{loadLocal();paint()});
 window.addEventListener("beforeunload",()=>{if(client&&channel)client.removeChannel(channel)});
 })();
