@@ -87,3 +87,10 @@
 .palette-swatch{width:25px;height:25px;border:1px solid #ffffff45;border-radius:5px;cursor:pointer;padding:0}
 .palette-swatch:hover{outline:2px solid #9be7d2;outline-offset:1px}
 
+
+/* Ensure display settings toggle and panel remain above timer/card layers */
+.stage header{position:relative;z-index:40}
+.stage .display-tools{position:relative;z-index:41}
+.stage #themeToggle,.stage #fullscreenToggle{position:relative;z-index:42;pointer-events:auto}
+.stage .theme-panel{z-index:50;pointer-events:auto}
+.stage .timer{position:relative;z-index:1}
