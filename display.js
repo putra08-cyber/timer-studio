@@ -1,5 +1,5 @@
 (()=>{
-const id=new URLSearchParams(location.search).get("room"),$=s=>document.getElementById(s);
+const params=new URLSearchParams(location.search),id=params.get("room"),token=params.get("token"),$=s=>document.getElementById(s);
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
 let room,channel,client;
 const themeKey="timerstudio.display.theme."+id;
@@ -27,8 +27,7 @@ const left=room.status==="running"?Math.max(0,Math.ceil(((typeof room.endsAt==="
 $("name").textContent=room.name;$("clock").textContent=fmt(left);$("duration").textContent=fmt(room.duration*60)+" DURASI";
 $("state").textContent=room.status==="running"?"TIMER BERJALAN":room.status==="paused"?"TIMER DIJEDA":room.status==="finished"||left===0?"WAKTU HABIS":"MENUNGGU TIMER DIMULAI";
 $("progress").style.width=Math.min(100,Math.max(0,left/(room.duration*60)*100))+"%"}
-loadLocal();finishPlayed=room?.status==="finished";paint();
-const token=new URLSearchParams(location.search).get("token");
+if(!token)loadLocal();finishPlayed=room?.status==="finished";paint();
 if(token&&window.supabase?.createClient){
 client=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
 async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(!error&&data?.length){room=fromRow(data[0]);paint()}else if(!room){room=null;paint()}}
