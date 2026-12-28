@@ -3,8 +3,9 @@ const id=new URLSearchParams(location.search).get("room"),$=s=>document.getEleme
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
 let room,channel,client;
 const themeKey="timerstudio.display.theme."+id;
-function applyTheme(t){const stage=document.querySelector(".stage");if(!stage)return;stage.dataset.theme=t.theme||"midnight";stage.dataset.size=t.size||"normal";stage.dataset.progress=t.progress===false?"off":"on";$("themeSelect").value=stage.dataset.theme;$("sizeSelect").value=stage.dataset.size;$("progressToggle").checked=stage.dataset.progress!=="off";$("warn5").checked=t.warn5!==false;$("warn1").checked=t.warn1!==false;$("warn10").checked=t.warn10!==false;$("soundToggle").checked=t.sound!==false}
-let warned=new Set(),audioCtx;function beep(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=880;gain.gain.value=.07;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.22)}catch(e){console.warn("Audio warning unavailable",e)}}
+function applyTheme(t){const stage=document.querySelector(".stage");if(!stage)return;stage.dataset.theme=t.theme||"midnight";stage.dataset.size=t.size||"normal";stage.dataset.progress=t.progress===false?"off":"on";$("themeSelect").value=stage.dataset.theme;$("sizeSelect").value=stage.dataset.size;$("progressToggle").checked=stage.dataset.progress!=="off";$("warn5").checked=t.warn5!==false;$("warn1").checked=t.warn1!==false;$("warn10").checked=t.warn10!==false;$("soundToggle").checked=t.sound!==false;$("finishSound").checked=t.finishSound!==false}
+let warned=new Set(),audioCtx,finishPlayed=false;function beep(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=880;gain.gain.value=.07;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.22)}catch(e){console.warn("Audio warning unavailable",e)}}
+function finishChime(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();[880,660,880].forEach((freq,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),start=audioCtx.currentTime+i*.24;osc.type="sine";osc.frequency.value=freq;gain.gain.value=.075;osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+.18)})}catch(e){console.warn("Finish audio unavailable",e)}}
 function checkWarnings(left){if(!room||room.status!=="running")return;const opts=readTheme(),thresholds=[["5",300,opts.warn5!==false],["1",60,opts.warn1!==false],["10",10,opts.warn10!==false]];let active="";for(const [key,seconds,enabled] of thresholds){if(enabled&&left<=seconds&&left>0){active=key;if(!warned.has(key)){warned.add(key);if(opts.sound!==false)beep()}break}}document.querySelector(".stage").dataset.warning=active;}
 
 function readTheme(){try{return JSON.parse(localStorage.getItem(themeKey)||"{}")}catch{return{}}}
@@ -15,17 +16,18 @@ fullBtn.addEventListener("click",async()=>{try{if(document.fullscreenElement)awa
 document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
 document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="f"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=="INPUT"&&e.target.tagName!=="SELECT"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();fullBtn.click()}});
 $("themeToggle").addEventListener("click",()=>{$("themePanel").hidden=!$("themePanel").hidden});
-$("saveTheme").addEventListener("click",()=>{const t={theme:$("themeSelect").value,size:$("sizeSelect").value,progress:$("progressToggle").checked,warn5:$("warn5").checked,warn1:$("warn1").checked,warn10:$("warn10").checked,sound:$("soundToggle").checked};localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("themePanel").hidden=true});
+$("saveTheme").addEventListener("click",()=>{const t={theme:$("themeSelect").value,size:$("sizeSelect").value,progress:$("progressToggle").checked,warn5:$("warn5").checked,warn1:$("warn1").checked,warn10:$("warn10").checked,sound:$("soundToggle").checked,finishSound:$("finishSound").checked};localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("themePanel").hidden=true});
 window.addEventListener("storage",e=>{if(e.key===themeKey)applyTheme(readTheme())});
 
 function fromRow(r){return{id:r.id,name:r.name,duration:Math.round(r.duration_seconds/60),remaining:r.remaining_seconds,status:r.status,endsAt:r.ends_at?new Date(r.ends_at).getTime():null,color:r.color||"mint-bg"}}
 function loadLocal(){for(const k of Object.keys(localStorage).filter(k=>k.startsWith("timerstudio.rooms."))){try{const r=JSON.parse(localStorage.getItem(k)||"[]").find(x=>x.id===id);if(r){room=r;return true}}catch{}}return false}
 function paint(){if(!room){$("name").textContent="Ruang timer tidak ditemukan";$("clock").textContent="--:--";$("state").textContent="Silakan buka display dari dashboard";return}
+if(room.status==="running")finishPlayed=false;else if(room.status==="finished"&&!finishPlayed){finishPlayed=true;if(readTheme().finishSound!==false)finishChime()}
 const left=room.status==="running"?Math.max(0,Math.ceil(((typeof room.endsAt==="number"?room.endsAt:new Date(room.endsAt).getTime())-Date.now())/1000)):Math.max(0,room.remaining);checkWarnings(left);
 $("name").textContent=room.name;$("clock").textContent=fmt(left);$("duration").textContent=fmt(room.duration*60)+" DURASI";
 $("state").textContent=room.status==="running"?"TIMER BERJALAN":room.status==="paused"?"TIMER DIJEDA":room.status==="finished"||left===0?"WAKTU HABIS":"MENUNGGU TIMER DIMULAI";
 $("progress").style.width=Math.min(100,Math.max(0,left/(room.duration*60)*100))+"%"}
-loadLocal();paint();
+loadLocal();finishPlayed=room?.status==="finished";paint();
 if(window.supabase?.createClient){
 client=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
 client.auth.getSession().then(async({data})=>{
