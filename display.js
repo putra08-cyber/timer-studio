@@ -7,6 +7,25 @@ function applyTheme(t){const stage=document.querySelector(".stage");if(!stage)re
 const FONT_COLORS=["#ffffff","#f3f4f6","#d1d5db","#9ca3af","#6b7280","#374151","#111827","#000000","#ff6b6b","#ef4444","#c026d3","#a855f7","#7c3aed","#6366f1","#3b82f6","#0ea5e9","#06b6d4","#14b8a6","#10b981","#22c55e","#84cc16","#eab308","#f59e0b","#f97316","#fb7185","#f7c66a","#c7a15b","#9be7d2","#a5b4fc","#67e8f9"];
 function setupPalettes(){for(const kind of ["timer","heading"]){const panel=$(kind+"ColorPalette"),trigger=$(kind+"ColorTrigger"),preview=$(kind+"ColorPreview");panel.innerHTML=FONT_COLORS.map(c=>'<button type="button" class="palette-swatch" data-color="'+c+'" title="'+c+'" aria-label="'+c+'" style="background:'+c+'"></button>').join("");trigger.addEventListener("click",()=>{panel.hidden=!panel.hidden;document.querySelectorAll(".color-palette").forEach(p=>{if(p!==panel)p.hidden=true})});panel.addEventListener("click",e=>{const b=e.target.closest("[data-color]");if(!b)return;preview.style.background=b.dataset.color;panel.dataset.selected=b.dataset.color;panel.hidden=true});}}
 setupPalettes();
+// Delegated capture handlers for primary display controls; prevent overlay or
+// stale direct listeners from swallowing these clicks.
+document.addEventListener("click",function(e){
+ const target=e.target.closest("#fullscreenToggle,#saveTheme");
+ if(!target)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(target.id==="fullscreenToggle"){
+   const stage=document.querySelector(".stage");
+   try{if(document.fullscreenElement){document.exitFullscreen().catch(err=>console.warn(err));}else{const request=stage.requestFullscreen();if(request&&request.catch)request.catch(err=>console.warn("Fullscreen unavailable",err));}}
+   catch(err){console.warn("Fullscreen unavailable",err)}
+   return;
+ }
+ try{
+   const stage=document.querySelector(".stage");
+   const t={theme:$("#themeSelect").value,size:$("#sizeSelect").value,timerFont:$("#timerFontSelect").value,headingFont:$("#headingFontSelect").value,timerColor:$("#timerColorPalette").dataset.selected||stage.dataset.timerColor||"#f7c66a",headingColor:$("#headingColorPalette").dataset.selected||stage.dataset.headingColor||"#f3f4f6",progress:$("#progressToggle").checked,warn5:$("#warn5").checked,warn1:$("#warn1").checked,warn10:$("#warn10").checked,sound:$("#soundToggle").checked,finishSound:$("#finishSound").checked};
+   localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("#themePanel").hidden=true;
+ }catch(err){console.error("Apply display settings failed",err);alert("Pengaturan tampilan gagal diterapkan. Periksa Console browser.");}
+},true);
+
 // Defensive delegated click handler: keep the settings toggle functional even if
 // another display control's initialization fails or a nested layer intercepts it.
 document.addEventListener("click",function(e){const btn=e.target.closest("#themeToggle");if(!btn)return;e.preventDefault();e.stopPropagation();const panel=document.getElementById("themePanel");if(panel)panel.hidden=!panel.hidden;},true);
