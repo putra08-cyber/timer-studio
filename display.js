@@ -19,12 +19,12 @@ $("themeToggle").addEventListener("click",()=>{$("themePanel").hidden=!$("themeP
 $("saveTheme").addEventListener("click",()=>{const t={theme:$("themeSelect").value,size:$("sizeSelect").value,progress:$("progressToggle").checked,warn5:$("warn5").checked,warn1:$("warn1").checked,warn10:$("warn10").checked,sound:$("soundToggle").checked,finishSound:$("finishSound").checked};localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("themePanel").hidden=true});
 window.addEventListener("storage",e=>{if(e.key===themeKey)applyTheme(readTheme())});
 
-function fromRow(r){return{id:r.id,name:r.name,duration:Math.round(r.duration_seconds/60),remaining:r.remaining_seconds,status:r.status,endsAt:r.ends_at?new Date(r.ends_at).getTime():null,color:r.color||"mint-bg"}}
+function fromRow(r){return{id:r.id,name:r.name,duration:Math.round(r.duration_seconds/60),remaining:r.remaining_seconds,status:r.status,endsAt:r.ends_at?new Date(r.ends_at).getTime():null,color:r.color||"mint-bg",logoUrl:r.logo_url||""}}
 function loadLocal(){for(const k of Object.keys(localStorage).filter(k=>k.startsWith("timerstudio.rooms."))){try{const r=JSON.parse(localStorage.getItem(k)||"[]").find(x=>x.id===id);if(r){room=r;return true}}catch{}}return false}
 function paint(){if(!room){$("name").textContent="Ruang timer tidak ditemukan";$("clock").textContent="--:--";$("state").textContent="Silakan buka display dari dashboard";return}
 if(room.status==="running")finishPlayed=false;else if(room.status==="finished"&&!finishPlayed){finishPlayed=true;if(readTheme().finishSound!==false)finishChime()}
 const left=room.status==="running"?Math.max(0,Math.ceil(((typeof room.endsAt==="number"?room.endsAt:new Date(room.endsAt).getTime())-Date.now())/1000)):Math.max(0,room.remaining);checkWarnings(left);
-$("name").textContent=room.name;$("clock").textContent=fmt(left);$("duration").textContent=fmt(room.duration*60)+" DURASI";
+const logo=$("roomLogo");if(room.logoUrl){logo.src=room.logoUrl;logo.hidden=false;logo.onerror=()=>{logo.hidden=true}}else{logo.removeAttribute("src");logo.hidden=true}$("name").textContent=room.name;$("clock").textContent=fmt(left);$("duration").textContent=fmt(room.duration*60)+" DURASI";
 $("state").textContent=room.status==="running"?"TIMER BERJALAN":room.status==="paused"?"TIMER DIJEDA":room.status==="finished"||left===0?"WAKTU HABIS":"MENUNGGU TIMER DIMULAI";
 $("progress").style.width=Math.min(100,Math.max(0,left/(room.duration*60)*100))+"%"}
 if(!token)loadLocal();finishPlayed=room?.status==="finished";paint();
