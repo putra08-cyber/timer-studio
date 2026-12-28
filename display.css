@@ -21,3 +21,6 @@
 .stage:fullscreen[data-size="large"] #clock{font-size:clamp(160px,38vw,54dvh)}
 .stage:fullscreen[data-size="huge"] #clock{font-size:clamp(180px,44vw,60dvh)}
 @media(max-width:700px){.stage:fullscreen{padding:10px}.stage:fullscreen .timer{padding:16px 12px}.stage:fullscreen #clock{font-size:clamp(100px,30vw,42dvh);letter-spacing:-.07em}.stage:fullscreen[data-size="large"] #clock{font-size:clamp(120px,34vw,46dvh)}.stage:fullscreen[data-size="huge"] #clock{font-size:clamp(140px,38vw,50dvh)}}
+
+/* Optional logo from the room's public image URL */
+.room-logo{display:block;max-width:min(28vw,220px);max-height:18vh;object-fit:contain;margin:0 auto 1.25rem}.room-logo[hidden]{display:none}
