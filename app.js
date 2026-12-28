@@ -59,7 +59,12 @@
   $("menuBtn").addEventListener("click", () => $("mobileNav").classList.toggle("open"));
   $("mobileNav").querySelectorAll("a").forEach(a => a.addEventListener("click",() => $("mobileNav").classList.remove("open")));
   $("loginBtn").addEventListener("click",() => openAuth("login"));
-  ["signupBtn","ctaSignup"].forEach(id => $(id).addEventListener("click",() => openAuth("signup")));
+  $("signupBtn").addEventListener("click", async () => {
+    const { data } = await supabaseClient.auth.getSession();
+    if (data.session) await supabaseClient.auth.signOut();
+    else openAuth("signup");
+  });
+  $("ctaSignup").addEventListener("click", () => openAuth("signup"));
   const authOverlay = $("authOverlay"), authLoginTab = $("authLoginTab"), authSignupTab = $("authSignupTab");
   let authMode = "login";
   function openAuth(mode) { authMode=mode; updateAuth(); authOverlay.classList.add("open"); authOverlay.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
@@ -133,12 +138,7 @@
     }
     if (event === "SIGNED_OUT") showToast("Anda telah keluar.");
   });
-  $("signupBtn").addEventListener("click", async e => {
-    if (await supabaseClient.auth.getSession().then(({data}) => Boolean(data.session))) {
-      e.preventDefault();
-      await supabaseClient.auth.signOut();
-    }
-  });
+
   $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("login");});
   $("mobileSignup").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("signup");});
   render();
