@@ -9,6 +9,11 @@ function checkWarnings(left){if(!room||room.status!=="running")return;const opts
 
 function readTheme(){try{return JSON.parse(localStorage.getItem(themeKey)||"{}")}catch{return{}}}
 applyTheme(readTheme());
+const fullBtn=$("fullscreenToggle");
+function syncFullscreen(){fullBtn.textContent=document.fullscreenElement?"⤢ Keluar layar penuh":"⛶ Layar penuh"}
+fullBtn.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector(".stage").requestFullscreen()}catch(e){console.warn("Fullscreen unavailable",e)}});
+document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
+document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="f"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=="INPUT"&&e.target.tagName!=="SELECT"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();fullBtn.click()}});
 $("themeToggle").addEventListener("click",()=>{$("themePanel").hidden=!$("themePanel").hidden});
 $("saveTheme").addEventListener("click",()=>{const t={theme:$("themeSelect").value,size:$("sizeSelect").value,progress:$("progressToggle").checked,warn5:$("warn5").checked,warn1:$("warn1").checked,warn10:$("warn10").checked,sound:$("soundToggle").checked};localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("themePanel").hidden=true});
 window.addEventListener("storage",e=>{if(e.key===themeKey)applyTheme(readTheme())});
