@@ -10,11 +10,27 @@ const status=r=>r.status==="running"?"Sedang berjalan":r.status==="paused"?"Dije
 const key=()=>"timerstudio.rooms."+uid;
 const accessKey=id=>"timerstudio.access."+uid+"."+id;
 const makeToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
-async function stableTokens(roomId){let tokens;try{tokens=JSON.parse(localStorage.getItem(accessKey(roomId))||"null")}catch{}
-if(tokens?.displayToken&&tokens?.remoteToken)return tokens;
+async function stableTokens(roomId){
+let tokens;try{tokens=JSON.parse(localStorage.getItem(accessKey(roomId))||"null")}catch{}
+if(tokens?.displayToken&&tokens?.remoteToken){
+  // Verify cached tokens against the database before reusing them. A stale local
+  // cache must not repeatedly produce a "Token Display tidak valid" link.
+  const [displayCheck,remoteCheck]=await Promise.all([
+    sb.rpc("get_timer_room_display",{p_token:tokens.displayToken}),
+    sb.rpc("get_timer_room_remote",{p_token:tokens.remoteToken})
+  ]);
+  if(!displayCheck.error&&!remoteCheck.error&&
+     displayCheck.data?.some(row=>row.id===roomId)&&
+     remoteCheck.data?.some(row=>row.id===roomId))return tokens;
+  console.warn("Cached room access tokens are stale or invalid; rotating tokens.",{
+    displayError:displayCheck.error?.message,remoteError:remoteCheck.error?.message
+  });
+}
 tokens={displayToken:makeToken(),remoteToken:makeToken()};
 const {error}=await sb.rpc("set_timer_room_access_tokens",{p_room_id:roomId,p_display_token:tokens.displayToken,p_remote_token:tokens.remoteToken});
-if(error)throw error;localStorage.setItem(accessKey(roomId),JSON.stringify(tokens));return tokens;
+if(error)throw error;
+localStorage.setItem(accessKey(roomId),JSON.stringify(tokens));
+return tokens;
 }
 const toRow=r=>({id:r.id,owner_id:uid,name:r.name,duration_seconds:r.duration*60,remaining_seconds:left(r),status:r.status,ends_at:r.endsAt,color:r.color,activity_id:r.activityId||null,updated_at:new Date().toISOString()});
 const fromRow=r=>({id:r.id,name:r.name,duration:Math.round(r.duration_seconds/60),remaining:r.remaining_seconds,status:r.status,endsAt:r.ends_at,color:r.color||"mint-bg",activityId:r.activity_id||null});
