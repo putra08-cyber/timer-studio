@@ -33,7 +33,7 @@ $("progress").style.width=Math.min(100,Math.max(0,left/(room.duration*60)*100))+
 if(!token)loadLocal();finishPlayed=room?.status==="finished";paint();
 if(token&&window.supabase?.createClient){
 client=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
-async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(!error&&data?.length){room=fromRow(data[0]);paint()}else if(!room){room=null;paint()}}
+async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(error){console.error("Display sync error:",error);$("name").textContent="Gagal mengambil data timer";$("clock").textContent="--:--";$("state").textContent=error.message||"Periksa akses Supabase";return}const row=Array.isArray(data)?data[0]:(data?.room||data?.data||data);if(row&&row.id){room=fromRow(row);paint()}else{console.warn("Display RPC returned unexpected data:",data);$("name").textContent="Data timer belum diterima";$("clock").textContent="--:--";$("state").textContent="Buka Display dari Dashboard kembali"}}
 refreshPublic().catch(()=>{});
 setInterval(()=>refreshPublic().catch(()=>{}),1000);
 }
