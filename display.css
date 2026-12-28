@@ -75,3 +75,15 @@
 .stage[data-heading-font="space-mono"] #name{font-family:"Space Mono",sans-serif}
 .stage[data-timer-font="fira-mono"] #clock{font-family:"Fira Mono",sans-serif}
 .stage[data-heading-font="fira-mono"] #name{font-family:"Fira Mono",sans-serif}
+
+/* Font color palette controls beside font dropdowns */
+.font-row{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:end;gap:8px}
+.font-row>label{min-width:0}
+.font-color-control{position:relative;padding-bottom:1px}
+.palette-trigger{width:42px;height:42px;border:1px solid var(--border,#374151);border-radius:9px;background:var(--panel,#171b25);display:flex;align-items:center;justify-content:center;gap:3px;color:var(--text,#f3f4f6);cursor:pointer}
+.color-preview{width:18px;height:18px;border:1px solid #ffffff70;border-radius:4px;display:inline-block;background:#f7c66a}
+.color-palette{position:absolute;right:0;top:48px;z-index:50;width:204px;padding:9px;background:#171b25;border:1px solid #394150;border-radius:10px;box-shadow:0 10px 28px #0009;display:grid;grid-template-columns:repeat(6,25px);gap:7px}
+.color-palette[hidden]{display:none}
+.palette-swatch{width:25px;height:25px;border:1px solid #ffffff45;border-radius:5px;cursor:pointer;padding:0}
+.palette-swatch:hover{outline:2px solid #9be7d2;outline-offset:1px}
+
