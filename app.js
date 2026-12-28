@@ -134,7 +134,7 @@
     $("signupBtn").innerHTML = signedIn ? "Keluar <span>↗</span>" : "Mulai gratis <span>↗</span>";
     if (event === "SIGNED_IN") {
       closeAuth();
-      showToast("Sesi akun berhasil diaktifkan.");
+      showToast("Login berhasil. Membuka dashboard…");\n      window.location.href = "dashboard.html";
     }
     if (event === "SIGNED_OUT") showToast("Anda telah keluar.");
   });
