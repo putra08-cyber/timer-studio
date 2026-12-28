@@ -94,3 +94,13 @@
 .stage #themeToggle,.stage #fullscreenToggle{position:relative;z-index:42;pointer-events:auto}
 .stage .theme-panel{z-index:50;pointer-events:auto}
 .stage .timer{position:relative;z-index:1}
+
+/* Recovery: enforce clickable controls and avoid decorative/card layers intercepting pointer input */
+.stage{isolation:isolate}
+.stage header{position:relative;z-index:1000;pointer-events:auto}
+.stage header a,.stage header button,.stage .display-tools,.stage .display-tools *{pointer-events:auto}
+.stage .theme-panel{position:fixed;z-index:1100;pointer-events:auto;max-height:calc(100vh - 90px);overflow-y:auto}
+.stage .theme-panel button,.stage .theme-panel select,.stage .theme-panel input{pointer-events:auto}
+.stage .timer,.stage footer{z-index:0;pointer-events:auto}
+.stage .font-color-control{z-index:2}
+.stage .color-palette{z-index:1200}
