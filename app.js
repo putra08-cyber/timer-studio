@@ -2,7 +2,10 @@
   const $ = (id) => document.getElementById(id);
   const SUPABASE_URL = "https://icuusxgmzboneqlpiopv.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq";
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  // Keep the landing page and demo controls functional even if the Supabase CDN is unavailable.
+  const supabaseClient = window.supabase?.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
   const clock = $("demoClock"), startPause = $("startPause"), statusText = $("statusText"), statusDot = $("statusDot");
   const minutesInput = $("minutes"), progressBar = $("progressBar"), durationLabel = $("durationLabel");
   let total = 300, remaining = 300, running = false, interval = null, toastTimeout = null;
@@ -128,7 +131,7 @@
       showToast(error.message || "Google login belum dapat digunakan.");
     }
   });
-  supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (supabaseClient) supabaseClient.auth.onAuthStateChange((event, session) => {
     const signedIn = Boolean(session?.user);
     $("loginBtn").textContent = signedIn ? "Akun aktif" : "Masuk";
     $("signupBtn").innerHTML = signedIn ? "Keluar <span>↗</span>" : "Mulai gratis <span>↗</span>";
