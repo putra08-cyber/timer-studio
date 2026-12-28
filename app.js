@@ -53,7 +53,33 @@
   });
   $("tryBtn").addEventListener("click", () => $("demo").scrollIntoView({behavior:"smooth"}));
   $("learnBtn").addEventListener("click", () => $("features").scrollIntoView({behavior:"smooth"}));
-  $("menuBtn").addEventListener("click", () => showToast("Navigasi: Fitur · Demo timer · Cara kerja"));
-  ["loginBtn","signupBtn","ctaSignup"].forEach(id => $(id).addEventListener("click", () => showToast("Fitur akun akan tersedia pada tahap berikutnya.")));
+  $("menuBtn").addEventListener("click", () => $("mobileNav").classList.toggle("open"));
+  $("mobileNav").querySelectorAll("a").forEach(a => a.addEventListener("click",() => $("mobileNav").classList.remove("open")));
+  $("loginBtn").addEventListener("click",() => openAuth("login"));
+  ["signupBtn","ctaSignup"].forEach(id => $(id).addEventListener("click",() => openAuth("signup")));
+  const authOverlay = $("authOverlay"), authLoginTab = $("authLoginTab"), authSignupTab = $("authSignupTab");
+  let authMode = "login";
+  function openAuth(mode) { authMode=mode; updateAuth(); authOverlay.classList.add("open"); authOverlay.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
+  function closeAuth() { authOverlay.classList.remove("open"); authOverlay.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+  function updateAuth() {
+    const signup=authMode==="signup"; authLoginTab.classList.toggle("active",!signup); authSignupTab.classList.toggle("active",signup);
+    $("authTitle").textContent=signup?"Mulai perjalanan Anda.":"Selamat datang.";
+    $("authSubtitle").textContent=signup?"Buat akun untuk menyiapkan ruang timer.":"Masuk untuk mengelola ruang timer Anda.";
+    $("authName").hidden=!signup; $("authName").required=signup; $("authNameLabel").hidden=!signup;
+    $("authPassword").autocomplete=signup?"new-password":"current-password";
+    $("authSubmit").innerHTML=signup?"Buat akun <span>→</span>":"Masuk <span>→</span>";
+    $("authFoot").innerHTML=signup?'Sudah punya akun? <button id="authSwitch">Masuk</button>':'Belum punya akun? <button id="authSwitch">Daftar gratis</button>';
+    $("authSwitch").addEventListener("click",()=>openAuth(signup?"login":"signup"));
+  }
+  authLoginTab.addEventListener("click",()=>{authMode="login";updateAuth();});
+  authSignupTab.addEventListener("click",()=>{authMode="signup";updateAuth();});
+  $("authClose").addEventListener("click",closeAuth);
+  authOverlay.addEventListener("click",e=>{if(e.target===authOverlay)closeAuth();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();$("mobileNav").classList.remove("open");}});
+  $("togglePassword").addEventListener("click",()=>{const field=$("authPassword");field.type=field.type==="password"?"text":"password";});
+  $("authForm").addEventListener("submit",e=>{e.preventDefault();showToast("Form preview. Autentikasi Supabase belum diaktifkan.");});
+  $("googleBtn").addEventListener("click",()=>showToast("Google OAuth akan diaktifkan setelah konfigurasi Supabase."));
+  $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("login");});
+  $("mobileSignup").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("signup");});
   render();
 })();
