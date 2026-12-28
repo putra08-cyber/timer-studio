@@ -1,5 +1,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
+  const SUPABASE_URL = "https://icuusxgmzboneqlpiopv.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const clock = $("demoClock"), startPause = $("startPause"), statusText = $("statusText"), statusDot = $("statusDot");
   const minutesInput = $("minutes"), progressBar = $("progressBar"), durationLabel = $("durationLabel");
   let total = 300, remaining = 300, running = false, interval = null, toastTimeout = null;
@@ -77,8 +80,65 @@
   authOverlay.addEventListener("click",e=>{if(e.target===authOverlay)closeAuth();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();$("mobileNav").classList.remove("open");}});
   $("togglePassword").addEventListener("click",()=>{const field=$("authPassword");field.type=field.type==="password"?"text":"password";});
-  $("authForm").addEventListener("submit",e=>{e.preventDefault();showToast("Form preview. Autentikasi Supabase belum diaktifkan.");});
-  $("googleBtn").addEventListener("click",()=>showToast("Google OAuth akan diaktifkan setelah konfigurasi Supabase."));
+  $("authForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("authEmail").value.trim();
+    const password = $("authPassword").value;
+    const fullName = $("authName").value.trim();
+    const submitButton = $("authSubmit");
+    submitButton.disabled = true;
+    submitButton.textContent = authMode === "signup" ? "Membuat akun..." : "Memproses...";
+    try {
+      if (authMode === "signup") {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email, password, options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin }
+        });
+        if (error) throw error;
+        if (data.session) {
+          closeAuth();
+          showToast("Akun berhasil dibuat. Selamat datang di Timer Studio!");
+        } else {
+          showToast("Pendaftaran berhasil. Silakan cek email untuk konfirmasi akun.");
+        }
+      } else {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        closeAuth();
+        showToast("Berhasil masuk ke Timer Studio.");
+      }
+    } catch (error) {
+      showToast(error.message || "Autentikasi gagal. Silakan coba lagi.");
+    } finally {
+      submitButton.disabled = false;
+      updateAuth();
+    }
+  });
+  $("googleBtn").addEventListener("click", async () => {
+    try {
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "google", options: { redirectTo: window.location.origin }
+      });
+      if (error) throw error;
+    } catch (error) {
+      showToast(error.message || "Google login belum dapat digunakan.");
+    }
+  });
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    const signedIn = Boolean(session?.user);
+    $("loginBtn").textContent = signedIn ? "Akun aktif" : "Masuk";
+    $("signupBtn").innerHTML = signedIn ? "Keluar <span>↗</span>" : "Mulai gratis <span>↗</span>";
+    if (event === "SIGNED_IN") {
+      closeAuth();
+      showToast("Sesi akun berhasil diaktifkan.");
+    }
+    if (event === "SIGNED_OUT") showToast("Anda telah keluar.");
+  });
+  $("signupBtn").addEventListener("click", async e => {
+    if (await supabaseClient.auth.getSession().then(({data}) => Boolean(data.session))) {
+      e.preventDefault();
+      await supabaseClient.auth.signOut();
+    }
+  });
   $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("login");});
   $("mobileSignup").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("signup");});
   render();
