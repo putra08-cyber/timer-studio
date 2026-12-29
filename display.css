@@ -39,3 +39,24 @@
 
 /* Keep Display timer card surface identical to the configured preview background. */
 .timer{background:var(--solid-background,#10131a)!important}
+
+/* Prevent the optional activity logo from being clipped in fullscreen when the clock is oversized. */
+.stage:fullscreen .timer{justify-content:center;gap:clamp(4px,.8vh,12px)}
+.stage:fullscreen .timer #roomLogo{
+  flex:0 0 auto;
+  width:auto;
+  max-width:min(20vw,180px);
+  max-height:clamp(48px,10dvh,110px);
+  height:auto;
+  object-fit:contain;
+  margin:0 auto clamp(4px,.6vh,8px);
+}
+.stage:fullscreen .caption{flex:0 0 auto;margin:0}
+.stage:fullscreen h1{flex:0 0 auto;margin:clamp(4px,.8vh,10px) 0}
+.stage:fullscreen #clock{flex:0 0 auto;font-size:clamp(110px,26vw,40dvh);margin:clamp(4px,.8vh,12px) 0 clamp(8px,1.5vh,20px)}
+.stage:fullscreen .track{flex:0 0 auto}
+@media(max-width:700px){
+ .stage:fullscreen .timer #roomLogo{max-width:24vw;max-height:9dvh}
+ .stage:fullscreen #clock{font-size:clamp(90px,24vw,34dvh);margin:4px 0 10px}
+ .stage:fullscreen h1{font-size:clamp(22px,3.5vw,40px)}
+}
