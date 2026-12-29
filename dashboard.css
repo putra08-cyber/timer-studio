@@ -71,100 +71,75 @@
 @media(max-width:760px){#createModal .editor-preview{min-height:340px;padding:16px}#createModal .editor-preview #editorPreviewClock{font-size:clamp(44px,12vw,80px)}#createModal .editor-preview[data-timer-style="circle"] #editorPreviewClock{width:min(68%,190px);font-size:clamp(24px,7vw,44px)}}
 
 
-/* Preview uses the same timer-card composition as .timer on Display.
-   Container-relative dimensions scale every element together while preserving the complete frame. */
+/* Full Display miniature: header + timer card/frame + footer, all scaled as one viewport. */
 #createModal .editor-preview{
-  box-sizing:border-box;
-  width:100%;
-  aspect-ratio:900 / 650;
-  min-height:0;
-  height:auto;
-  container-type:size;
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  justify-content:center;
-  text-align:center;
-  overflow:hidden;
-  padding:8.33cqw;
-  border:1px solid #ffffff18;
-  border-radius:2.67cqw;
+  box-sizing:border-box;width:100%;aspect-ratio:16/9;height:auto;min-height:0;
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  align-items:stretch;overflow:hidden;container-type:size;
+  padding:3.1cqw 3.3cqw;
+  border:0;border-radius:0;background:var(--solid-background,#10131a);
+  color:#f4f6fa;box-shadow:none;text-align:center;
+}
+#createModal .editor-preview .preview-display-header{
+  order:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  gap:1cqw;width:100%;font-size:1.15cqw;line-height:1.2;
+}
+#createModal .editor-preview .preview-display-header a{color:#8cf0cf;text-decoration:none;font-weight:700;white-space:nowrap}
+#createModal .editor-preview .preview-display-tools{display:flex;align-items:center;gap:1cqw;white-space:nowrap}
+#createModal .editor-preview .preview-display-tools button{
+  background:#202735;border:1px solid #ffffff20;color:#dce4ed;
+  border-radius:.7cqw;padding:.8cqw 1cqw;font-size:1cqw;
+}
+#createModal .editor-preview .preview-display-live{
+  font: .9cqw "DM Mono",monospace;letter-spacing:.15cqw;color:#aab3c1;
+}
+#createModal .editor-preview .preview-display-live i{
+  display:inline-block;width:.55cqw;height:.55cqw;background:#8cf0cf;border-radius:50%;margin-right:.5cqw;
+}
+#createModal .editor-preview .preview-display-card{
+  order:2;box-sizing:border-box;position:relative;container-type:size;
+  width:85%;aspect-ratio:900/620;max-width:100%;height:auto;flex:0 0 auto;
+  margin:auto;padding:6.2cqw;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  text-align:center;overflow:hidden;
   background:var(--solid-background,#10131a);
-  color:#f4f6fa;
-  box-shadow:0 30px 100px #0004;
+  border:1px solid #ffffff18;border-radius:2.67cqw;
+  box-shadow:0 30px 100px #0004;color:#f4f6fa;
 }
 #createModal .editor-preview #editorPreviewLogo{
-  order:1;
-  display:block;
-  width:auto;
-  max-width:24.45cqw;
-  max-height:18cqh;
-  object-fit:contain;
-  margin:0 auto 2.67cqh;
+  order:1;display:block;width:auto;max-width:24.45cqw;max-height:18cqh;
+  object-fit:contain;margin:0 auto 2.2cqh;
 }
 #createModal .editor-preview #editorPreviewLogo[hidden]{display:none}
 #createModal .editor-preview #editorPreviewCaption{
-  order:2;
-  font:11px "DM Mono",monospace;
-  font-size:1.22cqw;
-  letter-spacing:.333cqw;
-  color:#8cf0cf;
-  margin:0;
+  order:2;font:1.22cqw "DM Mono",monospace;letter-spacing:.333cqw;color:#8cf0cf;margin:0;
 }
 #createModal .editor-preview #editorPreviewRoom{
-  order:3;
-  font-size:4.44cqw;
-  font-weight:700;
-  letter-spacing:-.111cqw;
-  margin:2.67cqh 0 1.67cqh;
+  order:3;font-size:4.44cqw;font-weight:700;letter-spacing:-.111cqw;
+  margin:2.2cqh 0 1.8cqh;
 }
 #createModal .editor-preview #editorPreviewClock{
-  order:4;
-  font-family:var(--timer-font,"DM Mono",monospace);
-  font-size:21.1cqw;
-  letter-spacing:-.08em;
-  line-height:1.15;
-  margin:1.33cqh 0 3.33cqh;
-  color:var(--digit-color,#f4f6fa);
-  white-space:nowrap;
+  order:4;font-family:var(--timer-font,"DM Mono",monospace);font-size:21.1cqw;
+  letter-spacing:-.08em;line-height:1.15;margin:1.2cqh 0 3.2cqh;
+  color:var(--digit-color,#f4f6fa);white-space:nowrap;
 }
 #createModal .editor-preview #editorPreviewTrack{
-  order:5;
-  height:.56cqh;
-  flex:0 0 auto;
-  background:#343b49;
-  border-radius:99px;
-  overflow:hidden;
+  order:5;height:.8cqh;flex:0 0 auto;background:#343b49;border-radius:99px;overflow:hidden;
 }
-#createModal .editor-preview #editorPreviewTrack span{
-  display:block;height:100%;width:65%;
-  background:linear-gradient(90deg,#8cf0cf,#9db9ff);
-}
+#createModal .editor-preview #editorPreviewTrack span{display:block;height:100%;width:65%;background:linear-gradient(90deg,#8cf0cf,#9db9ff)}
 #createModal .editor-preview #editorPreviewBottom{
-  order:6;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:1.67cqh;
-  color:#8d98a8;
-  font:10px "DM Mono",monospace;
-  font-size:1.11cqw;
-  letter-spacing:.078cqw;
+  order:6;display:flex;justify-content:space-between;gap:1cqw;margin-top:1.6cqh;
+  color:#8d98a8;font:1.11cqw "DM Mono",monospace;letter-spacing:.078cqw;
+}
+#createModal .editor-preview .preview-display-footer{
+  order:3;flex:0 0 auto;text-align:center;color:#667283;
+  font:.9cqw "DM Mono",monospace;letter-spacing:.2cqw;padding:1cqw 0;
 }
 #createModal .editor-preview[data-timer-style="circle"] #editorPreviewClock{
-  border:clamp(5px,.7cqw,10px) solid var(--digit-color);
-  border-radius:50%;
-  width:min(68cqw,55cqh);
-  height:min(68cqw,55cqh);
-  aspect-ratio:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin:1.67cqh auto;
-  padding:1.33cqw;
-  font-size:11.1cqw;
-  letter-spacing:-.06em;
+  border:clamp(3px,.7cqw,10px) solid var(--digit-color);border-radius:50%;
+  width:min(68cqw,55cqh);height:min(68cqw,55cqh);aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;margin:1.67cqh auto;
+  padding:1.33cqw;font-size:11.1cqw;letter-spacing:-.06em;
   background:radial-gradient(circle,transparent 65%,color-mix(in srgb,var(--digit-color) 12%,transparent) 66%);
 }
 #createModal .editor-preview[data-timer-style="circle"] #editorPreviewTrack{display:none}
@@ -172,9 +147,8 @@
 #createModal .editor-preview[data-timer-style="bar"] #editorPreviewClock{font-size:17.8cqw}
 #createModal .editor-preview[data-timer-font="space"] #editorPreviewClock{font-family:"Space Mono",monospace}
 #createModal .editor-preview[data-timer-font="orbitron"] #editorPreviewClock{font-family:Orbitron,sans-serif}
-#createModal .editor-preview[data-timer-font="roboto"] #editorPreviewClock{font-family:"Roboto Mono",monospace}
+#createModal .editor-preview[data-timer-font="roboto"] #editorPreviewClock{font-family:"Roboto Mono",sans-serif}
 @media(max-width:760px){
- #createModal .editor-preview{aspect-ratio:900 / 650;padding:8.33cqw;border-radius:2.67cqw}
- #createModal .editor-preview #editorPreviewClock{font-size:21.1cqw}
- #createModal .editor-preview[data-timer-style="circle"] #editorPreviewClock{width:min(68cqw,55cqh);height:min(68cqw,55cqh);font-size:11.1cqw}
+ #createModal .editor-preview{aspect-ratio:16/9;padding:3.1cqw 3.3cqw}
+ #createModal .editor-preview .preview-display-card{width:85%;padding:6.2cqw}
 }
