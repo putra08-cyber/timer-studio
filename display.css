@@ -67,3 +67,16 @@
 .stage:fullscreen .timer .caption{font-size:clamp(30px,5vw,76px);margin:clamp(8px,1.4vh,18px) 0 clamp(6px,1vh,12px)}
 .stage:fullscreen .timer h1{font-size:clamp(16px,1.8vw,28px);margin:0 0 clamp(8px,1.5vh,18px)}
 @media(max-width:700px){.timer .caption{font-size:clamp(24px,5.5vw,42px)}.timer h1{font-size:clamp(14px,2.8vw,20px)}}
+
+/* Fullscreen header follows the Remote control header pattern; display settings stay Dashboard-controlled. */
+.display-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:0 0 18px}
+.display-brand{display:flex;align-items:center;gap:18px;min-width:0}
+.display-header .dashboard-link{display:inline-flex;align-items:center;justify-content:center;background:#202735;border:1px solid #ffffff20;color:#dce4ed;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand-divider{height:24px;width:1px;background:#ffffff30}
+.brand-lockup{display:flex;align-items:center;gap:9px;color:#dce4ed;font-size:15px;letter-spacing:.2px;white-space:nowrap}
+.brand-mark{font-size:23px;color:#8cf0cf}
+.brand-lockup strong{font-weight:800}
+.brand-lockup em{font-style:normal;color:#8cf0cf}
+.display-tools{gap:18px}
+#themeToggle,.theme-panel{display:none!important}
+@media(max-width:600px){.display-header{align-items:flex-start;flex-wrap:wrap}.display-brand{gap:10px}.brand-lockup{font-size:12px}.display-tools{gap:9px}.display-tools .live{font-size:8px;letter-spacing:1px}}
