@@ -15,3 +15,21 @@
 #roomLogoUrl{width:100%;box-sizing:border-box;margin:8px 0 6px;padding:12px;border:1px solid var(--border,#303744);border-radius:10px;background:var(--surface,#171b24);color:inherit;font:inherit}
 
 .timer-editor{margin-top:16px;padding:14px;border:1px solid #303744;border-radius:12px;display:grid;gap:9px}.editor-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px}.editor-heading span,.preview-note{font-size:10px;color:#8994a5}.timer-editor>label,.editor-colors label{font-size:11px;color:#b8c1ce}.timer-editor>select,.timer-editor>input[type=url]{width:100%;padding:9px;background:#10141c;color:#edf1f6;border:1px solid #343b49;border-radius:7px}.editor-colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}.editor-colors label{display:grid;gap:6px}.editor-colors input{width:100%;height:34px;border:0;background:transparent}.editor-toggles{display:grid;gap:8px}.editor-toggles label{display:flex;align-items:center;gap:8px;font-size:11px;color:#b8c1ce}.editor-preview{padding:14px;text-align:center;border:1px solid #ffffff20;border-radius:10px;background:#10131a;color:#f4f6fa}.editor-preview small{display:block;font-size:9px;letter-spacing:1px;color:#8cf0cf}.editor-preview #editorPreviewClock{font:36px "DM Mono",monospace;margin:8px 0}.editor-preview #editorPreviewTrack{height:4px;border-radius:5px;overflow:hidden}.editor-preview #editorPreviewTrack span{display:block;height:100%;width:65%}.editor-preview #editorPreviewRoom{font-size:10px;margin-top:8px}.editor-preview img{max-width:90px;max-height:50px;object-fit:contain;margin:8px auto}.editor-preview img[hidden]{display:none}.editor-preview[data-style="circle"] #editorPreviewClock{border:4px solid var(--preview-digit);border-radius:50%;width:110px;height:110px;display:flex;align-items:center;justify-content:center;margin:8px auto;font-size:22px}.editor-preview[data-style="bar"] #editorPreviewTrack{height:12px}
+
+/* Timer Editor: workspace wide with controls left and preview right */
+#createModal .create-modal{width:calc(100vw - 48px);max-width:none;max-height:calc(100dvh - 28px);padding:28px 32px;}
+#createModal .timer-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;column-gap:26px;row-gap:12px;align-items:start;padding:20px 22px;}
+#createModal .editor-heading{grid-column:1 / -1;grid-row:1;}
+#createModal .timer-editor>label[for="displayStyle"]{grid-column:1;grid-row:2;}
+#createModal #displayStyle{grid-column:1;grid-row:3;}
+#createModal .timer-editor>label[for="displayFont"]{grid-column:1;grid-row:4;}
+#createModal #displayFont{grid-column:1;grid-row:5;}
+#createModal .editor-colors{grid-column:1;grid-row:6;}
+#createModal .timer-editor>label[for="roomLogoUrl"]{grid-column:1;grid-row:7;}
+#createModal #roomLogoUrl{grid-column:1;grid-row:8;margin:0;}
+#createModal .timer-editor>.preview-note{grid-column:1;grid-row:9;text-align:left;margin:0 0 4px;}
+#createModal .editor-toggles{grid-column:1;grid-row:10;padding:10px 0;}
+#createModal .editor-preview{grid-column:2;grid-row:2 / span 9;align-self:stretch;min-height:380px;display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;padding:26px;}
+#createModal .editor-preview #editorPreviewClock{font-size:clamp(44px,5vw,84px);margin:22px auto;}
+#createModal .editor-preview[data-style="circle"] #editorPreviewClock{width:min(25vw,300px);height:min(25vw,300px);font-size:clamp(24px,3vw,48px);}
+@media(max-width:760px){#createModal .create-modal{width:calc(100vw - 20px);padding:22px 18px}#createModal .timer-editor{grid-template-columns:minmax(0,1fr);column-gap:0;padding:14px}#createModal .editor-heading,#createModal .timer-editor>label[for="displayStyle"],#createModal #displayStyle,#createModal .timer-editor>label[for="displayFont"],#createModal #displayFont,#createModal .editor-colors,#createModal .timer-editor>label[for="roomLogoUrl"],#createModal #roomLogoUrl,#createModal .timer-editor>.preview-note,#createModal .editor-toggles,#createModal .editor-preview{grid-column:1;grid-row:auto}#createModal .editor-preview{position:relative;min-height:260px}#createModal .editor-preview[data-style="circle"] #editorPreviewClock{width:190px;height:190px}}
