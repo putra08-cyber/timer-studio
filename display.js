@@ -1,5 +1,14 @@
 (()=>{
 const params=new URLSearchParams(location.search),id=params.get("room"),token=params.get("token"),$=s=>document.getElementById(s);
+const previewMode=params.get("preview")==="1";
+if(previewMode){
+ let previewRoom={id:"preview",name:"Nama ruang timer",duration:10,remaining:600,status:"running",endsAt:Date.now()+600000,color:"mint-bg",logoUrl:"",activityName:"SESI TIMER",displayConfig:{}};
+ function paintPreviewConfig(config){room={...previewRoom,...config,endsAt:Date.now()+Math.max(0,Number(config.remaining)||0)*1000};const cfg=room.displayConfig||{},stage=document.querySelector(".stage");stage.dataset.timerStyle=cfg.style||"digital";stage.dataset.timerFont=cfg.font||"mono";stage.style.setProperty("--digit-color",cfg.digitColor||"#f4f6fa");stage.style.setProperty("--solid-background",cfg.background||"#10131a");$("activityCaption").textContent=room.activityName||"SESI TIMER";$("activityCaption").style.display=cfg.showActivity===false?"none":"block";$("name").textContent=room.name||"Nama ruang timer";$("name").style.display=cfg.showRoomName===false?"none":"block";$("progress").parentElement.style.display=cfg.showProgress===false?"none":"block";const logo=$("roomLogo");if(room.logoUrl){logo.src=room.logoUrl;logo.hidden=false;logo.onerror=()=>{logo.hidden=true}}else{logo.removeAttribute("src");logo.hidden=true}$("clock").textContent=fmt(room.remaining);$("duration").textContent=fmt(room.duration*60)+" DURASI";$("state").textContent="TIMER BERJALAN";$("progress").style.width="65%";$("themePanel").hidden=true}
+ window.addEventListener("message",e=>{if(e.origin!==location.origin||e.data?.type!=="TIMER_STUDIO_LIVE_PREVIEW")return;paintPreviewConfig(e.data.config||{})});
+ paintPreviewConfig(previewRoom);setInterval(()=>{if(room?.status==="running"){$("clock").textContent=fmt(Math.max(0,Math.ceil((room.endsAt-Date.now())/1000)));}},250);
+ return;
+}
+
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
 let room,channel,client;
 const themeKey="timerstudio.display.theme."+id;
