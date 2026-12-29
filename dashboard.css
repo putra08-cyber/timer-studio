@@ -353,3 +353,9 @@
 .room-warning-toggle{overflow:visible;position:relative;padding-top:3px}
 .room-warning-toggle .notification-bell{overflow:visible;z-index:1}
 .room-warning-toggle .notification-bell b{top:-5px;right:-3px;z-index:2}
+
+/* Notification threshold: compact seconds input with its unit adjacent */
+.room-warning-row{grid-template-columns:78px minmax(80px,.8fr) minmax(90px,1fr)!important}
+.room-warning-seconds{display:flex!important;align-items:center;gap:4px;min-width:0}
+.room-warning-seconds input{flex:1 1 0;min-width:0;width:100%;box-sizing:border-box}
+.room-warning-seconds em{flex:0 0 auto;font-style:normal;font-size:9px;color:#8993a2;white-space:nowrap}
