@@ -782,5 +782,5 @@ body{min-height:100vh;min-height:100dvh}
 
 /* Larger timer digits in phone portrait fullscreen only. Keep timer behavior and other layouts unchanged. */
 @media (max-width:600px) and (orientation:portrait) and (pointer:coarse){
- :fullscreen .clock{font-size:clamp(52px,15.5vw,96px)!important;letter-spacing:-.065em!important;line-height:1.02!important}
+ :fullscreen .clock{font-size:clamp(64px,19vw,112px)!important;letter-spacing:-.065em!important;line-height:1.02!important}
 }
