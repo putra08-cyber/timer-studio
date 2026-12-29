@@ -1,8 +1,8 @@
 (()=>{
 const $=id=>document.getElementById(id);
 let uid,rooms=[],activities=[],toastT,dbReady=false,channel,activityChannel;
+const toast=s=>{const t=$("toast");if(!t)return;t.textContent=s;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)};
 if(!window.supabase?.createClient){toast("Library koneksi gagal dimuat. Periksa internet, lalu muat ulang halaman.");return;}const sb=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
-const toast=s=>{const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)};
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
 const left=r=>r.status==="running"?Math.max(0,Math.ceil((new Date(r.endsAt).getTime()-Date.now())/1000)):Math.max(0,r.remaining);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
