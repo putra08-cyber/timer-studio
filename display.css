@@ -89,3 +89,16 @@
 .stage #clock{display:block;width:max-content;max-width:100%;white-space:nowrap;text-align:center;margin-left:auto!important;margin-right:auto!important;font-variant-numeric:tabular-nums;}
 .stage:fullscreen #clock{margin-left:auto!important;margin-right:auto!important;}
 .stage[data-timer-style="circle"] #clock{width:min(68vw,55vh);max-width:100%;display:flex;align-items:center;justify-content:center;margin-left:auto!important;margin-right:auto!important;white-space:nowrap;}
+
+/* Final clock alignment: center the rendered text line inside the full stage column, not by intrinsic glyph-box width. This avoids optical drift with fonts whose zero/colon glyph metrics and negative tracking differ. */
+.stage .timer #clock,
+.stage:fullscreen .timer #clock{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  text-align:center!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums lining-nums;
+}
