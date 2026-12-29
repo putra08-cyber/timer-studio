@@ -543,7 +543,7 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen #fullscreen{padding:5px 8px!important;font-size:9px!important}
  :fullscreen .panel{
   flex:1!important;min-height:0!important;width:100%!important;
-  margin:0!important;padding:clamp(6px,1.5vh,10px)!important;
+  margin:clamp(8px,2vh,16px) 0 0!important;padding:clamp(6px,1.5vh,10px)!important;
   border-radius:0!important;border-left:0!important;border-right:0!important;
   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr)!important;gap:clamp(8px,2vw,14px)!important;
@@ -560,7 +560,7 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .timer-card .hint{font-size:clamp(7px,1.6vw,9px)!important;line-height:1.25!important}
  :fullscreen .timer-orbit{width:min(100%,clamp(110px,32vh,190px))!important;aspect-ratio:1!important;margin:0 auto!important;flex:0 1 auto!important}
  :fullscreen .timer-symbol{font-size:clamp(13px,3.5vh,22px)!important}
- :fullscreen .clock{font-size:clamp(32px,8.5vw,58px)!important;letter-spacing:-2px!important;line-height:1!important;margin:0!important}
+ :fullscreen .clock{font-size:clamp(38px,9vw,66px)!important;letter-spacing:-2.5px!important;line-height:1!important;margin:0!important}
  :fullscreen .timer-state-pill{font-size:clamp(7px,1.6vw,10px)!important;padding:3px 8px!important;margin-top:3px!important}
  :fullscreen .critical-indicator,:fullscreen .realtime-label{font-size:clamp(7px,1.5vw,9px)!important;margin:2px 0 0!important}
  :fullscreen .primary-controls{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:5px!important;width:100%!important}
