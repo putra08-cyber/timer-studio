@@ -723,3 +723,33 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .lock-control:before{content:"🔒"!important;font-size:clamp(12px,3vw,18px)!important}
  :fullscreen .notice,:fullscreen footer{display:none!important}
 }
+
+/* Portrait phone fullscreen: visually distinguish RUNNING pause from READY/PAUSED play. */
+@media (max-width:600px) and (orientation:portrait) and (pointer:coarse){
+ :fullscreen .primary-controls #toggle{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease!important;
+ }
+ :fullscreen .primary-controls #toggle:before{
+  content:"▶"!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:1.45em!important;height:1.45em!important;flex:0 0 1.45em!important;
+  border-radius:50%!important;background:#f3fffb!important;color:#07836f!important;
+  border:1.5px solid #c9fff0!important;font-size:.78em!important;font-weight:900!important;
+  line-height:1!important;box-shadow:0 2px 6px #002e2650!important;margin:0!important;vertical-align:middle!important;
+ }
+ :fullscreen .primary-controls #toggle[data-mode="ready"],
+ :fullscreen .primary-controls #toggle[data-mode="paused"]{
+  background:linear-gradient(145deg,#13e4b8 0%,#08b99b 48%,#078b80 100%)!important;
+  border-color:#39f5d0!important;color:#f5fffc!important;
+  box-shadow:0 0 18px #00e4bc35,inset 0 2px 5px #ffffff55!important;
+ }
+ :fullscreen .primary-controls #toggle[data-mode="running"]{
+  background:linear-gradient(145deg,#ffd95c 0%,#f6ad16 48%,#c87908 100%)!important;
+  border-color:#ffe477!important;color:#fffdf5!important;
+  box-shadow:0 0 20px #ffc42e45,inset 0 2px 5px #fff9c888,inset 0 -3px 8px #9b520044!important;
+ }
+ :fullscreen .primary-controls #toggle[data-mode="running"]:before{
+  content:"Ⅱ"!important;background:#fff!important;color:#b87505!important;border-color:#fff4cf!important;
+  font-size:.82em!important;letter-spacing:-.08em!important;padding-right:.06em!important;
+ }
+}
