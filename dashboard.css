@@ -200,3 +200,23 @@
 /* Uploaded PNG artwork for room action buttons */
 .room-actions .icon-action img{width:27px;height:27px;display:block;object-fit:contain;flex:0 0 auto;pointer-events:none}
 .room-actions .icon-action{overflow:hidden}
+
+/* Timer preview: phone portrait display ratio */
+.room-preset-preview{
+  width:min(100%,240px);
+  aspect-ratio:9/16;
+  height:auto;
+  min-height:0;
+  margin:12px auto 16px;
+  padding:clamp(14px,2vw,22px);
+  justify-content:center;
+}
+.room-preset-preview .preview-caption{font-size:8px;letter-spacing:2.5px;margin-bottom:clamp(12px,2vh,20px)}
+.room-preset-preview .preview-title{font-size:clamp(12px,1.15vw,15px);line-height:1.35;margin-bottom:clamp(10px,1.8vh,18px);max-width:100%;overflow-wrap:anywhere}
+.room-preset-preview .preview-clock{font-size:clamp(30px,3vw,42px);letter-spacing:-1.5px;white-space:nowrap}
+.room-preset-preview .preview-progress{width:76%;height:3px;margin-top:clamp(18px,3vh,28px)}
+.room-preset-preview small{font-size:6px;bottom:8px;right:8px}
+@media(max-width:850px){
+ .room-preset-preview{width:min(100%,220px);aspect-ratio:9/16}
+ .room-preset-preview .preview-clock{font-size:clamp(30px,7vw,40px)}
+}
