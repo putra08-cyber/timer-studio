@@ -33,3 +33,12 @@
 #createModal .editor-preview #editorPreviewClock{font-size:clamp(44px,5vw,84px);margin:22px auto;}
 #createModal .editor-preview[data-style="circle"] #editorPreviewClock{width:min(25vw,300px);height:min(25vw,300px);font-size:clamp(24px,3vw,48px);}
 @media(max-width:760px){#createModal .create-modal{width:calc(100vw - 20px);padding:22px 18px}#createModal .timer-editor{grid-template-columns:minmax(0,1fr);column-gap:0;padding:14px}#createModal .editor-heading,#createModal .timer-editor>label[for="displayStyle"],#createModal #displayStyle,#createModal .timer-editor>label[for="displayFont"],#createModal #displayFont,#createModal .editor-colors,#createModal .timer-editor>label[for="roomLogoUrl"],#createModal #roomLogoUrl,#createModal .timer-editor>.preview-note,#createModal .editor-toggles,#createModal .editor-preview{grid-column:1;grid-row:auto}#createModal .editor-preview{position:relative;min-height:260px}#createModal .editor-preview[data-style="circle"] #editorPreviewClock{width:190px;height:190px}}
+
+/* Timer Editor preview order: logo, preview label, activity, room name, timer, progress. */
+#createModal .editor-preview{display:flex;flex-direction:column;align-items:stretch}
+#createModal .editor-preview #editorPreviewLogo{order:1;max-width:min(28vw,220px);max-height:18vh;margin:0 auto 14px}
+#createModal .editor-preview>small{order:2}
+#createModal .editor-preview #editorPreviewCaption{order:3}
+#createModal .editor-preview #editorPreviewRoom{order:4}
+#createModal .editor-preview #editorPreviewClock{order:5}
+#createModal .editor-preview #editorPreviewTrack{order:6}
