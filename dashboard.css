@@ -387,3 +387,12 @@
 
 /* Compact text label between notification checkbox and threshold input */
 .room-warning-name{display:inline-flex!important;align-items:center!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;white-space:nowrap!important;color:#cbd4e0!important;font-size:9px!important;line-height:1!important}
+
+/* Refined custom numeric stepper for notification thresholds */
+.room-warning-seconds .warning-stepper{display:flex;align-items:stretch;flex:0 0 52px;width:52px;min-width:52px;height:28px;position:relative;box-sizing:border-box}
+.room-warning-seconds .warning-stepper input{appearance:textfield!important;-moz-appearance:textfield!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:none!important;padding:3px 18px 3px 5px!important;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:10px;box-sizing:border-box}
+.room-warning-seconds .warning-stepper input::-webkit-inner-spin-button,.room-warning-seconds .warning-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.warning-stepper-buttons{position:absolute;right:2px;top:2px;bottom:2px;width:13px;display:flex;flex-direction:column;gap:1px}
+.warning-stepper-buttons button{display:flex;flex:1;align-items:center;justify-content:center;padding:0;border:0;border-radius:3px;background:transparent;color:#8d9aaf;cursor:pointer}
+.warning-stepper-buttons button:hover{background:#2b3443;color:#dce6f5}
+.warning-stepper-buttons svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
