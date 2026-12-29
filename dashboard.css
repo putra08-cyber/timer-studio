@@ -396,3 +396,12 @@
 .warning-stepper-buttons button{display:flex;flex:1;align-items:center;justify-content:center;padding:0;border:0;border-radius:3px;background:transparent;color:#8d9aaf;cursor:pointer}
 .warning-stepper-buttons button:hover{background:#2b3443;color:#dce6f5}
 .warning-stepper-buttons svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Ensure custom stepper arrows are visible above input styling */
+.room-warning-seconds .warning-stepper{position:relative!important;overflow:visible!important}
+.room-warning-seconds .warning-stepper-buttons{z-index:5!important;display:flex!important;visibility:visible!important;opacity:1!important;right:3px!important;top:3px!important;bottom:3px!important;width:14px!important;pointer-events:auto!important}
+.room-warning-seconds .warning-stepper-buttons button{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:0!important;width:14px!important;height:auto!important;flex:1 1 50%!important;padding:0!important;margin:0!important;background:#242b38!important;border:0!important;color:#aebbd0!important;line-height:1!important}
+.room-warning-seconds .warning-stepper-buttons button:hover{background:#303a4a!important;color:#eef4ff!important}
+.room-warning-seconds .warning-stepper-buttons svg{display:block!important;visibility:visible!important;opacity:1!important;width:9px!important;height:9px!important;min-width:9px!important;min-height:9px!important;stroke:#aebbd0!important;fill:none!important;stroke-width:2!important}
+.room-warning-seconds .warning-stepper-buttons svg path{stroke:currentColor!important;fill:none!important}
+.room-warning-seconds .warning-stepper input{padding-right:20px!important}
