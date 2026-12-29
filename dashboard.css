@@ -318,17 +318,16 @@
 
 .room-warning-heading{display:flex;align-items:center;justify-content:space-between;color:#dce3ed;font-size:10px;font-weight:700}
 .room-warning-heading small{font-size:8px;color:#8993a2;font-weight:400}
-.room-warning-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7px;padding:7px 0;border-top:1px solid #293341;min-width:0}
-.room-warning-toggle{grid-column:1/-1;display:flex;align-items:center;gap:6px;color:#cbd4e0;font-size:9px}
-.room-warning-toggle input{accent-color:var(--mint);margin:0}
-.room-warning-seconds,.room-warning-sound{display:flex;flex-direction:column;gap:4px;min-width:0;color:#8993a2;font-size:8px}
-.room-warning-seconds input,.room-warning-sound select{box-sizing:border-box;width:100%;min-width:0;height:27px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:9px}
-/* Final compact override: checkbox, seconds and sound control share one row */
-.room-warning-row{grid-template-columns:78px 66px minmax(0,1fr)!important;align-items:center;gap:5px;padding:5px 0!important}
-.room-warning-toggle{grid-column:auto!important;white-space:nowrap;font-size:9px;gap:4px}
-.room-warning-seconds,.room-warning-sound{display:block!important;min-width:0}
-.room-warning-seconds span,.room-warning-sound span{display:none!important}
-.room-warning-seconds input,.room-warning-sound select{width:100%;height:28px;padding:3px 4px;font-size:9px}
+/* Notification controls use a single flex row to avoid grid sizing collisions */
+.room-warning-row{display:flex!important;align-items:center!important;gap:6px!important;padding:5px 0!important;border-top:1px solid #293341;min-width:0!important;width:100%;box-sizing:border-box}
+.room-warning-toggle{display:flex!important;flex:0 0 65px!important;grid-column:auto!important;align-items:center!important;gap:5px!important;color:#cbd4e0;font-size:9px;white-space:nowrap;overflow:visible!important;min-width:0}
+.room-warning-toggle input{accent-color:var(--mint);margin:0;flex:0 0 auto}
+.room-warning-seconds{display:flex!important;flex:0 0 112px!important;flex-direction:row!important;align-items:center!important;gap:5px!important;min-width:0!important;color:#8993a2;font-size:8px}
+.room-warning-seconds span,.room-warning-sound span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.room-warning-seconds input{box-sizing:border-box!important;flex:0 0 66px!important;width:66px!important;min-width:66px!important;height:28px;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:9px}
+.room-warning-seconds em{display:inline!important;position:static!important;flex:0 0 auto!important;font-style:normal!important;font-size:9px!important;white-space:nowrap!important}
+.room-warning-sound{display:block!important;flex:1 1 0!important;min-width:0!important}
+.room-warning-sound select{box-sizing:border-box!important;display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:28px;padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:9px}
 
 .room-desc{grid-row:5}
 .room-time{grid-row:6}
