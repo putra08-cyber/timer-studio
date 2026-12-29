@@ -529,3 +529,65 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .control-card .control-intro strong{font-size:clamp(11px,1vw,15px)}
  :fullscreen .control-card .control-intro-copy{font-size:clamp(9px,.8vw,12px)}
 }
+
+
+/* Dedicated phone fullscreen landscape profile: fit both timer and controls to short viewport.
+   Desktop/laptop fullscreen profiles remain untouched. */
+@media (orientation:landscape) and (max-width:600px) and (max-height:600px){
+ :fullscreen .remote-shell{
+  width:100%!important;min-width:0!important;min-height:100dvh!important;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
+ }
+ :fullscreen header{height:clamp(30px,8vh,42px)!important;min-height:0!important;padding:0 8px!important}
+ :fullscreen header .brand-lockup{gap:5px!important;font-size:9px!important}
+ :fullscreen #fullscreen{padding:5px 8px!important;font-size:9px!important}
+ :fullscreen .panel{
+  flex:1!important;min-height:0!important;width:100%!important;
+  margin:0!important;padding:clamp(6px,1.5vh,10px)!important;
+  border-radius:0!important;border-left:0!important;border-right:0!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;gap:clamp(8px,2vw,14px)!important;
+  align-content:stretch!important;overflow:hidden!important;
+ }
+ :fullscreen .timer-card,:fullscreen .control-card{
+  min-width:0!important;min-height:0!important;height:100%!important;
+  margin:0!important;padding:clamp(8px,1.8vw,14px)!important;
+  border-radius:14px!important;overflow:hidden!important;
+ }
+ :fullscreen .timer-card{display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;gap:clamp(3px,.8vh,6px)!important}
+ :fullscreen .timer-card .eyebrow{font-size:clamp(7px,1.5vw,9px)!important;letter-spacing:1px!important}
+ :fullscreen .timer-card #roomName{font-size:clamp(12px,2.8vw,18px)!important;line-height:1.15!important;margin:0!important}
+ :fullscreen .timer-card .hint{font-size:clamp(7px,1.6vw,9px)!important;line-height:1.25!important}
+ :fullscreen .timer-orbit{width:min(100%,clamp(110px,32vh,190px))!important;aspect-ratio:1!important;margin:0 auto!important;flex:0 1 auto!important}
+ :fullscreen .timer-symbol{font-size:clamp(13px,3.5vh,22px)!important}
+ :fullscreen .clock{font-size:clamp(32px,8.5vw,58px)!important;letter-spacing:-2px!important;line-height:1!important;margin:0!important}
+ :fullscreen .timer-state-pill{font-size:clamp(7px,1.6vw,10px)!important;padding:3px 8px!important;margin-top:3px!important}
+ :fullscreen .critical-indicator,:fullscreen .realtime-label{font-size:clamp(7px,1.5vw,9px)!important;margin:2px 0 0!important}
+ :fullscreen .primary-controls{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:5px!important;width:100%!important}
+ :fullscreen .primary-controls button{min-height:clamp(30px,8vh,42px)!important;padding:5px!important;font-size:clamp(9px,2vw,12px)!important;border-radius:10px!important}
+ :fullscreen .primary-controls #toggle:before{width:1.4em!important;height:1.4em!important;flex-basis:1.4em!important;font-size:.8em!important}
+ :fullscreen .control-card{display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;gap:clamp(5px,1.2vh,9px)!important}
+ :fullscreen .adjust-heading{gap:7px!important;margin:0!important;padding:0!important}
+ :fullscreen .adjust-heading:after{display:none!important}
+ :fullscreen .adjust-heading-icon{width:clamp(26px,6vw,38px)!important;height:clamp(26px,6vw,38px)!important;border-radius:9px!important;font-size:clamp(13px,3vw,20px)!important}
+ :fullscreen .adjust-title{font-size:clamp(11px,2.6vw,17px)!important;letter-spacing:-.3px!important}
+ :fullscreen .control-intro{padding:clamp(5px,1.2vh,8px)!important;grid-template-columns:auto minmax(0,1fr)!important;column-gap:6px!important;row-gap:2px!important;border-radius:9px!important}
+ :fullscreen .control-intro-icon{width:clamp(18px,4vw,26px)!important;height:clamp(18px,4vw,26px)!important;font-size:clamp(12px,2.8vw,18px)!important}
+ :fullscreen .control-intro strong{font-size:clamp(8px,1.8vw,11px)!important}
+ :fullscreen .control-intro-copy{font-size:clamp(7px,1.5vw,9px)!important;line-height:1.2!important}
+ :fullscreen .adjust-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:clamp(4px,1vw,7px)!important}
+ :fullscreen .adjust-grid button{min-height:0!important;padding:4px!important;border-radius:9px!important;font-size:clamp(8px,1.8vw,11px)!important;gap:4px!important}
+ :fullscreen .adjust-grid button:before{font-size:clamp(12px,2.8vw,18px)!important}
+ :fullscreen .adjust-grid button:nth-child(5){grid-column:1/-1!important;width:100%!important;min-height:0!important}
+ :fullscreen .control-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin:0!important;padding-top:5px!important}
+ :fullscreen .control-card .control-actions #undo,:fullscreen .control-card .control-actions #lock{min-height:clamp(30px,7vh,40px)!important;padding:4px!important;border-radius:9px!important;font-size:clamp(7px,1.7vw,10px)!important;gap:4px!important}
+ :fullscreen .control-card .control-actions #undo:before,:fullscreen .control-card .control-actions #lock:before{font-size:clamp(13px,3vw,19px)!important}
+ :fullscreen .connection-card{grid-template-columns:auto minmax(0,1fr) auto!important;gap:5px!important;padding:clamp(5px,1vh,8px)!important;border-radius:9px!important}
+ :fullscreen .wifi-icon{width:clamp(22px,5vw,32px)!important;height:clamp(22px,5vw,32px)!important;font-size:clamp(12px,2.8vw,18px)!important}
+ :fullscreen .connection-copy{gap:2px!important;padding-left:5px!important}
+ :fullscreen .connection-copy strong{font-size:clamp(8px,1.8vw,11px)!important}
+ :fullscreen .connection-copy span{font-size:clamp(6px,1.4vw,8px)!important}
+ :fullscreen .connection-copy small{font-size:clamp(6px,1.3vw,8px)!important}
+ :fullscreen .connection-badge{padding:3px 5px!important;font-size:clamp(6px,1.3vw,8px)!important}
+ :fullscreen .notice,:fullscreen footer{display:none!important}
+}
