@@ -238,3 +238,13 @@
  .room-preset-preview{width:min(100%,320px);aspect-ratio:16/9}
  .room-preset-preview .preview-clock{font-size:clamp(28px,6vw,40px)}
 }
+
+/* Minimal preset room card preview: optional logo, activity, room identity */
+.room-preset-preview{color:var(--preview-digit,#f4f6fa);background:var(--preview-bg,#10131a);font-family:"DM Mono",monospace}
+.room-preset-preview .room-preview-logo{display:block;width:auto;max-width:26%;max-height:18%;object-fit:contain;margin:0 auto clamp(7px,1vh,12px)}
+.room-preset-preview .room-preview-logo[hidden],.room-preset-preview [hidden]{display:none!important}
+.room-preset-preview .preview-caption{color:color-mix(in srgb,var(--preview-digit) 72%,#8cf0cf);font-size:clamp(6px,.55vw,9px);letter-spacing:2px;text-align:center}
+.room-preset-preview .preview-title{color:var(--preview-digit);font-family:Manrope,sans-serif;font-weight:700;text-align:center;max-width:90%;overflow-wrap:anywhere}
+.room-preset-preview .preview-clock{color:var(--preview-digit);font-family:"DM Mono",monospace}
+.room-preset-preview .preview-progress{width:70%;background:color-mix(in srgb,var(--preview-digit) 18%,transparent);border-radius:99px;overflow:hidden}
+.room-preset-preview .preview-progress i{display:block;width:65%;height:100%;background:var(--preview-digit);border-radius:99px}
