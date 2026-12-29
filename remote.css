@@ -759,3 +759,22 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .primary-controls #toggle:before{position:relative!important;top:0!important;transform:translate(1.5px,.25px)!important;font-family:Arial,sans-serif!important;}
  :fullscreen .primary-controls #toggle[data-mode="running"]:before{transform:translate(0,.25px)!important;letter-spacing:0!important;padding-right:0!important;}
 }
+
+/* Premium reset confirmation dialog — remains in fullscreen top layer */
+.reset-dialog{width:min(calc(100% - 32px),420px);padding:0;border:1px solid #1ca9d0;border-radius:24px;background:linear-gradient(145deg,#082a43,#041728 68%,#071e32);color:#f3faff;box-shadow:0 24px 90px #0009,inset 0 1px #ffffff16;overflow:hidden}
+.reset-dialog::backdrop{background:#010711b8;backdrop-filter:blur(7px)}
+.reset-dialog-shell{position:relative;padding:clamp(22px,5vw,32px);text-align:center}
+.reset-dialog-shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#00d8e51c,transparent 55%),radial-gradient(ellipse at 100% 100%,#ffc94d0d,transparent 45%)}
+.reset-dialog-icon{position:relative;display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border:1px solid #ff718088;border-radius:20px;background:linear-gradient(145deg,#49202e,#25182a);color:#ff8792;font-size:34px;box-shadow:0 0 26px #ff53601b}
+.reset-dialog-eyebrow{position:relative;font:800 9px var(--mono);letter-spacing:2px;color:#80cce9}
+.reset-dialog h2{position:relative;margin:10px 0 8px;font-size:clamp(23px,6vw,30px);font-weight:800;letter-spacing:-1px;color:#f5fbff}
+.reset-dialog p{position:relative;margin:0 auto;max-width:300px;font-size:12px;line-height:1.65;color:#a8c2d8}
+.reset-dialog-meta{position:relative;display:flex;align-items:center;justify-content:space-between;margin:22px 0 18px;padding:13px 15px;border:1px solid #1485aa66;border-radius:13px;background:#062338;color:#9cc5dc;font-size:11px}
+.reset-dialog-meta strong{font:700 19px var(--mono);color:#ffd34f;letter-spacing:-.5px}
+.reset-dialog-actions{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.reset-dialog-actions button{min-height:48px;padding:10px;border-radius:13px;font:800 12px var(--sans);cursor:pointer;transition:transform .15s,filter .15s}
+.reset-dialog-actions button:active{transform:scale(.98)}
+.reset-dialog-cancel{border:1px solid #ffffff20;background:#10283c;color:#d9e8f4}
+.reset-dialog-confirm{border:1px solid #ff8290;background:linear-gradient(145deg,#f34c60,#a8112e);color:#fff;box-shadow:0 5px 18px #f3445528}
+.reset-dialog-confirm span{font-size:17px;vertical-align:-1px;margin-right:6px}
+@media(max-width:380px){.reset-dialog-shell{padding:20px}.reset-dialog-icon{width:54px;height:54px;margin-bottom:12px}.reset-dialog-actions button{min-height:44px}}
