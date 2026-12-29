@@ -82,3 +82,7 @@
 .stage{--progress-height:5px;--progress-fill:linear-gradient(90deg,#8cf0cf,#9db9ff)}
 .track{height:var(--progress-height)!important;background:#ffffff20;border:1px solid color-mix(in srgb,var(--progress-fill) 35%,transparent);border-radius:999px;box-shadow:0 0 8px color-mix(in srgb,var(--progress-fill) 12%,transparent)}
 .track span{background:var(--progress-fill)!important;border-radius:999px;box-shadow:0 0 10px color-mix(in srgb,var(--progress-fill) 35%,transparent)}
+
+/* Optical centering for Orbitron: normalize spacing and center the glyph run within the full timer card. */
+.stage[data-timer-font="orbitron"] #clock{width:100%;display:block;text-align:center;margin-left:auto!important;margin-right:auto!important;letter-spacing:0!important;font-variant-numeric:tabular-nums;}
+.stage:fullscreen[data-timer-font="orbitron"] #clock{width:100%;text-align:center;letter-spacing:0!important;}
