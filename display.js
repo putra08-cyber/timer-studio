@@ -47,7 +47,7 @@ async function refreshPublic(){const {data,error}=await client.rpc("get_timer_ro
 refreshPublic().catch(()=>{});
 setInterval(()=>refreshPublic().catch(()=>{}),5000);
 }
-setInterval(()=>{if(!token){loadLocal();paint()}},250);
+setInterval(()=>{if(!token)loadLocal();if(room)paint()},250);
 window.addEventListener("storage",()=>{loadLocal();paint()});
 window.addEventListener("beforeunload",()=>{if(client&&channel)client.removeChannel(channel)});
 })();
