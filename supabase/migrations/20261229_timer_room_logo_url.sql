@@ -1,7 +1,7 @@
 -- Store a public image URL for each timer room (no image files uploaded).
 alter table public.timer_rooms add column if not exists logo_url text;
 
-drop function if exists public.get_timer_room_display(text);\
+drop function if exists public.get_timer_room_display(text);
 create function public.get_timer_room_display(p_token text)
 returns table(id uuid, name text, duration_seconds integer, remaining_seconds integer,
  status text, ends_at timestamptz, color text, logo_url text)
