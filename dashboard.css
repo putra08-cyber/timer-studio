@@ -253,3 +253,6 @@
 .room-preset-thumb i{height:var(--mini-progress-height,2px)!important;background:var(--mini-progress-color,var(--mini-color))!important;border-radius:999px}
 .room-preset-preview .preview-progress{height:var(--preview-progress-height,3px)!important;background:#ffffff25;border-radius:999px;overflow:hidden}
 .room-preset-preview .preview-progress i{background:var(--preview-progress-color,var(--preview-digit))!important;border-radius:999px}
+
+#createModal .thumb-track{height:var(--preset-progress-height,3px)!important;background:#ffffff30}
+#createModal .thumb-track i{background:var(--preset-progress-color,var(--preset-digit))!important}
