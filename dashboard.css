@@ -290,3 +290,12 @@
 .room-basic-settings label>div{display:flex;align-items:center;gap:5px}
 .room-basic-settings small{font-size:9px;color:#8993a2;white-space:nowrap}
 @media(max-width:520px){.room-basic-settings{grid-template-columns:minmax(0,1fr) 82px;gap:6px}}
+/* Position basic room settings immediately beneath the room title in the card grid */
+.room-basic-settings{grid-column:1;grid-row:3;min-width:0}
+.room-desc{grid-row:4}
+.room-time{grid-row:5}
+.room-meta{grid-row:6}
+.room-actions{grid-row:7}
+.room-preset-area{grid-row:1 / span 7}
+@media(max-width:850px){.room-basic-settings{grid-column:1;grid-row:auto!important}.room-preset-area{grid-row:auto!important}}
+
