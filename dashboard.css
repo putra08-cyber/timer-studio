@@ -261,3 +261,22 @@
 .room-preset-thumb span{font-family:var(--mini-font,monospace)!important}
 .room-preset-preview .preview-clock{font-family:var(--preview-font,"DM Mono",monospace)!important}
 #createModal .preset-thumb .thumb-clock{font-family:var(--preset-font,monospace)!important}
+
+
+/* Refined Barcode Access modal: clear dual links and compact copy action */
+.qr-modal{width:min(100% - 28px,460px);max-height:min(92vh,900px);overflow-y:auto;padding:clamp(18px,4vw,28px);border-color:#8cf0cf35;background:linear-gradient(160deg,#1b2230,#151a24 72%);}
+.qr-modal .eyebrow{color:#8cf0cf;letter-spacing:2px}
+.qr-modal h2{font-size:clamp(18px,3vw,22px);letter-spacing:-.4px}
+.qr-modal #qrRoomName{font-size:12px;color:#c1ccda}
+.qr-link-group{margin:14px 0;text-align:left}
+.qr-link-group>label{display:flex;justify-content:space-between;gap:10px;align-items:center;font:700 10px var(--mono);letter-spacing:1px;color:#8cf0cf}
+.qr-link-group>label small{font:10px Manrope,sans-serif;letter-spacing:0;color:#8793a5;text-align:right}
+.qr-link-row{display:flex;gap:7px;align-items:stretch}
+.qr-link-row .qr-url{flex:1;min-width:0;margin:7px 0 0;max-height:56px;overflow:auto;font-size:10px;line-height:1.5}
+.qr-copy-link{margin-top:7px;flex:0 0 42px;border:1px solid #8cf0cf35;border-radius:8px;background:#23333a;color:#a6f5d9;font-size:18px;cursor:pointer}
+.qr-copy-link:hover,.qr-copy:hover{filter:brightness(1.15)}
+.qr-modal .qr-code-wrap{margin:16px auto;padding:16px;min-width:0;min-height:0;width:fit-content;max-width:100%;border:1px solid #e6edf7;box-shadow:0 8px 30px #0002}
+.qr-modal .qr-code-wrap canvas,.qr-modal .qr-code-wrap img{width:min(280px,68vw)!important;height:min(280px,68vw)!important}
+.qr-modal .qr-copy{margin-top:7px}
+.qr-modal .qr-note{font-size:10px;color:#8997aa}
+@media(max-width:480px){.qr-modal{padding:20px 16px}.qr-link-group>label{align-items:flex-start;flex-direction:column;gap:3px}.qr-link-group>label small{text-align:left}.qr-modal .qr-code-wrap canvas,.qr-modal .qr-code-wrap img{width:min(240px,65vw)!important;height:min(240px,65vw)!important}}
