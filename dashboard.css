@@ -348,3 +348,8 @@
 .room-warning-toggle .notification-bell-2 b{background:#b96b12}
 .room-warning-toggle .notification-bell-3{background:#321d24;color:#ff6475}
 .room-warning-toggle .notification-bell-3 b{background:#bd2f45}
+
+/* Prevent the numbered bell badge from being clipped by the compact toggle label */
+.room-warning-toggle{overflow:visible;position:relative;padding-top:3px}
+.room-warning-toggle .notification-bell{overflow:visible;z-index:1}
+.room-warning-toggle .notification-bell b{top:-5px;right:-3px;z-index:2}
