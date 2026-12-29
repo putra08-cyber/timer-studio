@@ -784,3 +784,9 @@ body{min-height:100vh;min-height:100dvh}
 @media (max-width:600px) and (orientation:portrait) and (pointer:coarse){
  :fullscreen .clock{font-size:clamp(64px,19vw,112px)!important;letter-spacing:-.065em!important;line-height:1.02!important}
 }
+
+
+/* Enlarge the stopwatch symbol above the timer in phone portrait fullscreen. */
+@media (max-width:600px) and (orientation:portrait) and (pointer:coarse){
+ :fullscreen .timer-symbol{font-size:clamp(24px,6.5dvh,42px)!important;filter:drop-shadow(0 0 10px #00e5cb)!important}
+}
