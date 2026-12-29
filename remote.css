@@ -535,10 +535,14 @@ body{min-height:100vh;min-height:100dvh}
    Desktop/laptop fullscreen profiles remain untouched. */
 @media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
  :fullscreen .remote-shell{
-  width:100%!important;min-width:0!important;height:100dvh!important;min-height:100dvh!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  overflow:hidden!important;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
  }
- :fullscreen header{height:clamp(30px,8vh,42px)!important;min-height:0!important;padding:0 8px!important}
+ :fullscreen header{flex:0 0 clamp(30px,8vh,42px)!important;height:clamp(30px,8vh,42px)!important;min-height:0!important;padding:0 8px!important}
+ :fullscreen .panel{flex:1 1 0!important;height:auto!important;max-height:none!important;min-height:0!important;align-self:stretch!important}
+ :fullscreen footer{display:none!important}
  :fullscreen header .brand-lockup{gap:5px!important;font-size:9px!important}
  :fullscreen #fullscreen{padding:5px 8px!important;font-size:9px!important}
  :fullscreen .panel{
