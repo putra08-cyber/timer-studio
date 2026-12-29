@@ -2,7 +2,7 @@
 const params=new URLSearchParams(location.search),id=params.get("room"),token=params.get("token"),$=s=>document.getElementById(s);
 const previewMode=params.get("preview")==="1";
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
-let room,channel,client;
+let room,channel,client,roomSyncChannel;
 if(previewMode){
  let previewRoom={id:"preview",name:"Nama ruang timer",duration:10,remaining:600,status:"running",endsAt:Date.now()+600000,color:"mint-bg",logoUrl:"",activityName:"SESI TIMER",displayConfig:{}};
  function paintPreviewConfig(config){room={...previewRoom,...config,endsAt:Date.now()+Math.max(0,Number(config.remaining)||0)*1000};const cfg=room.displayConfig||{},stage=document.querySelector(".stage");stage.dataset.timerStyle=cfg.style||"digital";stage.dataset.timerFont=cfg.font||"mono";stage.style.setProperty("--digit-color",cfg.digitColor||"#f4f6fa");stage.style.setProperty("--solid-background",cfg.background||"#10131a");$("activityCaption").textContent=room.activityName||"SESI TIMER";$("activityCaption").style.display=cfg.showActivity===false?"none":"block";$("name").textContent=room.name||"Nama ruang timer";$("name").style.display=cfg.showRoomName===false?"none":"block";$("progress").parentElement.style.display=cfg.showProgress===false?"none":"block";const logo=$("roomLogo");if(room.logoUrl){logo.src=room.logoUrl;logo.hidden=false;logo.onerror=()=>{logo.hidden=true}}else{logo.removeAttribute("src");logo.hidden=true}$("clock").textContent=fmt(room.remaining);$("duration").textContent=fmt(room.duration*60)+" DURASI";$("state").textContent="TIMER BERJALAN";$("progress").style.width="65%";$("themePanel").hidden=true}
@@ -43,9 +43,9 @@ $("name").textContent="Koneksi Display belum siap";$("clock").textContent="--:--
 }
 if(token&&window.supabase?.createClient){
 client=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
-async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(error){console.error("Display token RPC failed:",error);if(!room){$("name").textContent="Gagal menghubungkan Display";$("clock").textContent="--:--";$("state").textContent=error.message||"RPC get_timer_room_display gagal";$("duration").textContent="";}return}if(data?.length){room=fromRow(data[0]);paint()}else if(!room){$("name").textContent="Token Display tidak valid";$("clock").textContent="--:--";$("state").textContent="Tautan tidak cocok atau telah dicabut. Buka Display baru dari Dashboard."; $("duration").textContent="";}}
+async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(error){console.error("Display token RPC failed:",error);if(!room){$("name").textContent="Gagal menghubungkan Display";$("clock").textContent="--:--";$("state").textContent=error.message||"RPC get_timer_room_display gagal";$("duration").textContent="";}return}if(data?.length){room=fromRow(data[0]);paint();if(!roomSyncChannel){roomSyncChannel=client.channel("timer-room-sync:"+room.id);roomSyncChannel.on("broadcast",{event:"room-updated"},({payload})=>{if(payload?.room){room=fromRow(payload.room);paint()}}).subscribe()}}else if(!room){$("name").textContent="Token Display tidak valid";$("clock").textContent="--:--";$("state").textContent="Tautan tidak cocok atau telah dicabut. Buka Display baru dari Dashboard."; $("duration").textContent="";}}
 refreshPublic().catch(()=>{});
-setInterval(()=>refreshPublic().catch(()=>{}),1000);
+setInterval(()=>refreshPublic().catch(()=>{}),5000);
 }
 setInterval(()=>{if(!token){loadLocal();paint()}},250);
 window.addEventListener("storage",()=>{loadLocal();paint()});
