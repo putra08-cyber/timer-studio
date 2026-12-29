@@ -44,3 +44,67 @@
   .remote-shell{width:min(100% - 32px,560px)}
   .panel{margin:20px 0}
 }
+
+/* Adaptive screen profiles: laptop full/half, phone landscape/portrait */
+html{min-height:100%;background:var(--bg)}
+body{min-height:100vh;min-height:100dvh}
+.remote-shell{min-height:100vh;min-height:100dvh}
+#fullscreen{border:1px solid #ffffff20;background:#202733;color:#d1d9e3;border-radius:8px;padding:8px 11px;font:700 10px var(--sans);cursor:pointer;white-space:nowrap}
+#fullscreen:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media (min-width:601px) and (orientation:landscape){
+ .remote-shell{width:min(100% - 40px,1400px)}
+ header{height:54px;flex-shrink:0;padding:0 4px}
+ .panel{margin:clamp(10px,2.5vh,24px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);row-gap:clamp(6px,1.2vh,14px);align-content:center;
+  grid-template-areas:"eyebrow adjustTitle" "roomName adjustGrid" "hint adjustGrid" "clock undo" "critical lock" "status notice" "connection notice" "primary notice"}
+ .eyebrow{grid-area:eyebrow}
+ #roomName{grid-area:roomName;margin:4px 0;font-size:clamp(22px,2.4vw,36px)}
+ .hint{grid-area:hint;font-size:clamp(10px,.9vw,13px);line-height:1.5}
+ .clock{grid-area:clock;font-size:clamp(64px,8vw,120px);letter-spacing:-3px;margin:clamp(8px,2vh,20px) 0;line-height:1.1}
+ .critical-indicator{grid-area:critical;margin:0;font-size:10px}
+ .status{grid-area:status;margin:0;font-size:10px}
+ .connection{grid-area:connection;margin:0;font-size:9px}
+ .primary-controls{grid-area:primary;gap:10px}
+ .primary-controls button{padding:12px 10px;min-height:44px}
+ .adjust-title{grid-area:adjustTitle;margin:0 0 4px}
+ .adjust-grid{grid-area:adjustGrid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-self:stretch}
+ .adjust-grid button{padding:10px 8px;min-height:42px}
+ .undo-control{grid-area:undo;margin:0;padding:11px;min-height:42px}
+ .lock-control{grid-area:lock;margin:0;padding:11px;min-height:42px}
+ .notice{grid-area:notice;margin:0;padding:12px;font-size:10px;line-height:1.5;align-self:stretch;display:flex;align-items:center}
+ footer{padding:8px;font-size:8px}
+}
+/* Laptop large viewport: spacious profile; half-screen: compact profile */
+@media (min-width:900px) and (min-height:700px) and (orientation:landscape){
+ .remote-shell{width:min(100% - 64px,1500px)}
+ header{height:64px}
+ .panel{padding:clamp(28px,4vh,48px) clamp(34px,4vw,60px);column-gap:clamp(44px,5vw,80px);row-gap:clamp(10px,1.6vh,18px)}
+ .clock{font-size:clamp(90px,8.5vw,150px);margin:clamp(16px,3vh,32px) 0}
+ .primary-controls button{min-height:54px;font-size:12px}
+ .adjust-grid button{min-height:50px;font-size:12px}
+ .undo-control,.lock-control{min-height:48px;font-size:11px}
+ .notice{font-size:11px}
+ footer{padding:14px}
+}
+/* Phone portrait: fluid panel occupies viewport without horizontal gutters */
+@media(max-width:600px) and (orientation:portrait){
+ .remote-shell{width:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ header{height:50px;flex-shrink:0;padding:0 12px}
+ .panel{margin:0;border-radius:0;border-left:0;border-right:0;box-shadow:none;flex:1;padding:clamp(16px,3.5vh,26px) clamp(14px,4vw,22px)}
+ .clock{font-size:clamp(58px,18vw,92px);margin:clamp(12px,2.5vh,24px) 0 5px}
+ footer{padding:8px;font-size:8px}
+ #fullscreen{padding:7px 9px;font-size:9px}
+}
+/* Phone landscape: low-height viewport optimized */
+@media(max-height:520px) and (orientation:landscape) and (max-width:900px){
+ .remote-shell{width:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ header{height:40px;padding:0 10px}
+ .panel{margin:0;border-radius:0;border-left:0;border-right:0;flex:1;padding:10px 14px;column-gap:16px;row-gap:3px}
+ .clock{font-size:clamp(42px,12vh,68px);margin:4px 0;letter-spacing:-2px}
+ .primary-controls button,.adjust-grid button,.undo-control,.lock-control{min-height:32px;padding:6px;font-size:9px}
+ .notice{font-size:8px;padding:7px}
+ footer{padding:3px}
+}
+:fullscreen{background:var(--bg)}
+:fullscreen .remote-shell{width:min(100% - 32px,1500px);min-height:100vh;min-height:100dvh}
+:fullscreen header{flex-shrink:0}
+:fullscreen .panel{flex:1}
