@@ -248,3 +248,8 @@
 .room-preset-preview .preview-clock{color:var(--preview-digit);font-family:"DM Mono",monospace}
 .room-preset-preview .preview-progress{width:70%;background:color-mix(in srgb,var(--preview-digit) 18%,transparent);border-radius:99px;overflow:hidden}
 .room-preset-preview .preview-progress i{display:block;width:65%;height:100%;background:var(--preview-digit);border-radius:99px}
+
+/* Preset thumbnails and room preview honor the selected progress-bar variation. */
+.room-preset-thumb i{height:var(--mini-progress-height,2px)!important;background:var(--mini-progress-color,var(--mini-color))!important;border-radius:999px}
+.room-preset-preview .preview-progress{height:var(--preview-progress-height,3px)!important;background:#ffffff25;border-radius:999px;overflow:hidden}
+.room-preset-preview .preview-progress i{background:var(--preview-progress-color,var(--preview-digit))!important;border-radius:999px}
