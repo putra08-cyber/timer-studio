@@ -1,6 +1,13 @@
 (()=>{
-const params=new URLSearchParams(location.search),id=params.get("room"),token=params.get("token"),$=s=>document.getElementById(s);
+const params=new URLSearchParams(location.search),id=params.get("room"),$=s=>document.getElementById(s);let token=params.get("token")||localStorage.getItem("timerstudio.display.paired.token");
 const previewMode=params.get("preview")==="1";
+if(!token&&!params.get("preview")){
+ const stage=document.querySelector(".stage"),pairScreen=$("pairingScreen");
+ if(stage)stage.hidden=true;if(pairScreen)pairScreen.hidden=false;
+ const pairClient=window.supabase?.createClient?.("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
+ $("pairingForm")?.addEventListener("submit",async e=>{e.preventDefault();const code=$("pairingCode").value.trim(),msg=$("pairingMessage"),btn=$("pairingSubmit");if(!pairClient){msg.textContent="Koneksi database belum siap. Periksa internet lalu muat ulang.";return}btn.disabled=true;btn.textContent="Menghubungkan…";msg.textContent="Memvalidasi kode pairing…";try{const {data,error}=await pairClient.rpc("redeem_timer_display_pair_code",{p_code:code});if(error)throw error;const pairedToken=data?.[0]?.display_token;if(!pairedToken)throw new Error("Kode tidak valid atau sudah digunakan.");localStorage.setItem("timerstudio.display.paired.token",pairedToken);msg.textContent="Berhasil terhubung. Membuka Display…";location.replace("display.html?token="+encodeURIComponent(pairedToken));}catch(err){msg.textContent=err.message||"Kode salah, kedaluwarsa, atau telah digunakan.";btn.disabled=false;btn.textContent="Hubungkan Display"}});
+}
+
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
 let room,channel,client,roomSyncChannel,clockOffset=0,clockSamples=[];
 async function syncServerClock(){const t0=Date.now(),{data,error}=await client.rpc("timer_room_clock",{p_token:token}),t1=Date.now();if(error||data==null)return;clockSamples.push(t1-t0);if(clockSamples.length>9)clockSamples.shift();clockOffset=Number(data)-((t0+t1)/2)}
