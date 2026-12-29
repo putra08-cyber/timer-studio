@@ -256,3 +256,8 @@
 
 #createModal .thumb-track{height:var(--preset-progress-height,3px)!important;background:#ffffff30}
 #createModal .thumb-track i{background:var(--preset-progress-color,var(--preset-digit))!important}
+
+/* Preset 3: Orbitron typography appears consistently in preset thumbnails and room preview. */
+.room-preset-thumb span{font-family:var(--mini-font,monospace)!important}
+.room-preset-preview .preview-clock{font-family:var(--preview-font,"DM Mono",monospace)!important}
+#createModal .preset-thumb .thumb-clock{font-family:var(--preset-font,monospace)!important}
