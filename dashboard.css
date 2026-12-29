@@ -75,3 +75,42 @@
 #createModal .editor-preview{width:100%;aspect-ratio:16/9;min-height:0;height:auto;position:relative;overflow:hidden;border:1px solid #ffffff18;border-radius:10px;background:#10131a}
 #createModal .display-iframe-viewport{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 #createModal #displayPreviewFrame{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:top left;background:#10131a}
+
+/* TIMER EDITOR redesign: stronger hierarchy, premium controls and proportional live stage. */
+#createModal .create-modal{width:min(1240px,calc(100vw - 40px))!important;max-width:1240px!important;max-height:calc(100dvh - 32px)!important;padding:30px clamp(22px,3vw,38px)!important;border:1px solid #34404e!important;border-radius:20px!important;background:radial-gradient(ellipse at 88% 0%,#20354855,transparent 34%),linear-gradient(145deg,#1c232e,#121720 70%)!important;box-shadow:0 35px 100px #0009,inset 0 1px #ffffff08!important}
+#createModal .modal-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#174c45,#20332f);border:1px solid #5bd6b333;color:#8cf0cf;font-size:22px;box-shadow:0 8px 24px #00b98b15}
+#createModal .eyebrow{color:#8cf0cf;letter-spacing:1.8px;font-size:9px}
+#createModal .create-modal h2{font-size:clamp(24px,2.5vw,32px);letter-spacing:-1.2px;margin:8px 0}
+#createModal .create-modal>p{font-size:11px;color:#98a5b5;margin-bottom:24px}
+#createModal .create-modal form>label{font-size:10px;color:#b8c5d3;font-weight:700;letter-spacing:.15px;margin-bottom:9px}
+#createModal .create-modal form>input,#createModal .room-color-select,#createModal .duration-wrap{background:#111720!important;border:1px solid #354252!important;border-radius:10px!important;min-height:43px!important;color:#edf5fb!important;font-size:12px!important;transition:border-color .16s,box-shadow .16s!important}
+#createModal .create-modal form>input:focus,#createModal .room-color-select:focus,#createModal .duration-wrap:focus-within{border-color:#70cbb0!important;box-shadow:0 0 0 3px #8cf0cf12!important;outline:none!important}
+#createModal #roomName{font-size:13px!important;font-weight:700!important}
+#createModal #roomActivity{margin-bottom:20px}
+#createModal .timer-editor{position:relative;margin:10px 0 20px!important;padding:20px!important;border:1px solid #354252!important;border-radius:16px!important;background:linear-gradient(145deg,#171f2a,#131a23)!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;column-gap:clamp(18px,2.4vw,32px)!important;row-gap:13px!important;box-shadow:inset 0 1px #ffffff06!important}
+#createModal .editor-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 0 14px!important;margin:0 0 2px!important;border-bottom:1px solid #ffffff10!important}
+#createModal .editor-heading strong{font-size:13px!important;color:#f1f6fb!important;letter-spacing:-.2px}
+#createModal .editor-heading span{font-size:10px!important;color:#8292a4!important}
+#createModal .timer-editor>label{font-size:10px!important;color:#aebdcd!important;font-weight:700!important;margin:0!important;align-self:end!important}
+#createModal .timer-editor>select,#createModal .timer-editor>input[type=url]{min-height:42px!important;padding:10px 12px!important;border:1px solid #354252!important;border-radius:10px!important;background:#0e151e!important;color:#edf5fb!important;font-size:12px!important;outline:none!important}
+#createModal .timer-editor>select:focus,#createModal .timer-editor>input[type=url]:focus{border-color:#70cbb0!important;box-shadow:0 0 0 3px #8cf0cf12!important}
+#createModal .editor-colors{gap:12px!important}
+#createModal .editor-colors label{font-size:10px!important;color:#aebdcd!important;font-weight:700!important;gap:8px!important}
+#createModal .editor-colors input{height:42px!important;padding:4px!important;border:1px solid #354252!important;border-radius:10px!important;background:#0e151e!important;cursor:pointer}
+#createModal #roomLogoUrl{margin:0!important}
+#createModal .timer-editor>.preview-note{font-size:9px!important;color:#7f90a3!important;line-height:1.5!important}
+#createModal .editor-toggles{gap:8px!important;padding:7px 0 0!important}
+#createModal .editor-toggles label{display:flex!important;align-items:center!important;gap:10px!important;padding:10px 12px!important;margin:0!important;border:1px solid #2d3948!important;border-radius:9px!important;background:#111923!important;color:#bdc9d6!important;font-size:10px!important;cursor:pointer!important;transition:border-color .15s,background .15s!important}
+#createModal .editor-toggles label:has(input:checked){border-color:#347d6b!important;background:#15302b!important;color:#d9fff1!important}
+#createModal .editor-toggles input{accent-color:#8cf0cf;width:15px;height:15px;margin:0!important}
+#createModal .editor-preview{grid-column:2!important;grid-row:2 / span 9!important;align-self:start!important;position:sticky!important;top:0!important;min-height:0!important;aspect-ratio:16/9!important;height:auto!important;border:1px solid #43566a!important;border-radius:14px!important;background:#0b1119!important;box-shadow:0 18px 45px #0004!important;padding:0!important;overflow:hidden!important}
+#createModal .display-iframe-viewport{inset:0!important;border-radius:13px!important}
+#createModal #displayPreviewFrame{border:0!important}
+#createModal .room-color-select{margin-bottom:18px!important}
+#createModal .duration-wrap{padding:0 13px!important;margin-bottom:18px!important}
+#createModal .duration-wrap input{font-size:16px!important;font-weight:700!important}
+#createModal .modal-actions{margin-top:18px!important;padding-top:18px!important;border-top:1px solid #ffffff10!important}
+#createModal .modal-actions .secondary,#createModal .modal-actions .primary{min-height:42px!important;border-radius:10px!important;padding:11px 18px!important}
+#createModal .modal-actions .primary{box-shadow:0 6px 18px #8cf0cf15!important}
+#createModal .preview-note{font-size:9px!important;color:#748396!important}
+@media(max-width:760px){#createModal .create-modal{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;padding:22px 16px!important;border-radius:16px!important}#createModal .timer-editor{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important;padding:14px!important}#createModal .editor-heading,#createModal .timer-editor>label[for="displayStyle"],#createModal #displayStyle,#createModal .timer-editor>label[for="displayFont"],#createModal #displayFont,#createModal .editor-colors,#createModal .timer-editor>label[for="roomLogoUrl"],#createModal #roomLogoUrl,#createModal .timer-editor>.preview-note,#createModal .editor-toggles,#createModal .editor-preview{grid-column:1!important;grid-row:auto!important}#createModal .editor-preview{position:relative!important;top:auto!important;width:100%!important;aspect-ratio:16/9!important;height:auto!important;margin-top:6px!important}#createModal .editor-heading{flex-wrap:wrap!important}}
