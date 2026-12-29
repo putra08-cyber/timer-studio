@@ -465,3 +465,33 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .primary-controls #toggle{min-height:52px!important}
  :fullscreen .primary-controls #reset{min-height:46px!important}
 }
+
+/* Pause control: match the agreed premium amber/gold reference */
+@media (min-width:601px) and (orientation:landscape){
+ :fullscreen .primary-controls #toggle{
+  min-height:clamp(72px,10vh,98px)!important;
+  padding:clamp(12px,1.5vh,18px) clamp(20px,2vw,34px)!important;
+  gap:clamp(12px,1.25vw,22px)!important;
+  border-radius:clamp(20px,1.8vw,30px)!important;
+  background:linear-gradient(145deg,#ffd95c 0%,#f6ad16 42%,#c87908 100%)!important;
+  border:3px solid #ffe477!important;color:#fffdf5!important;
+  font-size:clamp(19px,1.9vw,32px)!important;font-weight:900!important;
+  text-shadow:0 2px 4px #70400075!important;
+  box-shadow:0 0 24px #ffc42e55,inset 0 2px 5px #fff9c888,inset 0 -5px 10px #9b520044!important;
+ }
+ :fullscreen .primary-controls #toggle:before{
+  width:clamp(1.55em,2.6vw,1.9em)!important;height:clamp(1.55em,2.6vw,1.9em)!important;
+  flex:0 0 clamp(1.55em,2.6vw,1.9em)!important;border:2px solid #fff!important;
+  background:linear-gradient(145deg,#fff,#f3f5f7)!important;color:#b87505!important;
+  box-shadow:0 3px 10px #77450055,inset 0 1px 2px #fff!important;
+  font-size:1.05em!important;font-weight:1000!important;
+ }
+ :fullscreen .primary-controls #toggle[data-mode="paused"],
+ :fullscreen .primary-controls #toggle[data-mode="ready"]{
+  background:linear-gradient(145deg,#13e4b8 0%,#08b99b 45%,#078b80 100%)!important;
+  border-color:#39f5d0!important;
+  box-shadow:0 0 24px #00e4bc45,inset 0 2px 5px #ffffff66,inset 0 -5px 10px #005d5544!important;
+ }
+ :fullscreen .primary-controls #toggle[data-mode="paused"]:before,
+ :fullscreen .primary-controls #toggle[data-mode="ready"]:before{color:#07836f!important}
+}
