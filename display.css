@@ -3,10 +3,7 @@
 .theme-panel .settings-subtitle{font-size:11px;color:#8cf0cf;border-top:1px solid #ffffff15;padding-top:10px}
 .theme-panel label.warning-check{display:flex;align-items:center;gap:8px;font-size:11px}
 .theme-panel input[type=checkbox]{accent-color:#8cf0cf}
-.stage[data-warning="5"] #clock{color:#f5c46a}
-.stage[data-warning="1"] #clock{color:#ff9b70}
-.stage[data-warning="10"] #clock{color:#ff647c;animation:warningPulse 1s ease-in-out infinite alternate}
-@keyframes warningPulse{from{opacity:1}to{opacity:.58}}
+/* Temporary: warning thresholds no longer override preset digit colors. Preset color remains consistent throughout the countdown. */
 
 /* Immersive fullscreen: expand timer card and scale the clock to the viewport. */
 .stage:fullscreen{width:100vw;height:100vh;height:100dvh;min-height:0;padding:clamp(12px,2.2vh,28px) clamp(16px,2.5vw,40px);background:#000;display:flex;flex-direction:column;overflow:hidden}
