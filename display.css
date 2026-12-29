@@ -80,3 +80,8 @@
 .display-tools{gap:18px}
 #themeToggle,.theme-panel{display:none!important}
 @media(max-width:600px){.display-header{align-items:flex-start;flex-wrap:wrap}.display-brand{gap:10px}.brand-lockup{font-size:12px}.display-tools{gap:9px}.display-tools .live{font-size:8px;letter-spacing:1px}}
+
+/* Preset 2 Minimalis Cyan: thicker, glowing progress bar */
+.stage{--progress-height:5px;--progress-fill:linear-gradient(90deg,#8cf0cf,#9db9ff)}
+.track{height:var(--progress-height)!important;background:linear-gradient(90deg,#123b61,#244c7b);border:1px solid #3a75a9;border-radius:999px;box-shadow:0 0 12px #00dfff20}
+.track span{background:var(--progress-fill)!important;border-radius:999px;box-shadow:0 0 10px #00dfff50}
