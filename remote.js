@@ -15,5 +15,5 @@ $("toggle").addEventListener("click",async()=>{if(!room)return;await syncClock()
 $("reset").addEventListener("click",async()=>{if(!room||!confirm("Reset timer ke durasi awal?"))return;await save({status:"ready",remaining_seconds:room.duration_seconds,ends_at:null})});
 document.querySelectorAll("button[data-seconds]").forEach(b=>b.addEventListener("click",async()=>{if(!room)return;const next=Math.max(0,left(room)+Number(b.dataset.seconds));let status=room.status,ends_at=room.ends_at;if(status==="running"){if(next===0){status="finished";ends_at=null}else ends_at=new Date(serverNow()+next*1000).toISOString()}else if(status==="finished"&&next>0){status="paused";ends_at=null}await save({remaining_seconds:next,status,ends_at})}));
 if(!token){$("roomName").textContent="Token Remote tidak ditemukan";$("notice").textContent="Gunakan link Remote yang dibuat dari dashboard pemilik."}else{syncClock();refresh()}
-setInterval(()=>{if(room)paint();refresh();syncClock()},5000);
+setInterval(()=>{if(room)paint()},250);\nsetInterval(()=>{refresh()},5000);\nsetInterval(()=>{syncClock()},2000);
 })();
