@@ -43,6 +43,9 @@ $("name").textContent="Koneksi Display belum siap";$("clock").textContent="--:--
 }
 if(token&&window.supabase?.createClient){
 client=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
+channel=client.channel("timer-display-control:"+token);
+channel.on("broadcast",{event:"display-fullscreen"},async({payload})=>{try{if(payload?.action==="enter"){if(!document.fullscreenElement)await document.querySelector(".stage").requestFullscreen()}else if(payload?.action==="exit"&&document.fullscreenElement){await document.exitFullscreen()}}catch(error){console.warn("Remote fullscreen command blocked by browser policy:",error);$("state").textContent="Browser menolak fullscreen jarak jauh. Gunakan tombol Layar Penuh pada Display."}});
+channel.subscribe();
 async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(error){console.error("Display token RPC failed:",error);if(!room){$("name").textContent="Gagal menghubungkan Display";$("clock").textContent="--:--";$("state").textContent=error.message||"RPC get_timer_room_display gagal";$("duration").textContent="";}return}if(data?.length){room=fromRow(data[0]);paint()}else if(!room){$("name").textContent="Token Display tidak valid";$("clock").textContent="--:--";$("state").textContent="Tautan tidak cocok atau telah dicabut. Buka Display baru dari Dashboard."; $("duration").textContent="";}}
 refreshPublic().catch(()=>{});
 setInterval(()=>refreshPublic().catch(()=>{}),1000);
