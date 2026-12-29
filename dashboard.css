@@ -42,3 +42,11 @@
 #createModal .editor-preview #editorPreviewRoom{order:4}
 #createModal .editor-preview #editorPreviewClock{order:5}
 #createModal .editor-preview #editorPreviewTrack{order:6}
+
+/* Ensure the editor live preview orders its elements deterministically to match Display. */
+#createModal .editor-preview #editorPreviewLogo{order:1!important}
+#createModal .editor-preview>small{order:2!important}
+#createModal .editor-preview #editorPreviewCaption{order:3!important}
+#createModal .editor-preview #editorPreviewRoom{order:4!important}
+#createModal .editor-preview #editorPreviewClock{order:5!important}
+#createModal .editor-preview #editorPreviewTrack{order:6!important}
