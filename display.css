@@ -103,5 +103,9 @@
   font-variant-numeric:tabular-nums lining-nums;
 }
 
+/* Optical centering adjustment: nudge the fullscreen numeric line slightly left. */
+.stage:fullscreen:not([data-timer-style="circle"]) .timer #clock{transform:translateX(clamp(-24px,-1.25vw,-12px));}
+@media(max-width:700px){.stage:fullscreen:not([data-timer-style="circle"]) .timer #clock{transform:translateX(clamp(-12px,-1vw,-4px));}}
+
 /* Pairing entry screen for a Display device opened directly at /display. */
 .pairing-screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#10131a;color:#f4f6fa;font-family:Manrope,sans-serif}.pairing-screen[hidden],.stage[hidden]{display:none!important}.pairing-card{width:min(100%,440px);padding:clamp(24px,5vw,38px);border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#1a2230,#111720);box-shadow:0 24px 70px #0005}.pairing-eyebrow{font:700 10px "DM Mono",monospace;letter-spacing:2px;color:#8cf0cf;text-align:center}.pairing-card h1{font-size:clamp(23px,5vw,30px);letter-spacing:-.8px;text-align:center;margin:16px 0 10px}.pairing-card>p{font-size:13px;line-height:1.65;color:#aab3c1;text-align:center;margin:0 0 24px}.pairing-card form{display:grid;gap:10px}.pairing-card label{font:700 11px "DM Mono",monospace;letter-spacing:1px;color:#8cf0cf}.pairing-card input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #ffffff20;border-radius:10px;background:#0b111a;color:#fff;font:700 30px "DM Mono",monospace;letter-spacing:10px;text-align:center;outline:none}.pairing-card input:focus{border-color:#8cf0cf80}.pairing-card button{padding:13px;border:1px solid #8cf0cf40;border-radius:10px;background:#263746;color:#e8fff8;font-weight:800;cursor:pointer}.pairing-card button:disabled{opacity:.6;cursor:wait}#pairingMessage{margin-top:16px;font-size:11px;line-height:1.6;color:#9aa8bb;text-align:center}
