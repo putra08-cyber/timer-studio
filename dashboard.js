@@ -11,26 +11,14 @@ const key=()=>"timerstudio.rooms."+uid;
 const accessKey=id=>"timerstudio.access."+uid+"."+id;
 const makeToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
 async function stableTokens(roomId){
-let tokens;try{tokens=JSON.parse(localStorage.getItem(accessKey(roomId))||"null")}catch{}
-if(tokens?.displayToken&&tokens?.remoteToken){
-  // Verify cached tokens against the database before reusing them. A stale local
-  // cache must not repeatedly produce a "Token Display tidak valid" link.
-  const [displayCheck,remoteCheck]=await Promise.all([
-    sb.rpc("get_timer_room_display",{p_token:tokens.displayToken}),
-    sb.rpc("get_timer_room_remote",{p_token:tokens.remoteToken})
-  ]);
-  if(!displayCheck.error&&!remoteCheck.error&&
-     displayCheck.data?.some(row=>row.id===roomId)&&
-     remoteCheck.data?.some(row=>row.id===roomId))return tokens;
-  console.warn("Cached room access tokens are stale or invalid; rotating tokens.",{
-    displayError:displayCheck.error?.message,remoteError:remoteCheck.error?.message
-  });
-}
-tokens={displayToken:makeToken(),remoteToken:makeToken()};
-const {error}=await sb.rpc("set_timer_room_access_tokens",{p_room_id:roomId,p_display_token:tokens.displayToken,p_remote_token:tokens.remoteToken});
-if(error)throw error;
-localStorage.setItem(accessKey(roomId),JSON.stringify(tokens));
-return tokens;
+  // Access tokens are persisted in Supabase and retrieved through an owner-checked RPC,
+  // so the same signed-in account receives identical links on every device.
+  const {data,error}=await sb.rpc("get_or_create_timer_room_access_tokens",{p_room_id:roomId});
+  if(error)throw error;
+  const tokens={displayToken:data?.[0]?.display_token,remoteToken:data?.[0]?.remote_token};
+  if(!tokens.displayToken||!tokens.remoteToken)throw new Error("Database tidak mengembalikan token akses ruang.");
+  try{localStorage.setItem(accessKey(roomId),JSON.stringify(tokens))}catch{}
+  return tokens;
 }
 const editorDefaults={style:"digital",font:"mono",digitColor:"#f4f6fa",background:"#10131a",showActivity:true,showRoomName:true,showProgress:true};function readEditor(){return{style:$("displayStyle").value,font:$("displayFont").value,digitColor:$("digitColor").value,background:$("solidBackground").value,showActivity:$("showActivity").checked,showRoomName:$("showRoomName").checked,showProgress:$("showProgress").checked}}function loadEditor(cfg){cfg={...editorDefaults,...cfg};$("displayStyle").value=cfg.style;$("displayFont").value=cfg.font;$("digitColor").value=cfg.digitColor;$("solidBackground").value=cfg.background;$("showActivity").checked=cfg.showActivity;$("showRoomName").checked=cfg.showRoomName;$("showProgress").checked=cfg.showProgress;updateEditorPreview()}function updateEditorPreview(){const c=readEditor(),frame=$("displayPreviewFrame"),viewport=$("displayPreviewViewport");if(!frame||!viewport)return;const scale=viewport.clientWidth/1920;frame.style.transform="scale("+scale+")";frame.style.height="1080px";const minutes=Math.max(1,Math.round(Number($("roomDuration").value)||10));frame.contentWindow?.postMessage({type:"TIMER_STUDIO_LIVE_PREVIEW",config:{name:$("roomName").value.trim()||"Nama ruang timer",duration:minutes,remaining:minutes*60,status:"running",activityName:$("roomActivity").selectedOptions[0]?.textContent||"SESI TIMER",logoUrl:$("roomLogoUrl").value.trim(),displayConfig:{style:c.style,font:c.font,digitColor:c.digitColor,background:c.background,showActivity:c.showActivity,showRoomName:c.showRoomName,showProgress:c.showProgress}}},location.origin);}["displayStyle","displayFont","digitColor","solidBackground","showActivity","showRoomName","showProgress","roomLogoUrl","roomActivity","roomDuration","roomName"].forEach(id=>$(id).addEventListener("input",updateEditorPreview));const previewFrame=$("displayPreviewFrame");previewFrame?.addEventListener("load",updateEditorPreview);window.addEventListener("resize",updateEditorPreview);
 const toRow=r=>({id:r.id,owner_id:uid,name:r.name,duration_seconds:r.duration*60,remaining_seconds:left(r),status:r.status,ends_at:r.endsAt,color:r.color,logo_url:r.logoUrl||null,display_config:r.displayConfig||{},activity_id:r.activityId||null,updated_at:new Date().toISOString()});
