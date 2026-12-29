@@ -374,4 +374,11 @@
 .room-warning-seconds input{width:0!important;flex:1 1 0!important;min-width:0!important;box-sizing:border-box!important}
 .room-warning-seconds em{flex:0 0 auto!important;font-size:9px!important;white-space:nowrap!important}
 .room-warning-sound{min-width:0!important;width:100%!important}
+.room-warning-sound select{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}/* Precise spacing: reduce only the gap between bell group and seconds field */
+.room-warning-row{grid-template-columns:56px minmax(76px,.85fr) minmax(85px,1fr)!important;column-gap:4px!important;row-gap:6px!important;justify-content:stretch!important;min-width:0!important}
+.room-warning-toggle{gap:3px!important;min-width:0!important;overflow:visible!important}
+.room-warning-seconds{min-width:0!important;width:100%!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:3px!important}
+.room-warning-seconds input{width:0!important;flex:1 1 0!important;min-width:0!important;box-sizing:border-box!important}
+.room-warning-seconds em{flex:0 0 auto!important;font-size:9px!important;white-space:nowrap!important}
+.room-warning-sound{min-width:0!important;width:100%!important}
 .room-warning-sound select{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
