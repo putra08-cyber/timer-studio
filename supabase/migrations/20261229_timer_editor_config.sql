@@ -1,5 +1,5 @@
 alter table public.timer_rooms add column if not exists display_config jsonb not null default '{}'::jsonb;
-create or replace function public.get_timer_room_display(p_token text)
+drop function if exists public.get_timer_room_display(text);\ncreate function public.get_timer_room_display(p_token text)
 returns table(id uuid,name text,duration_seconds integer,remaining_seconds integer,status text,ends_at timestamptz,color text,logo_url text,display_config jsonb,activity_name text)
 language sql security definer set search_path=public,extensions
 as $$
