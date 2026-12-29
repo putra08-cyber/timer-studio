@@ -28,6 +28,10 @@ const cfg=room.displayConfig||{};const stage=document.querySelector(".stage");st
 $("state").textContent=room.status==="running"?"TIMER BERJALAN":room.status==="paused"?"TIMER DIJEDA":room.status==="finished"||left===0?"WAKTU HABIS":"MENUNGGU TIMER DIMULAI";
 $("progress").style.width=Math.min(100,Math.max(0,left/(room.duration*60)*100))+"%";stage.style.setProperty("--progress-angle",Math.min(100,Math.max(0,left/(room.duration*60)*100))*3.6+"deg")}
 if(!token)loadLocal();finishPlayed=room?.status==="finished";paint();
+if(token&&!window.supabase?.createClient){
+console.error("Supabase JS SDK tidak termuat pada Display.");
+$("name").textContent="Koneksi Display belum siap";$("clock").textContent="--:--";$("state").textContent="Library Supabase tidak termuat. Muat ulang halaman atau periksa koneksi CDN."; $("duration").textContent="";
+}
 if(token&&window.supabase?.createClient){
 client=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
 async function refreshPublic(){const {data,error}=await client.rpc("get_timer_room_display",{p_token:token});if(error){console.error("Display token RPC failed:",error);if(!room){$("name").textContent="Gagal menghubungkan Display";$("clock").textContent="--:--";$("state").textContent=error.message||"RPC get_timer_room_display gagal";$("duration").textContent="";}return}if(data?.length){room=fromRow(data[0]);paint()}else if(!room){$("name").textContent="Token Display tidak valid";$("clock").textContent="--:--";$("state").textContent="Tautan tidak cocok atau telah dicabut. Buka Display baru dari Dashboard."; $("duration").textContent="";}}
