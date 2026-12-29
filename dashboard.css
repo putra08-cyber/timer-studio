@@ -359,3 +359,10 @@
 .room-warning-seconds{display:flex!important;align-items:center;gap:4px;min-width:0}
 .room-warning-seconds input{flex:1 1 0;min-width:0;width:100%;box-sizing:border-box}
 .room-warning-seconds em{flex:0 0 auto;font-style:normal;font-size:9px;color:#8993a2;white-space:nowrap}
+
+/* Refine notification row: keep seconds unit inline and move threshold beside bell */
+.room-warning-row{grid-template-columns:52px minmax(88px,.78fr) minmax(90px,1fr)!important;gap:5px!important;align-items:center!important}
+.room-warning-toggle{grid-column:auto!important;display:flex!important;align-items:center!important;gap:5px!important;overflow:visible!important;white-space:nowrap!important;padding-top:3px!important;min-width:0}
+.room-warning-seconds{display:flex!important;flex-direction:row!important;align-items:center!important;gap:4px!important;min-width:0!important;white-space:nowrap!important}
+.room-warning-seconds input{width:0!important;flex:1 1 auto!important;min-width:0!important}
+.room-warning-seconds em{display:inline-block!important;position:static!important;flex:0 0 auto!important;font-style:normal!important;font-size:9px!important;white-space:nowrap!important;color:#8993a2!important}
