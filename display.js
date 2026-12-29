@@ -39,12 +39,12 @@ window.addEventListener("storage",e=>{if(e.key===themeKey)applyTheme(readTheme()
 function fromRow(r){return{id:r.id,name:r.name,duration:Math.round(r.duration_seconds/60),remaining:r.remaining_seconds,status:r.status,endsAt:r.ends_at?new Date(r.ends_at).getTime():null,color:r.color||"mint-bg",logoUrl:r.logo_url||"",activityName:r.activity_name||"",displayConfig:r.display_config||{}}}
 function loadLocal(){for(const k of Object.keys(localStorage).filter(k=>k.startsWith("timerstudio.rooms."))){try{const r=JSON.parse(localStorage.getItem(k)||"[]").find(x=>x.id===id);if(r){room=r;return true}}catch{}}return false}
 function paint(){if(!room){$("name").textContent="Ruang timer tidak ditemukan";$("clock").textContent="--:--";$("state").textContent="Silakan buka display dari dashboard";return}
-if(room.status==="running")finishPlayed=false;
+
 const left=room.status==="running"?Math.max(0,Math.ceil(((typeof room.endsAt==="number"?room.endsAt:new Date(room.endsAt).getTime())-serverNow())/1000)):Math.max(0,room.remaining);
 const cfg=room.displayConfig||{};const stage=document.querySelector(".stage");stage.dataset.timerStyle=cfg.style||"digital";stage.dataset.timerFont=cfg.font||"mono";stage.style.setProperty("--digit-color",cfg.digitColor||"#f4f6fa");stage.style.setProperty("--solid-background",cfg.background||"#10131a");stage.style.setProperty("--progress-height",(cfg.progressHeight||5)+"px");stage.style.setProperty("--progress-fill",cfg.progressColor||"linear-gradient(90deg,#8cf0cf,#9db9ff)");$("activityCaption").textContent=room.activityName||"SESI TIMER";$("activityCaption").style.display=cfg.showActivity===false?"none":"block";$("name").style.display=cfg.showRoomName===false?"none":"block";$("progress").parentElement.style.display=cfg.showProgress===false?"none":"block";const logo=$("roomLogo");if(room.logoUrl){if(logo.getAttribute("src")!==room.logoUrl){logo.onerror=()=>{logo.hidden=true};logo.src=room.logoUrl}logo.hidden=false}else{if(logo.hasAttribute("src"))logo.removeAttribute("src");logo.hidden=true}$("name").textContent=room.name;$("clock").textContent=fmt(left);$("duration").textContent=fmt(room.duration*60)+" DURASI";
 $("state").textContent=room.status==="running"||room.status==="paused"?"TIMER AKTIF":room.status==="finished"||left===0?"WAKTU HABIS":"MENUNGGU TIMER DIMULAI";
 $("progress").style.width=Math.min(100,Math.max(0,left/(room.duration*60)*100))+"%";stage.style.setProperty("--progress-angle",Math.min(100,Math.max(0,left/(room.duration*60)*100))*3.6+"deg")}
-if(!token)loadLocal();finishPlayed=room?.status==="finished";paint();
+if(!token)loadLocal();paint();
 if(token&&!window.supabase?.createClient){
 console.error("Supabase JS SDK tidak termuat pada Display.");
 $("name").textContent="Koneksi Display belum siap";$("clock").textContent="--:--";$("state").textContent="Library Supabase tidak termuat. Muat ulang halaman atau periksa koneksi CDN."; $("duration").textContent="";
