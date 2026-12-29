@@ -778,3 +778,9 @@ body{min-height:100vh;min-height:100dvh}
 .reset-dialog-confirm{border:1px solid #ff8290;background:linear-gradient(145deg,#f34c60,#a8112e);color:#fff;box-shadow:0 5px 18px #f3445528}
 .reset-dialog-confirm span{font-size:17px;vertical-align:-1px;margin-right:6px}
 @media(max-width:380px){.reset-dialog-shell{padding:20px}.reset-dialog-icon{width:54px;height:54px;margin-bottom:12px}.reset-dialog-actions button{min-height:44px}}
+
+
+/* Larger timer digits in phone portrait fullscreen only. Keep timer behavior and other layouts unchanged. */
+@media (max-width:600px) and (orientation:portrait) and (pointer:coarse){
+ :fullscreen .clock{font-size:clamp(52px,15.5vw,96px)!important;letter-spacing:-.065em!important;line-height:1.02!important}
+}
