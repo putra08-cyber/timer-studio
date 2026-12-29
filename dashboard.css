@@ -114,3 +114,31 @@
 #createModal .modal-actions .primary{box-shadow:0 6px 18px #8cf0cf15!important}
 #createModal .preview-note{font-size:9px!important;color:#748396!important}
 @media(max-width:760px){#createModal .create-modal{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;padding:22px 16px!important;border-radius:16px!important}#createModal .timer-editor{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important;padding:14px!important}#createModal .editor-heading,#createModal .timer-editor>label[for="displayStyle"],#createModal #displayStyle,#createModal .timer-editor>label[for="displayFont"],#createModal #displayFont,#createModal .editor-colors,#createModal .timer-editor>label[for="roomLogoUrl"],#createModal #roomLogoUrl,#createModal .timer-editor>.preview-note,#createModal .editor-toggles,#createModal .editor-preview{grid-column:1!important;grid-row:auto!important}#createModal .editor-preview{position:relative!important;top:auto!important;width:100%!important;aspect-ratio:16/9!important;height:auto!important;margin-top:6px!important}#createModal .editor-heading{flex-wrap:wrap!important}}
+
+/* PRESET GALLERY — thumbnail-driven selection instead of manual style controls */
+#createModal .preset-editor{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px 22px!important;align-items:start!important}
+#createModal .preset-editor .editor-heading{grid-column:1/-1!important}
+#createModal .preset-gallery{grid-column:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;max-height:460px;overflow:auto;padding:2px 4px 4px 2px}
+#createModal .preset-card{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;padding:8px!important;border:1px solid #354252!important;border-radius:12px!important;background:#111923!important;color:#dbe5ef!important;cursor:pointer!important;min-width:0;transition:border-color .15s,transform .15s,background .15s!important}
+#createModal .preset-card:hover{border-color:#6b8a9b!important;transform:translateY(-1px)}
+#createModal .preset-card.selected{border-color:#8cf0cf!important;background:#15302b!important;box-shadow:0 0 0 2px #8cf0cf18!important}
+#createModal .preset-thumb{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:7px;background:var(--preset-bg);color:var(--preset-digit);padding:6px;font-family:var(--preset-font);box-shadow:inset 0 0 0 1px #ffffff15}
+#createModal .preset-thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#ffffff12,transparent 65%);pointer-events:none}
+#createModal .preset-thumb[data-style="circle"] .thumb-clock{border:2px solid var(--preset-digit);border-radius:50%;width:46%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,1vw,15px);letter-spacing:-.8px}
+#createModal .preset-thumb[data-style="bar"] .thumb-clock{font-size:clamp(15px,2vw,26px);font-weight:700}
+#createModal .preset-thumb[data-style="digital"] .thumb-clock{font-size:clamp(17px,2.2vw,28px);font-weight:700;letter-spacing:-1px}
+#createModal .thumb-caption{font-size:clamp(4px,.45vw,7px);letter-spacing:1px;opacity:.8}
+#createModal .thumb-title{font-size:clamp(5px,.65vw,9px);font-family:Manrope,sans-serif;font-weight:700}
+#createModal .thumb-track{display:block;width:62%;height:3px;border-radius:8px;background:#ffffff35;overflow:hidden;margin-top:3px}
+#createModal .thumb-track i{display:block;width:65%;height:100%;background:var(--preset-digit)}
+#createModal .preset-card-meta{display:flex;flex-direction:column;gap:3px;padding:0 2px}
+#createModal .preset-card-meta strong{font-size:11px;color:#f0f5fa}
+#createModal .preset-card-meta small{font-size:9px;color:#8c9bad}
+#createModal .preset-check{position:absolute;top:11px;right:11px;display:none;width:19px;height:19px;border-radius:50%;align-items:center;justify-content:center;background:#8cf0cf;color:#10221c;font-size:11px;font-weight:900}
+#createModal .preset-card.selected .preset-check{display:flex}
+#createModal .preset-selection{grid-column:1!important;font-size:10px;color:#9eb0c1;padding:0 2px}
+#createModal .preset-selection strong{color:#8cf0cf}
+#createModal .preset-logo-label{grid-column:1!important}
+#createModal #roomLogoUrl,#createModal .preset-editor>.preview-note{grid-column:1!important}
+#createModal .preset-editor .editor-preview{grid-column:2!important;grid-row:2 / span 4!important;position:sticky!important;top:0!important;align-self:start!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important}
+@media(max-width:760px){#createModal .preset-editor{grid-template-columns:1fr!important}#createModal .preset-gallery,#createModal .preset-selection,#createModal .preset-logo-label,#createModal #roomLogoUrl,#createModal .preset-editor>.preview-note,#createModal .preset-editor .editor-preview{grid-column:1!important;grid-row:auto!important}#createModal .preset-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:none}#createModal .preset-editor .editor-preview{position:relative!important;aspect-ratio:16/9!important;width:100%!important}}
