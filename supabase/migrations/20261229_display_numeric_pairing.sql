@@ -67,7 +67,7 @@ declare
   v_attempt public.timer_display_pair_attempts%rowtype;
 begin
   v_headers := coalesce(nullif(current_setting('request.headers',true),'')::jsonb,'{}'::jsonb);
-  v_ip := coalesce(v_headers->>'cf-connecting-ip', split_part(v_headers->>'x-forwarded-for',',',1), 'unknown-client');
+  v_ip := coalesce(nullif(trim(v_headers->>'cf-connecting-ip'),''), nullif(trim(split_part(v_headers->>'x-forwarded-for',',',1)),''), 'unknown-client');
   v_client_hash := encode(digest(v_ip,'sha256'),'hex');
 
   insert into public.timer_display_pair_attempts(client_hash)
@@ -81,9 +81,9 @@ begin
 
   if p_code is null or p_code !~ '^[0-9]{8}$' then
     update public.timer_display_pair_attempts
-      set attempt_count=attempt_count+1,
+      set attempt_count=case when window_started_at<now()-interval '5 minutes' then 1 else attempt_count+1 end,
           window_started_at=case when window_started_at<now()-interval '5 minutes' then now() else window_started_at end,
-          blocked_until=case when attempt_count>=9 then now()+interval '5 minutes' else blocked_until end,
+          blocked_until=case when (case when window_started_at<now()-interval '5 minutes' then 1 else attempt_count+1 end)>=10 then now()+interval '5 minutes' else blocked_until end,
           updated_at=now()
       where client_hash=v_client_hash;
     raise exception 'Kode pairing tidak valid';
