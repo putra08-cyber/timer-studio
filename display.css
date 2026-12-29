@@ -24,3 +24,5 @@
 
 /* Optional logo from the room's public image URL */
 .room-logo{display:block;max-width:min(28vw,220px);max-height:18vh;object-fit:contain;margin:0 auto 1.25rem}.room-logo[hidden]{display:none}
+
+.stage{background:var(--solid-background,#10131a)!important}.stage #clock{color:var(--digit-color,#f4f6fa);font-family:var(--timer-font,"DM Mono",monospace)}.stage[data-timer-font="space"] #clock{font-family:"Space Mono",monospace}.stage[data-timer-font="orbitron"] #clock{font-family:Orbitron,sans-serif}.stage[data-timer-font="roboto"] #clock{font-family:"Roboto Mono",monospace}.stage[data-timer-style="bar"] .track{height:14px}.stage[data-timer-style="circle"] #clock{border:clamp(5px,.7vw,10px) solid var(--digit-color);border-radius:50%;width:min(68vw,55vh);height:min(68vw,55vh);display:flex;align-items:center;justify-content:center;margin:15px auto;padding:12px;font-size:clamp(40px,10vw,110px);letter-spacing:-.06em;background:radial-gradient(circle,transparent 65%,color-mix(in srgb,var(--digit-color) 12%,transparent) 66%)}.stage[data-timer-style="circle"] .track{display:none}.stage[data-timer-style="bar"] #clock{font-size:clamp(65px,14vw,160px)}
