@@ -28,7 +28,7 @@ begin
  -- Replace previous active codes for this owner/room; each code is single-use.
  update public.timer_display_pair_codes set redeemed_at=coalesce(redeemed_at,now())
   where room_id=p_room_id and owner_id=auth.uid() and redeemed_at is null;
- v_code := lpad((floor(random()*1000000)::integer)::text,6,'0');
+ v_code := lpad((floor(random()*100000000)::integer)::text,8,'0');
  insert into public.timer_display_pair_codes(room_id,owner_id,code_hash,expires_at)
  values(p_room_id,auth.uid(),encode(digest(v_code,'sha256'),'hex'),now()+interval '3 minutes');
  return query select v_code,now()+interval '3 minutes';
@@ -40,7 +40,24 @@ language plpgsql security definer set search_path=public,extensions
 as $$
 declare v_pair public.timer_display_pair_codes%rowtype; v_token text;
 begin
- if p_code is null or p_code !~ '^[0-9]{6}$' then raise exception 'Kode pairing tidak valid'; end if;
+ if p_code is null or p_code !~ '^[0-9]{8} then raise exception 'Kode pairing tidak valid'; end if;
+ select * into v_pair from public.timer_display_pair_codes
+  where code_hash=encode(digest(p_code,'sha256'),'hex')
+    and redeemed_at is null and expires_at>now()
+  for update;
+ if not found then raise exception 'Kode salah, kedaluwarsa, atau sudah digunakan'; end if;
+ update public.timer_display_pair_codes set redeemed_at=now() where id=v_pair.id;
+ select display_token into v_token from public.timer_rooms
+  where id=v_pair.room_id and owner_id=v_pair.owner_id;
+ if v_token is null then raise exception 'Display token tidak tersedia'; end if;
+ return query select v_token,v_pair.room_id;
+end $$;
+
+revoke all on function public.create_timer_display_pair_code(uuid) from public,anon;
+revoke all on function public.redeem_timer_display_pair_code(text) from public;
+grant execute on function public.create_timer_display_pair_code(uuid) to authenticated;
+grant execute on function public.redeem_timer_display_pair_code(text) to anon,authenticated;
+ then raise exception 'Kode pairing tidak valid'; end if;
  select * into v_pair from public.timer_display_pair_codes
   where code_hash=encode(digest(p_code,'sha256'),'hex')
     and redeemed_at is null and expires_at>now()
