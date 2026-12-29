@@ -220,3 +220,21 @@
  .room-preset-preview{width:min(100%,220px);aspect-ratio:9/16}
  .room-preset-preview .preview-clock{font-size:clamp(30px,7vw,40px)}
 }
+
+/* Timer preview: phone landscape display ratio */
+.room-preset-preview{
+  width:min(100%,360px);
+  aspect-ratio:16/9;
+  height:auto;
+  min-height:0;
+  margin:12px auto 16px;
+  padding:clamp(12px,1.5vw,20px);
+}
+.room-preset-preview .preview-caption{margin-bottom:clamp(6px,1.2vh,12px)}
+.room-preset-preview .preview-title{margin-bottom:clamp(6px,1vh,10px)}
+.room-preset-preview .preview-clock{font-size:clamp(28px,3.2vw,44px)}
+.room-preset-preview .preview-progress{margin-top:clamp(10px,1.5vh,18px)}
+@media(max-width:850px){
+ .room-preset-preview{width:min(100%,320px);aspect-ratio:16/9}
+ .room-preset-preview .preview-clock{font-size:clamp(28px,6vw,40px)}
+}
