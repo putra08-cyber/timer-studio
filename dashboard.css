@@ -318,13 +318,13 @@
 
 .room-warning-heading{display:flex;align-items:center;justify-content:space-between;color:#dce3ed;font-size:10px;font-weight:700}
 .room-warning-heading small{font-size:8px;color:#8993a2;font-weight:400}
-/* Notification controls use a single flex row to avoid grid sizing collisions */
-.room-warning-row{display:flex!important;align-items:center!important;gap:6px!important;padding:5px 0!important;border-top:1px solid #293341;min-width:0!important;width:100%;box-sizing:border-box}
-.room-warning-toggle{display:flex!important;flex:0 0 65px!important;grid-column:auto!important;align-items:center!important;gap:5px!important;color:#cbd4e0;font-size:9px;white-space:nowrap;overflow:visible!important;min-width:0}
-.room-warning-toggle input{accent-color:var(--mint);margin:0;flex:0 0 auto}
-.room-warning-seconds{display:flex!important;flex:0 0 112px!important;flex-direction:row!important;align-items:center!important;gap:5px!important;min-width:0!important;color:#8993a2;font-size:8px}
+/* Compact notification controls: checkbox, threshold, unit, sound */
+.room-warning-row{display:flex!important;align-items:center!important;gap:5px!important;padding:5px 0!important;border-top:1px solid #293341;min-width:0!important;width:100%;box-sizing:border-box}
+.room-warning-toggle{display:flex!important;flex:0 0 18px!important;grid-column:auto!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-width:18px!important;width:18px!important;margin:0!important;overflow:visible!important}
+.room-warning-toggle input{accent-color:var(--mint);margin:0!important;flex:0 0 16px!important;width:16px!important;height:16px!important}
+.room-warning-seconds{display:flex!important;flex:0 0 84px!important;flex-direction:row!important;align-items:center!important;gap:4px!important;min-width:84px!important;color:#8993a2;font-size:9px}
 .room-warning-seconds span,.room-warning-sound span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.room-warning-seconds input{box-sizing:border-box!important;flex:0 0 66px!important;width:66px!important;min-width:66px!important;height:28px;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:9px}
+.room-warning-seconds input{box-sizing:border-box!important;flex:0 0 52px!important;width:52px!important;min-width:52px!important;height:28px;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:10px}
 .room-warning-seconds em{display:inline!important;position:static!important;flex:0 0 auto!important;font-style:normal!important;font-size:9px!important;white-space:nowrap!important}
 .room-warning-sound{display:block!important;flex:1 1 0!important;min-width:0!important}
 .room-warning-sound select{box-sizing:border-box!important;display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:28px;padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:9px}
