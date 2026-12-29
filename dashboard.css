@@ -384,3 +384,6 @@
 .room-warning-seconds em{display:inline!important;flex:0 0 auto!important;position:static!important;white-space:nowrap!important}
 .room-warning-sound{display:block!important;flex:1 1 0!important;width:0!important;min-width:0!important}
 .room-warning-sound select{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+
+/* Compact text label between notification checkbox and threshold input */
+.room-warning-name{display:inline-flex!important;align-items:center!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;white-space:nowrap!important;color:#cbd4e0!important;font-size:9px!important;line-height:1!important}
