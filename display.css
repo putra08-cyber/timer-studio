@@ -83,6 +83,6 @@
 .track{height:var(--progress-height)!important;background:#ffffff20;border:1px solid color-mix(in srgb,var(--progress-fill) 35%,transparent);border-radius:999px;box-shadow:0 0 8px color-mix(in srgb,var(--progress-fill) 12%,transparent)}
 .track span{background:var(--progress-fill)!important;border-radius:999px;box-shadow:0 0 10px color-mix(in srgb,var(--progress-fill) 35%,transparent)}
 
-/* Optical centering for Orbitron: its digit glyphs have an asymmetric visual mass. Offset the centered text run slightly left while keeping the clock box centered. */
-.stage[data-timer-font="orbitron"] #clock{width:100%;display:block;text-align:center;margin-left:auto!important;margin-right:auto!important;letter-spacing:0!important;font-variant-numeric:tabular-nums;position:relative;left:-.52em;}
-.stage:fullscreen[data-timer-font="orbitron"] #clock{width:100%;text-align:center;letter-spacing:0!important;left:-.52em;}
+/* Center Orbitron by its actual text width, aligning the digit run to the same center axis as caption, activity and frame. Avoid manual em offsets. */
+.stage[data-timer-font="orbitron"] #clock{width:max-content;max-width:100%;display:block;text-align:center;margin-left:auto!important;margin-right:auto!important;letter-spacing:-.035em!important;font-variant-numeric:tabular-nums;position:static;left:auto;transform:none;}
+.stage:fullscreen[data-timer-font="orbitron"] #clock{width:max-content;max-width:100%;text-align:center;letter-spacing:-.035em!important;left:auto;transform:none;}
