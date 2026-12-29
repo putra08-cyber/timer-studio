@@ -1,12 +1,10 @@
 (()=>{
 const $=id=>document.getElementById(id);
-let uid,rooms=[],activities=[],toastT,dbReady=false,channel,activityChannel,displayPairCountdown,clockOffset=0,clockSamples=[],dashboardClockToken=null;
+let uid,rooms=[],activities=[],toastT,dbReady=false,channel,activityChannel,displayPairCountdown;
 const toast=s=>{const t=$("toast");if(!t)return;t.textContent=s;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)};
 if(!window.supabase?.createClient){toast("Library koneksi gagal dimuat. Periksa internet, lalu muat ulang halaman.");return;}const sb=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
-const serverNow=()=>Date.now()+clockOffset;
-const left=r=>r.status==="running"?Math.max(0,Math.ceil((new Date(r.endsAt).getTime()-serverNow())/1000)):Math.max(0,r.remaining);
-async function syncDashboardClock(){if(!dashboardClockToken)return;const t0=Date.now(),{data,error}=await sb.rpc("timer_room_clock",{p_token:dashboardClockToken}),t1=Date.now();if(error||data==null||!Number.isFinite(Number(data)))return;clockSamples.push(t1-t0);if(clockSamples.length>9)clockSamples.shift();clockOffset=Number(data)-((t0+t1)/2)}
+const left=r=>r.status==="running"?Math.max(0,Math.ceil((new Date(r.endsAt).getTime()-Date.now())/1000)):Math.max(0,r.remaining);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const status=r=>r.status==="running"?"Sedang berjalan":r.status==="paused"?"Dijeda":r.status==="finished"||left(r)===0?"Waktu habis":"Siap digunakan";
 const key=()=>"timerstudio.rooms."+uid;
@@ -57,7 +55,7 @@ $("roomGrid").addEventListener("change",e=>{const input=e.target.closest("[data-
  if(a==="delete"){if(!confirm('Hapus ruang "'+r.name+'"?'))return;rooms=rooms.filter(x=>x.id!==r.id);cache();render();await removeRemote(r.id);toast("Ruang timer dihapus.");return}
  if(a==="preset"){r.displayConfig={...presetById(b.dataset.preset),presetId:b.dataset.preset};render();await persist(r);toast("Preset "+presetById(b.dataset.preset).name+" diterapkan.");return}
  if(a==="reset"){r.status="ready";r.remaining=r.duration*60;r.endsAt=null}
- else if(a==="toggle"){if(r.status==="running"){r.remaining=left(r);r.status="paused";r.endsAt=null}else{if(left(r)<=0){r.remaining=r.duration*60}r.status="running";r.endsAt=new Date(serverNow()+r.remaining*1000).toISOString()}}
+ else if(a==="toggle"){if(r.status==="running"){r.remaining=left(r);r.status="paused";r.endsAt=null}else{if(left(r)<=0){r.remaining=r.duration*60}r.status="running";r.endsAt=new Date(Date.now()+r.remaining*1000).toISOString()}}
  render();await persist(r);toast(a==="reset"?"Timer direset.":r.status==="running"?"Timer berjalan.":"Timer dijeda.");
 });
 setInterval(()=>{let changed=[];rooms.forEach(r=>{if(r.status==="running"&&left(r)===0){r.status="finished";r.remaining=0;r.endsAt=null;changed.push(r)}});if(changed.length){cache();changed.forEach(persist)}document.querySelectorAll(".room-card").forEach(c=>{const r=rooms.find(x=>x.id===c.dataset.id);if(!r)return;c.querySelector(".clock").textContent=fmt(left(r));c.querySelector(".state").textContent=status(r);c.querySelector('[data-act="toggle"]').textContent=r.status==="running"?"Jeda Ⅱ":r.status==="paused"?"Lanjut ▶":"Mulai ▶"});$("statRunning").textContent=rooms.filter(r=>r.status==="running").length},250);
@@ -80,8 +78,6 @@ dbReady=true;const badge=document.querySelector(".status-value"),note=document.q
 rooms=(rows||[]).map(fromRow);
 if(!rooms.length){rooms=[{id:crypto.randomUUID(),name:"Presentasi Utama",duration:15,remaining:900,status:"ready",endsAt:null,color:"mint-bg"},{id:crypto.randomUUID(),name:"Sesi Tanya Jawab",duration:5,remaining:300,status:"ready",endsAt:null,color:"purple-bg"}];const {error:seedError}=await sb.from("timer_rooms").insert(rooms.map(toRow));if(seedError){console.error(seedError);toast("Gagal membuat ruang awal: "+seedError.message)}}
 cache();render();
-try{dashboardClockToken=(await stableTokens(rooms[0].id)).displayToken;await syncDashboardClock()}catch(error){console.warn("Kalibrasi jam Dashboard gagal:",error)}
-setInterval(()=>syncDashboardClock().catch(()=>{}),2000);
 activityChannel=sb.channel("timer-activities-"+uid).on("postgres_changes",{event:"*",schema:"public",table:"activities",filter:"owner_id=eq."+uid},payload=>{if(payload.eventType==="DELETE")activities=activities.filter(a=>a.id!==payload.old.id);else if(payload.new?.owner_id===uid){const i=activities.findIndex(a=>a.id===payload.new.id);if(i>=0)activities[i]=payload.new;else activities.push(payload.new)}renderActivities();filter()}).subscribe();
 channel=sb.channel("timer-rooms-"+uid).on("postgres_changes",{event:"*",schema:"public",table:"timer_rooms",filter:"owner_id=eq."+uid},payload=>{if(payload.eventType==="DELETE"){rooms=rooms.filter(r=>r.id!==payload.old.id)}else if(payload.new?.owner_id===uid){const updated=fromRow(payload.new),i=rooms.findIndex(r=>r.id===updated.id);if(i>=0)rooms[i]=updated;else rooms.push(updated)}cache();render()}).subscribe();
 }).catch(e=>{console.error(e);toast("Tidak dapat memuat akun. Muat ulang halaman.")});
