@@ -535,7 +535,7 @@ body{min-height:100vh;min-height:100dvh}
    Desktop/laptop fullscreen profiles remain untouched. */
 @media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
  :fullscreen .remote-shell{
-  width:100%!important;min-width:0!important;min-height:100dvh!important;
+  width:100%!important;min-width:0!important;height:100dvh!important;min-height:100dvh!important;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
  }
  :fullscreen header{height:clamp(30px,8vh,42px)!important;min-height:0!important;padding:0 8px!important}
@@ -543,7 +543,7 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen #fullscreen{padding:5px 8px!important;font-size:9px!important}
  :fullscreen .panel{
   flex:1!important;min-height:0!important;width:100%!important;
-  margin:clamp(8px,2vh,16px) 0 0!important;padding:clamp(6px,1.5vh,10px)!important;
+  margin:0!important;padding:clamp(6px,1.5vh,10px)!important;
   border-radius:0!important;border-left:0!important;border-right:0!important;
   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr)!important;gap:clamp(8px,2vw,14px)!important;
@@ -558,7 +558,11 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .timer-card .eyebrow{font-size:clamp(7px,1.5vw,9px)!important;letter-spacing:1px!important}
  :fullscreen .timer-card #roomName{font-size:clamp(12px,2.8vw,18px)!important;line-height:1.15!important;margin:0!important}
  :fullscreen .timer-card .hint{font-size:clamp(7px,1.6vw,9px)!important;line-height:1.25!important}
- :fullscreen .timer-orbit{width:min(100%,clamp(110px,32vh,190px))!important;aspect-ratio:1!important;margin:0 auto!important;flex:0 1 auto!important}
+ :fullscreen .timer-orbit{position:relative!important;width:min(100%,clamp(150px,42vw,300px))!important;max-height:100%!important;aspect-ratio:1!important;margin:0 auto!important;flex:0 1 auto!important;border-radius:12px!important;background:linear-gradient(145deg,#062c46,#031a2d)!important;isolation:isolate!important}
+ :fullscreen .timer-orbit:before,:fullscreen .timer-orbit:after,:fullscreen .orbit-accent{border-radius:12px!important}
+ :fullscreen .timer-orbit:before{inset:0!important;border:2px solid #0d789c!important;box-shadow:inset 0 0 18px #00c9e522!important}
+ :fullscreen .timer-orbit:after{inset:0!important;border:2px solid #00e6d1!important;transform:none!important;filter:drop-shadow(0 0 7px #00e9d8)!important}
+ :fullscreen .orbit-accent{inset:-4px!important;border:2px solid #ffd34f!important;transform:none!important;filter:drop-shadow(0 0 7px #ffcc43)!important}
  :fullscreen .timer-symbol{font-size:clamp(13px,3.5vh,22px)!important}
  :fullscreen .clock{font-size:clamp(38px,9vw,66px)!important;letter-spacing:-2.5px!important;line-height:1!important;margin:0!important}
  :fullscreen .timer-state-pill{font-size:clamp(7px,1.6vw,10px)!important;padding:3px 8px!important;margin-top:3px!important}
