@@ -339,3 +339,12 @@
 
 @media(max-width:850px){.room-basic-settings{grid-column:1;grid-row:auto!important}.room-preset-area{grid-row:auto!important}}
 
+
+/* Numbered notification bell indicators */
+.room-warning-toggle .notification-bell{display:inline-flex;position:relative;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;border-radius:6px;background:#122a29;color:#36d9b2;overflow:visible}
+.room-warning-toggle .notification-bell svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.room-warning-toggle .notification-bell b{position:absolute;right:-3px;top:-4px;display:flex;align-items:center;justify-content:center;width:11px;height:11px;border-radius:50%;font-size:7px;line-height:1;font-weight:700;color:#fff;background:#087f69;border:1px solid #111720}
+.room-warning-toggle .notification-bell-2{background:#302417;color:#ffad35}
+.room-warning-toggle .notification-bell-2 b{background:#b96b12}
+.room-warning-toggle .notification-bell-3{background:#321d24;color:#ff6475}
+.room-warning-toggle .notification-bell-3 b{background:#bd2f45}
