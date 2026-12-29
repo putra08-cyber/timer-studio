@@ -142,3 +142,20 @@
 #createModal #roomLogoUrl,#createModal .preset-editor>.preview-note{grid-column:1!important}
 #createModal .preset-editor .editor-preview{grid-column:2!important;grid-row:2 / span 4!important;position:sticky!important;top:0!important;align-self:start!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important}
 @media(max-width:760px){#createModal .preset-editor{grid-template-columns:1fr!important}#createModal .preset-gallery,#createModal .preset-selection,#createModal .preset-logo-label,#createModal #roomLogoUrl,#createModal .preset-editor>.preview-note,#createModal .preset-editor .editor-preview{grid-column:1!important;grid-row:auto!important}#createModal .preset-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:none}#createModal .preset-editor .editor-preview{position:relative!important;aspect-ratio:16/9!important;width:100%!important}}
+
+/* Room card inline presets and logo URL — replaces minute adjust buttons */
+.room-preset-area{margin:13px 0 12px;padding:10px 0 12px;border-top:1px solid #ffffff08;border-bottom:1px solid #ffffff08;min-width:0}
+.room-preset-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.room-preset-head span,.room-logo-field>span{font-size:9px;color:#aab5c4;font-weight:700;letter-spacing:.15px}
+.room-preset-head small{font-size:8px;color:#667383}
+.room-preset-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin;scrollbar-color:#394554 transparent}
+.room-preset-thumb{flex:0 0 58px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #ffffff18;border-radius:6px;background:var(--mini-bg);color:var(--mini-color);cursor:pointer;position:relative;padding:3px;transition:border-color .15s,transform .15s}
+.room-preset-thumb span{font:700 10px monospace;letter-spacing:-.5px}
+.room-preset-thumb i{width:70%;height:2px;border-radius:2px;background:var(--mini-color);opacity:.85}
+.room-preset-thumb:hover{transform:translateY(-1px);border-color:#8095a7}
+.room-preset-thumb.active{border:2px solid #8cf0cf;box-shadow:0 0 0 2px #8cf0cf18}
+.room-logo-field{display:flex!important;align-items:center;gap:10px;margin:0!important}
+.room-logo-field>span{flex:0 0 105px}
+.room-logo-field input{min-width:0;flex:1;width:100%;background:#111720;border:1px solid #303a48;border-radius:7px;padding:8px 10px;color:#dce5ef;font-size:9px;outline:0}
+.room-logo-field input:focus{border-color:#6cae98;box-shadow:0 0 0 2px #8cf0cf10}
+@media(max-width:540px){.room-preset-head{align-items:flex-start;flex-direction:column;gap:4px}.room-logo-field{align-items:flex-start!important;flex-direction:column;gap:6px}.room-logo-field>span{flex:auto}.room-logo-field input{box-sizing:border-box}}
