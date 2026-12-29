@@ -84,3 +84,8 @@
 .track span{background:var(--progress-fill)!important;border-radius:999px;box-shadow:0 0 10px color-mix(in srgb,var(--progress-fill) 35%,transparent)}
 
 /* Center Orbitron by its actual text width, aligning the digit run to the same center axis as caption, activity and frame. Avoid manual em offsets. */
+
+/* Consistent geometric centering for every timer font and preset. The clock's box follows its text width, so scaling expands equally around the stage center. */
+.stage #clock{display:block;width:max-content;max-width:100%;white-space:nowrap;text-align:center;margin-left:auto!important;margin-right:auto!important;font-variant-numeric:tabular-nums;}
+.stage:fullscreen #clock{margin-left:auto!important;margin-right:auto!important;}
+.stage[data-timer-style="circle"] #clock{width:min(68vw,55vh);max-width:100%;display:flex;align-items:center;justify-content:center;margin-left:auto!important;margin-right:auto!important;white-space:nowrap;}
