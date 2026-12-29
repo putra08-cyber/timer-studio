@@ -36,3 +36,6 @@
 .timer #clock{order:4}
 .timer .track{order:5}
 .timer .bottom{order:6}
+
+/* Keep Display timer card surface identical to the configured preview background. */
+.timer{background:var(--solid-background,#10131a)!important}
