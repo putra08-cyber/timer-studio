@@ -759,22 +759,3 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .primary-controls #toggle:before{position:relative!important;top:0!important;transform:translate(1.5px,.25px)!important;font-family:Arial,sans-serif!important;}
  :fullscreen .primary-controls #toggle[data-mode="running"]:before{transform:translate(0,.25px)!important;letter-spacing:0!important;padding-right:0!important;}
 }
-
-/* Replace font glyphs with geometrically centered vector Play/Pause symbols. Portrait fullscreen only. */
-@media (max-width:600px) and (orientation:portrait) and (pointer:coarse){
- :fullscreen .primary-controls #toggle:before{
-  content:""!important;
-  width:1.55em!important;height:1.55em!important;flex:0 0 1.55em!important;
-  padding:0!important;margin:0!important;letter-spacing:0!important;
-  border-radius:50%!important;border:1.5px solid #c9fff0!important;
-  background-color:#f3fffb!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.2 19 12 8 18.8Z' fill='%2307836f'/%3E%3C/svg%3E")!important;
-  background-repeat:no-repeat!important;background-position:center!important;background-size:72% 72%!important;
-  transform:none!important;line-height:0!important;font-size:0!important;
- }
- :fullscreen .primary-controls #toggle[data-mode="running"]:before{
-  background-color:#fff!important;border-color:#fff4cf!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5h4v14H7zM13 5h4v14h-4z' fill='%23b87505'/%3E%3C/svg%3E")!important;
-  background-size:72% 72%!important;
- }
-}
