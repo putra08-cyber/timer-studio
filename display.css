@@ -60,3 +60,10 @@
  .stage:fullscreen #clock{font-size:clamp(90px,24vw,34dvh);margin:4px 0 10px}
  .stage:fullscreen h1{font-size:clamp(22px,3.5vw,40px)}
 }
+
+/* Display hierarchy: activity is the headline; room name is a supporting label. */
+.timer .caption{display:block;font:700 clamp(26px,4.4vw,64px) Manrope,sans-serif;letter-spacing:-.035em;line-height:1.12;color:#f4f6fa;margin:clamp(10px,2vh,24px) 0 clamp(8px,1.4vh,16px)}
+.timer h1{font:500 clamp(15px,1.7vw,26px) Manrope,sans-serif;letter-spacing:.04em;line-height:1.25;color:#aab3c1;margin:0 0 clamp(12px,2vh,24px)}
+.stage:fullscreen .timer .caption{font-size:clamp(30px,5vw,76px);margin:clamp(8px,1.4vh,18px) 0 clamp(6px,1vh,12px)}
+.stage:fullscreen .timer h1{font-size:clamp(16px,1.8vw,28px);margin:0 0 clamp(8px,1.5vh,18px)}
+@media(max-width:700px){.timer .caption{font-size:clamp(24px,5.5vw,42px)}.timer h1{font-size:clamp(14px,2.8vw,20px)}}
