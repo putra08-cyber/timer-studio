@@ -591,3 +591,46 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .connection-badge{padding:3px 5px!important;font-size:clamp(6px,1.3vw,8px)!important}
  :fullscreen .notice,:fullscreen footer{display:none!important}
 }
+
+/* Fullscreen landscape: stretch to device viewport, ratio may be sacrificed */
+@media (orientation:landscape) and (max-height:700px){
+ :fullscreen{overflow:hidden!important}
+ :fullscreen body{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+ :fullscreen .remote-shell{width:100vw!important;height:100dvh!important;min-height:0!important;max-width:none!important;margin:0!important;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+ :fullscreen header{height:clamp(30px,7vh,48px)!important;min-height:0!important;flex:0 0 auto!important;padding:0 8px!important}
+ :fullscreen .panel{flex:1 1 0!important;height:0!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:4px!important;border-radius:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:4px!important;align-content:stretch!important;overflow:hidden!important}
+ :fullscreen .timer-card,:fullscreen .control-card{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:5px!important;border-radius:8px!important;overflow:hidden!important}
+ :fullscreen .timer-card{display:flex!important;flex-direction:column!important;justify-content:space-around!important;gap:2px!important}
+ :fullscreen .timer-orbit{width:min(100%,45vh)!important;height:auto!important;max-height:62%!important;aspect-ratio:1!important;flex:1 1 auto!important;margin:0 auto!important;min-height:0!important}
+ :fullscreen .clock{font-size:clamp(30px,9vh,68px)!important;letter-spacing:-.04em!important;line-height:1!important;margin:0!important}
+ :fullscreen .timer-card .eyebrow{font-size:clamp(7px,1.6vh,10px)!important}
+ :fullscreen .timer-card #roomName{font-size:clamp(12px,3vh,22px)!important;line-height:1.1!important;margin:0!important}
+ :fullscreen .timer-card .hint{font-size:clamp(7px,1.7vh,10px)!important;line-height:1.2!important}
+ :fullscreen .timer-symbol{font-size:clamp(12px,3vh,22px)!important}
+ :fullscreen .timer-state-pill,:fullscreen .critical-indicator,:fullscreen .realtime-label{font-size:clamp(7px,1.7vh,10px)!important;margin:1px 0!important}
+ :fullscreen .primary-controls{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:4px!important;width:100%!important}
+ :fullscreen .primary-controls button{min-height:clamp(28px,7vh,48px)!important;padding:4px!important;font-size:clamp(9px,2.3vh,14px)!important;border-radius:6px!important}
+ :fullscreen .control-card{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:3px!important}
+ :fullscreen .adjust-heading{gap:4px!important;margin:0!important;padding:0!important}
+ :fullscreen .adjust-heading:after{display:none!important}
+ :fullscreen .adjust-heading-icon{width:clamp(24px,5vh,38px)!important;height:clamp(24px,5vh,38px)!important;font-size:clamp(12px,2.8vh,20px)!important}
+ :fullscreen .adjust-title{font-size:clamp(11px,2.8vh,18px)!important;letter-spacing:0!important}
+ :fullscreen .control-intro{padding:4px!important;column-gap:5px!important;row-gap:2px!important}
+ :fullscreen .control-intro-icon{width:clamp(16px,3.5vh,26px)!important;height:clamp(16px,3.5vh,26px)!important;font-size:clamp(11px,2.5vh,18px)!important}
+ :fullscreen .control-intro strong{font-size:clamp(8px,1.8vh,12px)!important}
+ :fullscreen .control-intro-copy{font-size:clamp(7px,1.6vh,10px)!important;line-height:1.15!important}
+ :fullscreen .adjust-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:3px!important;min-height:0!important;flex:1 1 auto!important}
+ :fullscreen .adjust-grid button{min-height:0!important;height:100%!important;padding:3px!important;font-size:clamp(8px,1.9vh,12px)!important;border-radius:5px!important}
+ :fullscreen .adjust-grid button:before{font-size:clamp(12px,2.8vh,20px)!important;margin-right:3px!important}
+ :fullscreen .adjust-grid button:nth-child(5){grid-column:1/-1!important;width:100%!important;min-height:0!important}
+ :fullscreen .control-card .control-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;margin:0!important;padding:0!important}
+ :fullscreen .control-card .control-actions #undo,:fullscreen .control-card .control-actions #lock{min-height:clamp(28px,6vh,42px)!important;height:auto!important;padding:3px!important;font-size:clamp(7px,1.7vh,11px)!important;border-radius:5px!important;gap:3px!important}
+ :fullscreen .control-card .control-actions #undo:before,:fullscreen .control-card .control-actions #lock:before{font-size:clamp(12px,2.8vh,19px)!important}
+ :fullscreen .connection-card{grid-template-columns:auto minmax(0,1fr) auto!important;gap:3px!important;padding:4px!important;border-radius:5px!important}
+ :fullscreen .wifi-icon{width:clamp(20px,4vh,32px)!important;height:clamp(20px,4vh,32px)!important;font-size:clamp(11px,2.5vh,18px)!important}
+ :fullscreen .connection-copy{gap:1px!important;padding-left:4px!important}
+ :fullscreen .connection-copy strong{font-size:clamp(7px,1.7vh,11px)!important}
+ :fullscreen .connection-copy span,:fullscreen .connection-copy small{font-size:clamp(6px,1.4vh,9px)!important}
+ :fullscreen .connection-badge{padding:2px 4px!important;font-size:clamp(6px,1.4vh,9px)!important}
+ :fullscreen .notice,:fullscreen footer{display:none!important}
+}
