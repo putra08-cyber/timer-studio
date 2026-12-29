@@ -71,38 +71,7 @@
 @media(max-width:760px){#createModal .editor-preview{min-height:340px;padding:16px}#createModal .editor-preview #editorPreviewClock{font-size:clamp(44px,12vw,80px)}#createModal .editor-preview[data-timer-style="circle"] #editorPreviewClock{width:min(68%,190px);font-size:clamp(24px,7vw,44px)}}
 
 
-/* Live preview mirrors display.css proportions using the whole Display stage as its viewport. */
-#createModal .editor-preview{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#10131a;border:1px solid #ffffff18;border-radius:10px;container-type:inline-size;color:#f4f6fa}
-#createModal .preview-stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:1.56cqw 5cqw;display:flex;flex-direction:column;background:var(--solid-background,#10131a)!important;color:#f4f6fa;font-family:Manrope,sans-serif}
-#createModal .preview-stage header{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto}
-#createModal .preview-stage header a{color:#8cf0cf;text-decoration:none;font-size:.677cqw;font-weight:700}
-#createModal .preview-stage .display-tools{display:flex;align-items:center;gap:.94cqw}
-#createModal .preview-stage .display-tools button{background:#202735;border:1px solid #ffffff20;color:#dce4ed;border-radius:.42cqw;padding:.47cqw .625cqw;font-size:.573cqw}
-#createModal .preview-stage .live{font:.521cqw "DM Mono",monospace;letter-spacing:.078cqw;color:#aab3c1}
-#createModal .preview-stage .live i{display:inline-block;width:.3125cqw;height:.3125cqw;background:#8cf0cf;border-radius:50%;margin-right:.417cqw}
-#createModal .preview-stage .timer{width:46.875cqw;max-width:100%;margin:auto;text-align:center;background:var(--solid-background,#10131a)!important;border:1px solid #ffffff18;border-radius:1.25cqw;padding:3.125cqw;box-shadow:0 1.56cqw 5.2cqw #0004;display:flex;flex-direction:column;align-items:stretch;min-width:0}
-#createModal .preview-stage .room-logo{display:block;max-width:11.46cqw;max-height:9.375cqw;object-fit:contain;margin:0 auto .65cqw}
-#createModal .preview-stage .room-logo[hidden]{display:none}
-#createModal .preview-stage .caption{font: .573cqw "DM Mono",monospace;letter-spacing:.156cqw;color:#8cf0cf}
-#createModal .preview-stage h1{font-size:2.083cqw;margin:1.25cqw 0 .781cqw;letter-spacing:-.052cqw;font-weight:700}
-#createModal .preview-stage #editorPreviewClock{font:9.375cqw "DM Mono",monospace;letter-spacing:-.08em;line-height:1.15;margin:.625cqw 0 1.56cqw;color:var(--digit-color,#f4f6fa);white-space:nowrap}
-#createModal .preview-stage .track{height:.26cqw;background:#343b49;border-radius:99px;overflow:hidden}
-#createModal .preview-stage .track span{display:block;width:65%;height:100%;background:linear-gradient(90deg,#8cf0cf,#9db9ff)}
-#createModal .preview-stage .bottom{display:flex;justify-content:space-between;gap:.52cqw;margin-top:.781cqw;color:#8d98a8;font: .521cqw "DM Mono",monospace;letter-spacing:.036cqw}
-#createModal .preview-stage footer{text-align:center;color:#667283;font:.521cqw "DM Mono",monospace;letter-spacing:.104cqw;padding:1.04cqw}
-#createModal .preview-stage[data-theme="ocean"]{background:radial-gradient(ellipse at 50% 30%,#123d56,#07131e 70%)}
-#createModal .preview-stage[data-theme="forest"]{background:radial-gradient(ellipse at 50% 30%,#214337,#0c1713 70%)}
-#createModal .preview-stage[data-theme="light"]{background:radial-gradient(ellipse at 50% 30%,#f3f6fb,#dce4ef 70%);color:#17202c}
-#createModal .preview-stage[data-theme="light"] .timer{background:#ffffffc9!important;border-color:#15203320;box-shadow:0 1.56cqw 5.2cqw #17203320}
-#createModal .preview-stage[data-theme="light"] .caption,#createModal .preview-stage[data-theme="light"] header a{color:#16785b}
-#createModal .preview-stage[data-progress="off"] .track{display:none}
-#createModal .preview-stage #editorPreviewClock{font-family:var(--timer-font,"DM Mono",monospace)}
-#createModal .preview-stage[data-timer-font="space"] #editorPreviewClock{font-family:"Space Mono",monospace}
-#createModal .preview-stage[data-timer-font="orbitron"] #editorPreviewClock{font-family:Orbitron,sans-serif}
-#createModal .preview-stage[data-timer-font="roboto"] #editorPreviewClock{font-family:"Roboto Mono",monospace}
-#createModal .preview-stage[data-timer-style="bar"] .track{height:.73cqw}
-#createModal .preview-stage[data-timer-style="bar"] #editorPreviewClock{font-size:7.29cqw}
-#createModal .preview-stage[data-timer-style="circle"] #editorPreviewClock{border:clamp(3px,.365cqw,10px) solid var(--digit-color);border-radius:50%;width:min(35.4cqw,28.65cqh);height:min(35.4cqw,28.65cqh);display:flex;align-items:center;justify-content:center;margin:.78cqw auto;padding:.625cqw;font-size:5.2cqw;letter-spacing:-.06em;background:radial-gradient(circle,transparent 65%,color-mix(in srgb,var(--digit-color) 12%,transparent) 66%)}
-#createModal .preview-stage[data-timer-style="circle"] .track{display:none}
-#createModal .preview-stage[data-size="large"] #editorPreviewClock{font-size:11.46cqw}
-#createModal .preview-stage[data-size="huge"] #editorPreviewClock{font-size:13.54cqw}
+/* Scaled virtual 16:9 Display viewport: iframe renders the actual display page at desktop dimensions. */
+#createModal .editor-preview{width:100%;aspect-ratio:16/9;min-height:0;height:auto;position:relative;overflow:hidden;border:1px solid #ffffff18;border-radius:10px;background:#10131a}
+#createModal .display-iframe-viewport{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#createModal #displayPreviewFrame{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:top left;background:#10131a}
