@@ -27,11 +27,12 @@
 
 .stage{background:var(--solid-background,#10131a)!important}.stage #clock{color:var(--digit-color,#f4f6fa);font-family:var(--timer-font,"DM Mono",monospace)}.stage[data-timer-font="space"] #clock{font-family:"Space Mono",monospace}.stage[data-timer-font="orbitron"] #clock{font-family:Orbitron,sans-serif}.stage[data-timer-font="roboto"] #clock{font-family:"Roboto Mono",monospace}.stage[data-timer-style="bar"] .track{height:14px}.stage[data-timer-style="circle"] #clock{border:clamp(5px,.7vw,10px) solid var(--digit-color);border-radius:50%;width:min(68vw,55vh);height:min(68vw,55vh);display:flex;align-items:center;justify-content:center;margin:15px auto;padding:12px;font-size:clamp(40px,10vw,110px);letter-spacing:-.06em;background:radial-gradient(circle,transparent 65%,color-mix(in srgb,var(--digit-color) 12%,transparent) 66%)}.stage[data-timer-style="circle"] .track{display:none}.stage[data-timer-style="bar"] #clock{font-size:clamp(65px,14vw,160px)}
 
-/* Keep the live Display element order consistent with Timer Editor preview: caption, clock, progress, room name, logo. */
+
+/* Logo is placed above the activity identity and timer, matching the editor preview. */
 .timer{display:flex;flex-direction:column;align-items:stretch}
-.timer #activityCaption{order:1}
-.timer #clock{order:2}
-.timer .track{order:3}
-.timer #name{order:4}
-.timer #roomLogo{order:5;margin:1rem auto 0}
+.timer #roomLogo{order:1;margin:0 auto clamp(12px,2vh,24px)}
+.timer #activityCaption{order:2}
+.timer #name{order:3}
+.timer #clock{order:4}
+.timer .track{order:5}
 .timer .bottom{order:6}
