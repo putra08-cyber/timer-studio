@@ -196,3 +196,7 @@
 .room-actions .qr-btn.icon-action{color:#9edcff}
 .room-actions .icon-action{box-shadow:inset 0 1px 0 #ffffff0a,0 3px 9px #00000016}
 .room-actions .icon-action:hover{box-shadow:inset 0 1px 0 #ffffff18,0 5px 14px #00000028}
+
+/* Uploaded PNG artwork for room action buttons */
+.room-actions .icon-action img{width:27px;height:27px;display:block;object-fit:contain;flex:0 0 auto;pointer-events:none}
+.room-actions .icon-action{overflow:hidden}
