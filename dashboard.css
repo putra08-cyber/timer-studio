@@ -315,6 +315,13 @@
 .room-warning-toggle input{accent-color:var(--mint);margin:0}
 .room-warning-seconds,.room-warning-sound{display:flex;flex-direction:column;gap:4px;min-width:0;color:#8993a2;font-size:8px}
 .room-warning-seconds input,.room-warning-sound select{box-sizing:border-box;width:100%;min-width:0;height:27px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:9px}
+/* Final compact override: checkbox, seconds and sound control share one row */
+.room-warning-row{grid-template-columns:78px 66px minmax(0,1fr)!important;align-items:center;gap:5px;padding:5px 0!important}
+.room-warning-toggle{grid-column:auto!important;white-space:nowrap;font-size:9px;gap:4px}
+.room-warning-seconds,.room-warning-sound{display:block!important;min-width:0}
+.room-warning-seconds span,.room-warning-sound span{display:none!important}
+.room-warning-seconds input,.room-warning-sound select{width:100%;height:28px;padding:3px 4px;font-size:9px}
+
 .room-desc{grid-row:5}
 .room-time{grid-row:6}
 .room-meta{grid-row:7}
