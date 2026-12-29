@@ -44,3 +44,36 @@
   .remote-shell{width:min(100% - 32px,560px)}
   .panel{margin:20px 0}
 }
+/* Desktop landscape adopts the same compact two-column composition as mobile landscape */
+@media (min-width:601px) and (orientation:landscape){
+  .remote-shell{width:min(100% - 40px,1240px);min-height:100vh;min-height:100dvh}
+  header{height:58px;flex-shrink:0;padding:0 4px}
+  .panel{margin:14px 0;padding:clamp(18px,3vh,30px) clamp(22px,3vw,38px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);row-gap:8px;align-content:center;
+    grid-template-areas:"eyebrow adjustTitle" "roomName adjustGrid" "hint adjustGrid" "clock undo" "critical lock" "status notice" "connection notice" "primary notice"}
+  .eyebrow{grid-area:eyebrow}
+  #roomName{grid-area:roomName;margin:4px 0;font-size:clamp(22px,2.4vw,34px)}
+  .hint{grid-area:hint;font-size:clamp(10px,.9vw,12px);line-height:1.5}
+  .clock{grid-area:clock;font-size:clamp(64px,8vw,112px);letter-spacing:-3px;margin:8px 0;line-height:1.1}
+  .critical-indicator{grid-area:critical;margin:0;font-size:10px}
+  .status{grid-area:status;margin:0;font-size:10px}
+  .connection{grid-area:connection;margin:0;font-size:9px}
+  .primary-controls{grid-area:primary;gap:10px}
+  .primary-controls button{padding:12px 10px;min-height:44px}
+  .adjust-title{grid-area:adjustTitle;margin:0 0 4px}
+  .adjust-grid{grid-area:adjustGrid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-self:stretch}
+  .adjust-grid button{padding:10px 8px;min-height:42px}
+  .undo-control{grid-area:undo;margin:0;padding:11px;min-height:42px}
+  .lock-control{grid-area:lock;margin:0;padding:11px;min-height:42px}
+  .notice{grid-area:notice;margin:0;padding:12px;font-size:10px;line-height:1.5;align-self:stretch;display:flex;align-items:center}
+  footer{padding:10px;font-size:8px}
+}
+/* Fullscreen action is explicitly user-triggered for browser compatibility */
+#fullscreen{border:1px solid #ffffff20;background:#202733;color:#d1d9e3;border-radius:8px;padding:8px 11px;font:700 10px var(--sans);cursor:pointer;white-space:nowrap}
+#fullscreen:active{background:#303a48}
+:fullscreen{background:var(--bg)}
+:fullscreen .remote-shell{width:min(100% - 32px,1240px);min-height:100vh;min-height:100dvh}
+:fullscreen header{height:48px}
+:fullscreen .panel{flex:1}
+@media(max-width:600px) and (orientation:portrait){
+ #fullscreen{padding:7px 9px;font-size:9px}
+}
