@@ -510,3 +510,22 @@ body{min-height:100vh;min-height:100dvh}
   border-radius:50%!important;
  }
 }
+
+/* Focused fullscreen landscape refinement: enhance only the right control panel header. */
+@media (min-width:601px) and (orientation:landscape){
+ :fullscreen .control-card .adjust-heading{position:relative!important;align-items:center!important;gap:clamp(12px,1.2vw,20px)!important;padding-bottom:clamp(3px,.5vh,8px)!important}
+ :fullscreen .control-card .adjust-heading:after{content:"";display:block;position:absolute;right:0;bottom:0;width:clamp(90px,13vw,180px);height:clamp(18px,2.5vh,30px);border-bottom:3px solid #ffd34f;border-right:3px solid #ffd34f;border-radius:0 0 18px 0;transform:skewX(-35deg);opacity:.85;pointer-events:none;filter:drop-shadow(0 0 5px #ffd34f35)}
+ :fullscreen .control-card .adjust-heading-icon{flex:0 0 auto;border-radius:clamp(12px,1.2vw,20px);box-shadow:0 0 16px #00dbe51a,inset 0 1px #ffffff18}
+ :fullscreen .control-card .adjust-title{font-size:clamp(22px,2vw,36px)!important;letter-spacing:-.8px!important;text-transform:none!important}
+ :fullscreen .control-card .control-intro{position:relative;display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:clamp(10px,1vw,16px);row-gap:4px;padding:clamp(10px,1.2vw,18px) clamp(12px,1.4vw,22px);border:1px solid #00d6e5;border-radius:16px;background:linear-gradient(110deg,#06384b,#06283b 65%,#052338);box-shadow:inset 0 1px #ffffff12,0 0 14px #00d8e50b;color:#eafaff;min-width:0}
+ :fullscreen .control-card .control-intro-icon{grid-column:1;grid-row:1 / 3;display:grid;place-items:center;width:clamp(28px,2.8vw,44px);height:clamp(28px,2.8vw,44px);color:#ffd34f;font-size:clamp(22px,2.2vw,34px);font-weight:800}
+ :fullscreen .control-card .control-intro strong{grid-column:2;grid-row:1;color:#ffd34f;font-size:clamp(13px,1.2vw,20px);font-weight:900}
+ :fullscreen .control-card .control-intro-copy{grid-column:2;grid-row:2;min-width:0;color:#c5e2f3;font-size:clamp(10px,.95vw,15px);line-height:1.45}
+}
+@media (min-width:601px) and (orientation:landscape) and (max-height:720px){
+ :fullscreen .control-card .adjust-heading:after{height:16px;width:clamp(70px,10vw,130px)}
+ :fullscreen .control-card .control-intro{padding:8px 12px;border-radius:12px}
+ :fullscreen .control-card .control-intro-icon{width:26px;height:26px;font-size:20px}
+ :fullscreen .control-card .control-intro strong{font-size:clamp(11px,1vw,15px)}
+ :fullscreen .control-card .control-intro-copy{font-size:clamp(9px,.8vw,12px)}
+}
