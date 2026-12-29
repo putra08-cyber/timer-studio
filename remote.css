@@ -330,3 +330,61 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .wifi-icon{width:clamp(38px,3.5vw,52px);height:clamp(38px,3.5vw,52px);font-size:clamp(20px,2vw,30px)}
  :fullscreen .connection-badge{padding:6px 9px;font-size:clamp(9px,.8vw,12px)}
 }
+
+/* Fix control action overlap; improve Pause button icon hierarchy */
+@media (min-width:601px) and (orientation:landscape){
+ :fullscreen .control-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:clamp(12px,1.2vw,20px)!important;
+  width:100%;min-width:0;
+ }
+ :fullscreen .control-actions .undo-control,
+ :fullscreen .control-actions .lock-control{
+  box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  min-height:clamp(54px,7vh,76px)!important;
+  margin:0!important;padding:12px clamp(10px,1vw,18px)!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;
+  gap:clamp(8px,.8vw,14px)!important;
+  white-space:normal!important;text-align:center!important;
+  line-height:1.2!important;overflow-wrap:anywhere;
+  border-radius:16px!important;
+ }
+ :fullscreen .control-actions .undo-control:before,
+ :fullscreen .control-actions .lock-control:before{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  margin:0!important;line-height:1!important;
+  font-size:clamp(22px,2vw,34px)!important;
+ }
+ :fullscreen .control-actions .lock-control:before{content:"🔒"!important}
+ :fullscreen .primary-controls #toggle{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:clamp(10px,1vw,18px)!important;
+  min-height:clamp(64px,9vh,96px)!important;
+  border-radius:24px!important;
+  font-size:clamp(17px,1.55vw,28px)!important;
+  letter-spacing:.2px;
+ }
+ :fullscreen .primary-controls #toggle:before{
+  content:"Ⅱ"!important;display:inline-flex!important;
+  width:1.65em;height:1.65em;flex:0 0 1.65em;
+  align-items:center;justify-content:center;
+  margin:0!important;vertical-align:middle!important;
+  border-radius:50%;background:#fff;color:#087c69;
+  box-shadow:0 2px 8px #001d1a55;
+  font-size:.95em!important;line-height:1!important;
+ }
+ :fullscreen .primary-controls #toggle[data-mode="paused"]:before,
+ :fullscreen .primary-controls #toggle[data-mode="ready"]:before{
+  content:"▶"!important;padding-left:.08em;
+ }
+}
+@media (min-width:601px) and (orientation:landscape) and (max-height:720px){
+ :fullscreen .control-actions .undo-control,
+ :fullscreen .control-actions .lock-control{min-height:clamp(44px,6vh,58px)!important}
+ :fullscreen .primary-controls #toggle{min-height:clamp(48px,6.5vh,66px)!important}
+}
