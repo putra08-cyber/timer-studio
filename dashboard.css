@@ -463,3 +463,18 @@ img,svg,video,canvas{max-width:100%}
   height:var(--preview-progress-height,3px);
   flex:0 0 auto;
 }
+
+/* Clear hierarchy based on fullscreen Display: room name must be notably larger
+   than the activity caption. Scoped to the existing Dashboard preview only. */
+.room-config-columns .room-preset-preview .preview-title{
+  font-size:clamp(12px,5.2cqw,32px)!important;
+  line-height:1.08!important;
+  font-weight:750!important;
+  letter-spacing:0!important;
+}
+.room-config-columns .room-preset-preview .preview-caption{
+  font-size:clamp(8px,2.7cqw,19px)!important;
+  line-height:1.15!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+}
