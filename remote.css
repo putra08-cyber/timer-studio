@@ -1156,3 +1156,17 @@ body{min-height:100vh;min-height:100dvh}
   line-height:1.02!important;
  }
 }
+
+/* Desktop portrait: allow the lower control panel to scroll instead of clipping its contents. */
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+ html.desktop-page .panel{
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+  scrollbar-width:thin!important;
+ }
+ html.desktop-page .control-card{
+  flex:0 0 auto!important;
+  max-height:none!important;
+ }
+}
