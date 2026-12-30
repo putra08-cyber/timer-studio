@@ -18,19 +18,19 @@ function fitClockFont(){
  clock.style.fontSize="";
  const baseSize=parseFloat(getComputedStyle(clock).fontSize)||190;
  const parent=clock.parentElement;
- const available=Math.max(0,parent.clientWidth-(parseFloat(getComputedStyle(clock).paddingLeft)||0)-(parseFloat(getComputedStyle(clock).paddingRight)||0));
+ const style=getComputedStyle(clock);
+ const available=Math.max(0,parent.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0));
  if(!available)return;
- const text=clock.textContent||"";
  const probe=clock.cloneNode(false);
- probe.textContent=text;
+ probe.textContent=clock.textContent||"";
  probe.style.cssText+=";position:absolute!important;left:-100000px!important;top:0!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;transform:none!important;margin:0!important;";
  document.body.appendChild(probe);
- const measure=size=>{probe.style.fontSize=size+"px";return probe.getBoundingClientRect().width};
- const minSize=baseSize*.5;
- if(measure(baseSize)<=available){probe.remove();return}
- let low=minSize,high=baseSize;
- for(let i=0;i<12;i++){const mid=(low+high)/2;if(measure(mid)<=available)low=mid;else high=mid}
- clock.style.fontSize=low+"px";
+ probe.style.fontSize=baseSize+"px";
+ const textWidth=probe.getBoundingClientRect().width;
+ if(textWidth>available){
+  // Font metrics scale linearly; fit to width and retain at least half the preset size.
+  clock.style.fontSize=Math.max(baseSize*.5,baseSize*available/textWidth)+"px";
+ }
  probe.remove();
 }
 window.addEventListener("resize",fitClockFont);
