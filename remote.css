@@ -794,12 +794,11 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 /* LANDSCAPE — compact, consistent rhythm across ALL button groups.
    Portrait layout and Remote countdown/sync logic remain untouched. */
 @media (orientation:landscape){
- .remote-shell button{
+ .remote-shell button:not(#fullscreen){
   min-height:clamp(30px,4.8dvh,38px);
   padding:clamp(4px,.6dvh,6px) clamp(5px,.7vw,8px);
   line-height:1.1;
  }
- #fullscreen{min-height:clamp(30px,4.8dvh,38px);padding-inline:clamp(6px,.8vw,10px)}
  .remote-shell .timer-card .primary-controls,
  .remote-shell .control-card .adjust-grid,
  .remote-shell .control-card .control-actions,
