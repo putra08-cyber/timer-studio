@@ -352,5 +352,6 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-preview-zone>.room-preset-area .room-preset-head{display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;width:100%;margin:0 0 8px;}
 .room-config-columns .room-preview-zone>.room-preset-area .room-preset-head>span{display:block;text-align:left;margin:0}
 
-/* Place the Preview label at the top-left corner inside the timer preview card */
-.room-config-columns .room-preset-preview .room-preview-label{position:absolute;top:7px;left:9px;margin:0;font-size:8px;line-height:1.2;color:var(--preview-digit,#fff);opacity:.72;text-align:left}
+/* Eye icon at the top-left corner inside the timer preview card */
+.room-config-columns .room-preset-preview .room-preview-label{position:absolute;top:7px;left:9px;margin:0;display:grid;place-items:center;width:15px;height:15px;color:var(--preview-digit,#fff);opacity:.72}
+.room-config-columns .room-preset-preview .room-preview-label svg{display:block;width:15px;height:15px}
