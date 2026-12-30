@@ -478,3 +478,18 @@ img,svg,video,canvas{max-width:100%}
   font-weight:500!important;
   letter-spacing:0!important;
 }
+
+/* Correct semantic hierarchy: activity name (caption) is the dominant heading;
+   room name (title) is the smaller secondary line, matching Display fullscreen. */
+.room-config-columns .room-preset-preview .preview-caption{
+  font-size:clamp(12px,5.2cqw,32px)!important;
+  line-height:1.08!important;
+  font-weight:750!important;
+  letter-spacing:0!important;
+}
+.room-config-columns .room-preset-preview .preview-title{
+  font-size:clamp(8px,2.7cqw,19px)!important;
+  line-height:1.15!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+}
