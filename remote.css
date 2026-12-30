@@ -1084,3 +1084,30 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   justify-self:center!important;align-self:center!important;
  }
 }
+
+
+/* LANDSCAPE LEFT TIMER PANEL — vertical zone proportions: top 25%, middle 55%, bottom 20%.
+   Applied only to Remote landscape; timer synchronization logic and portrait layout untouched. */
+@media (orientation:landscape){
+ .remote-shell .timer-card{
+  display:grid!important;
+  grid-template-rows:minmax(0,6fr) minmax(0,11fr) minmax(0,8fr) minmax(0,55fr) minmax(0,20fr)!important;
+  gap:0!important;
+  align-items:stretch!important;
+ }
+ .remote-shell .timer-card .eyebrow,
+ .remote-shell .timer-card #roomName,
+ .remote-shell .timer-card .hint,
+ .remote-shell .timer-card .timer-orbit,
+ .remote-shell .timer-card .primary-controls{
+  min-height:0!important;
+  max-height:100%!important;
+  margin-block:0!important;
+  align-self:stretch!important;
+ }
+ .remote-shell .timer-card .eyebrow{display:flex;align-items:center}
+ .remote-shell .timer-card #roomName{display:flex;align-items:center;justify-self:start}
+ .remote-shell .timer-card .hint{display:flex;align-items:center}
+ .remote-shell .timer-card .timer-orbit{width:min(100%,min(42dvh,30vw,300px))!important;justify-self:center}
+ .remote-shell .timer-card .primary-controls{align-self:stretch}
+}
