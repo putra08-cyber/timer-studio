@@ -833,18 +833,25 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
-/* LANDSCAPE refinement: shorter adjustment buttons; taller Undo/Lock action row. */
+/* LANDSCAPE correction: let the adjustment grid occupy its allocated row,
+   distribute all three button rows evenly, and keep the action row compact. */
 @media (orientation:landscape){
  .remote-shell .control-card .adjust-grid{
-  grid-template-rows:repeat(3,clamp(42px,7dvh,56px))!important;
-  align-content:start!important;
+  grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  align-content:stretch!important;
+  gap:clamp(4px,.55vw,6px)!important;
+  min-height:0!important;
  }
  .remote-shell .control-card .adjust-grid button{
   min-height:0!important;height:100%!important;
  }
+ .remote-shell .control-card .control-actions{
+  align-self:stretch!important;
+  gap:clamp(4px,.55vw,6px)!important;
+ }
  .remote-shell .control-card .control-actions .undo-control,
  .remote-shell .control-card .control-actions .lock-control{
-  min-height:clamp(52px,9dvh,62px)!important;
-  padding-block:clamp(8px,1.2dvh,11px)!important;
+  min-height:clamp(44px,6.5dvh,50px)!important;
+  padding-block:clamp(6px,.8dvh,8px)!important;
  }
 }
