@@ -493,3 +493,14 @@ img,svg,video,canvas{max-width:100%}
   font-weight:500!important;
   letter-spacing:0!important;
 }
+
+/* Fine-tune vertical spacing between preview rows; preserve preview dimensions. */
+.room-config-columns .room-preset-preview{
+  gap:clamp(7px,3.4cqw,15px)!important;
+}
+.room-config-columns .room-preset-preview .preview-clock{
+  margin-top:clamp(1px,.7cqw,4px)!important;
+}
+.room-config-columns .room-preset-preview .preview-progress{
+  margin-top:clamp(2px,1cqw,5px)!important;
+}
