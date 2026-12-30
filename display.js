@@ -144,7 +144,7 @@ function checkWarnings(left){
  const defaults=[300,60,10];
  const warnings=custom.slice(0,3).map((w,i)=>({
   enabled:!!w?.enabled,
-  seconds:Math.max(1,Number(w?.seconds)||defaults[i]),
+  seconds:Math.max(0,Number.isFinite(Number(w?.seconds))?Number(w.seconds):defaults[i]),
   sound:w?.sound||"none",
   i
  }));
@@ -165,7 +165,7 @@ function checkWarnings(left){
 
  // Satu evaluasi ambang untuk warna preset dan suara notifikasi.
  const active=warnings.filter(w=>w.enabled).sort((a,b)=>b.seconds-a.seconds);
- const reached=active.filter(w=>left<=w.seconds&&left>0);
+ const reached=active.filter(w=>left<=w.seconds&&(left>0||w.seconds===0));
  reached.forEach(w=>{
   const crossed=previousLeft!==null&&previousLeft!==undefined&&previousLeft>w.seconds&&left<=w.seconds;
   const startsAtThreshold=(previousLeft===null||previousLeft===undefined)&&left===w.seconds;
