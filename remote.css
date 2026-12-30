@@ -1111,3 +1111,36 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .timer-card .timer-orbit{width:min(100%,min(42dvh,30vw,300px))!important;justify-self:center}
  .remote-shell .timer-card .primary-controls{align-self:stretch}
 }
+
+
+/* LANDSCAPE — proportional typography that uses the full 25% upper zone
+   without overflowing its three identity/info rows. Portrait is unaffected. */
+@media (orientation:landscape){
+ .remote-shell .timer-card .eyebrow{
+  font-size:clamp(11px,1.75dvh,17px)!important;
+  line-height:1.15!important;letter-spacing:clamp(.06em,.12vw,.13em)!important;
+ }
+ .remote-shell .timer-card #roomName{
+  font-size:clamp(19px,3.15dvh,31px)!important;
+  line-height:1.12!important;
+  padding:clamp(4px,.75dvh,9px) clamp(9px,1.2vw,16px)!important;
+  border-radius:clamp(9px,1.4dvh,16px)!important;
+ }
+ .remote-shell .timer-card .hint{
+  font-size:clamp(12px,2.05dvh,19px)!important;
+  line-height:1.25!important;
+ }
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .timer-card .eyebrow{
+  font-size:clamp(9px,1.8dvh,13px)!important;
+ }
+ .remote-shell .timer-card #roomName{
+  font-size:clamp(15px,3.1dvh,22px)!important;
+  padding:clamp(3px,.65dvh,5px) clamp(7px,.9vw,11px)!important;
+ }
+ .remote-shell .timer-card .hint{
+  font-size:clamp(10px,1.9dvh,14px)!important;
+  line-height:1.18!important;
+ }
+}
