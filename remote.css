@@ -475,3 +475,7 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 @media(max-width:800px) and (orientation:portrait) and (min-height:760px){
  .panel{grid-template-rows:minmax(0,.92fr) minmax(0,1.08fr)}
 }
+
+
+/* Remove the owner-account reminder strip visually; keep its DOM node for remote.js feedback handling. */
+.control-card .notice{display:none!important}
