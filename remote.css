@@ -831,3 +831,20 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   padding-block:clamp(7px,1dvh,10px)!important;
  }
 }
+
+
+/* LANDSCAPE refinement: shorter adjustment buttons; taller Undo/Lock action row. */
+@media (orientation:landscape){
+ .remote-shell .control-card .adjust-grid{
+  grid-template-rows:repeat(3,clamp(42px,7dvh,56px))!important;
+  align-content:start!important;
+ }
+ .remote-shell .control-card .adjust-grid button{
+  min-height:0!important;height:100%!important;
+ }
+ .remote-shell .control-card .control-actions .undo-control,
+ .remote-shell .control-card .control-actions .lock-control{
+  min-height:clamp(52px,9dvh,62px)!important;
+  padding-block:clamp(8px,1.2dvh,11px)!important;
+ }
+}
