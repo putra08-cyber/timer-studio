@@ -1036,3 +1036,20 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   padding:5px 7px!important;
  }
 }
+
+
+/* LANDSCAPE GAP FIX — remove flexible 1fr track between intro and adjustment buttons. */
+@media (orientation:landscape){
+ .remote-shell .control-card{
+  grid-template-rows:auto auto auto auto auto!important;
+  align-content:start!important;
+  row-gap:clamp(5px,.9dvh,8px)!important;
+ }
+ .remote-shell .control-card .adjust-grid{
+  align-content:start!important;
+  height:auto!important;
+  margin:0!important;
+ }
+ .remote-shell .control-card .control-actions{margin:0!important}
+ .remote-shell .control-card .connection-card{margin-top:auto!important}
+}
