@@ -909,12 +909,11 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
-/* LANDSCAPE ZONING — 65% timer zone left, 35% adjustment zone right.
-   Inside the timer frame: header/info zone, dial zone, and Start/Reset zone.
-   CSS-only: preserve remote.js, synchronization, and fit-to-screen behavior. */
+/* LANDSCAPE ZONING — equal 50% timer zone left and adjustment zone right.
+   Internal timer zones and fit-to-screen behavior retained. CSS-only. */
 @media (orientation:landscape){
  .remote-shell .panel{
-  grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr)!important;
  }
  .remote-shell .timer-card{
@@ -939,7 +938,7 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  }
 }
 @media (orientation:landscape) and (max-height:600px){
- .remote-shell .panel{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)!important;}
+ .remote-shell .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
  .remote-shell .timer-card .timer-orbit{
   width:min(100%,min(55dvh,38vw,300px))!important;
   max-width:min(100%,min(55dvh,38vw,300px))!important;
