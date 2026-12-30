@@ -1019,3 +1019,35 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   box-sizing:border-box!important;
  }
 }
+
+
+/* LANDSCAPE: equalize the TOTAL height of adjustment zone (3 rows)
+   and action zone (Undo/Lock one row); keep the inter-zone gap compact. */
+@media (orientation:landscape){
+ .remote-shell .control-card{
+  row-gap:clamp(4px,.7dvh,6px)!important;
+ }
+ .remote-shell .control-card .adjust-grid{
+  grid-template-rows:repeat(3,minmax(0,clamp(24px,4.2dvh,31px)))!important;
+  align-content:start!important;
+  gap:clamp(4px,.55dvh,5px)!important;
+ }
+ .remote-shell .control-card .adjust-grid button{
+  height:clamp(24px,4.2dvh,31px)!important;
+  min-height:clamp(24px,4.2dvh,31px)!important;
+  padding:2px 4px!important;
+ }
+ .remote-shell .control-card .control-actions{
+  height:calc(3 * clamp(24px,4.2dvh,31px) + 2 * clamp(4px,.55dvh,5px))!important;
+  min-height:calc(3 * clamp(24px,4.2dvh,31px) + 2 * clamp(4px,.55dvh,5px))!important;
+  align-items:stretch!important;
+  gap:clamp(4px,.55dvh,5px)!important;
+ }
+ .remote-shell .control-card .undo-control,
+ .remote-shell .control-card .lock-control{
+  height:100%!important;
+  min-height:0!important;
+  padding:5px 7px!important;
+  box-sizing:border-box!important;
+ }
+}
