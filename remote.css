@@ -608,3 +608,22 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .timer-card{padding-bottom:clamp(20px,3.5dvh,30px)!important}
  .timer-card .primary-controls{margin-bottom:clamp(12px,2.5dvh,20px)!important}
 }
+
+
+/* LANDSCAPE CONTROL TOUCH TARGETS — make adjustment/action buttons taller and add clearer row spacing, responsive to available height. */
+@media (orientation:landscape) and (max-height:800px){
+ .control-card{gap:clamp(9px,1.5dvh,14px)!important}
+ .control-card .control-intro{padding:clamp(9px,1.25dvh,13px)!important}
+ .control-card .adjust-grid{gap:clamp(9px,1.1vw,13px)!important}
+ .control-card .adjust-grid button{min-height:clamp(40px,7dvh,52px)!important;padding:clamp(7px,.8vw,10px)!important}
+ .control-card .control-actions{gap:clamp(9px,1.1vw,13px)!important}
+ .control-card .undo-control,.control-card .lock-control{min-height:clamp(38px,6.2dvh,48px)!important;padding:clamp(6px,.8vw,10px)!important}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .control-card{gap:clamp(5px,1dvh,8px)!important}
+ .control-card .control-intro{padding:clamp(5px,1dvh,8px)!important}
+ .control-card .adjust-grid{gap:clamp(5px,.8vw,8px)!important}
+ .control-card .adjust-grid button{min-height:clamp(30px,5.5dvh,38px)!important;padding:4px!important}
+ .control-card .control-actions{gap:clamp(5px,.8vw,8px)!important}
+ .control-card .undo-control,.control-card .lock-control{min-height:clamp(27px,4.8dvh,34px)!important;padding:4px!important}
+}
