@@ -1160,3 +1160,20 @@ body{min-height:100vh;min-height:100dvh}
   transform:translateX(-50%)!important;
  }
 }
+
+
+/* Portrait desktop: bound the actual main content panels, not only the shell. */
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+ html.desktop-page .remote-shell{
+  width:min(calc(100vw - 24px),800px)!important;
+  max-width:800px!important;
+  left:auto!important;right:auto!important;
+  margin-inline:auto!important;
+  transform:none!important;
+ }
+ html.desktop-page .remote-shell > .panel{
+  width:min(100%,600px)!important;
+  max-width:600px!important;
+  margin-inline:auto!important;
+ }
+}
