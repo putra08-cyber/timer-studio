@@ -597,3 +597,14 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .panel{margin-block:3px!important}
  .timer-card,.control-card{padding-bottom:clamp(8px,1.2dvh,12px)}
 }
+
+
+/* LANDSCAPE PRIMARY BUTTON CLEARANCE — give Start/Reset a visibly larger safe inset from the lower frame. */
+@media (orientation:landscape) and (max-height:800px){
+ .timer-card{padding-bottom:clamp(26px,4dvh,42px)!important}
+ .timer-card .primary-controls{margin-bottom:clamp(18px,3dvh,32px)!important}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .timer-card{padding-bottom:clamp(20px,3.5dvh,30px)!important}
+ .timer-card .primary-controls{margin-bottom:clamp(12px,2.5dvh,20px)!important}
+}
