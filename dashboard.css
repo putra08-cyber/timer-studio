@@ -461,3 +461,11 @@
 .room-start-countdown-seconds input{width:48px!important;height:29px!important;box-sizing:border-box!important;padding:4px 5px!important;border:1px solid #293341!important;border-radius:6px!important;background:#171b24!important;color:#e8edf5!important;font-size:10px!important}
 .room-start-countdown-seconds small{font-size:9px!important;color:#8993a2!important}
 @media(max-width:850px){.room-start-countdown-settings{grid-column:1!important;grid-row:auto!important}.room-actions{grid-row:auto!important}.room-preset-area{grid-row:auto!important}}
+
+/* Minimal numeric fields: consistent box sizing and centered values */
+.room-basic-settings input[type="number"],
+.room-warning-row .room-warning-seconds .warning-stepper input[type="number"],
+.room-start-countdown-seconds input[type="number"]{text-align:center!important;font-variant-numeric:tabular-nums!important}
+.room-basic-settings input[type="number"]{border-radius:6px!important;background:#111720!important}
+.room-warning-row .room-warning-seconds .warning-stepper input[type="number"]{padding-left:0!important;padding-right:14px!important}
+.room-start-countdown-seconds input[type="number"]{padding-left:2px!important;padding-right:2px!important}
