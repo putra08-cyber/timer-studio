@@ -477,3 +477,16 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
+
+
+/* PORTRAIT COMPOSITION FINAL TUNE — allocate less viewport height to the controls card, not its contents. */
+@media(max-width:800px) and (orientation:portrait) and (min-height:760px){
+ .panel{grid-template-rows:minmax(0,1.18fr) minmax(0,.82fr)}
+ .control-card{justify-content:flex-start;gap:clamp(3px,.45dvh,5px)}
+ .control-card .connection-card{margin-top:auto}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:759px){
+ .panel{grid-template-rows:minmax(0,.9fr) minmax(0,1.1fr)}
+ .control-card{justify-content:flex-start;gap:clamp(2px,.35dvh,4px)}
+ .control-card .connection-card{margin-top:auto}
+}
