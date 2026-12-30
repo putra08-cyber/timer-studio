@@ -535,193 +535,19 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
-/* LANDSCAPE TOUCH COMFORT — enlarge the dial and touch controls while preserving the two-column fit and sync footer. */
+/* LANDSCAPE TIMER FRAME — timer sizing isolated from control zones. */
 @media (orientation:landscape) and (max-height:800px){
  .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,1.2vw,14px)}
- .timer-card{gap:clamp(6px,1.1dvh,10px);padding:clamp(8px,1.2vw,14px)}
- .timer-card .timer-orbit{width:min(100%,min(52dvh,38vw,330px));margin-block:auto;gap:clamp(3px,.7dvh,7px)}
+ .timer-card{gap:clamp(5px,.8dvh,9px);padding:clamp(7px,1.2dvh,12px) clamp(8px,1vw,14px)}
+ .timer-card .timer-orbit{width:min(100%,min(42dvh,30vw,300px))}
  .timer-card .clock{font-size:clamp(30px,7.5dvh,64px)}
- .timer-card .primary-controls{gap:clamp(8px,1vw,12px)}
- .timer-card .primary-controls button{min-height:clamp(38px,7dvh,50px);padding:clamp(6px,.8vw,10px);font-size:clamp(11px,1.8dvh,15px);border-radius:13px}
- .control-card{gap:clamp(7px,1.2dvh,11px);padding:clamp(8px,1.2vw,14px)}
- .control-card .adjust-heading{gap:clamp(8px,1vw,12px)}
- .control-card .adjust-heading-icon{width:clamp(32px,5.5dvh,44px);font-size:clamp(16px,2.6dvh,22px)}
- .control-card .adjust-title{font-size:clamp(16px,2.8dvh,23px)}
- .control-card .control-intro{padding:clamp(7px,1dvh,10px);gap:4px 9px}
- .control-card .control-intro strong{font-size:clamp(9px,1.6dvh,12px)}
- .control-card .control-intro-copy{font-size:clamp(8px,1.35dvh,10px)}
- .control-card .adjust-grid{gap:clamp(7px,.9vw,10px)}
- .control-card .adjust-grid button{min-height:clamp(34px,6dvh,44px);padding:clamp(5px,.7vw,8px);font-size:clamp(9px,1.6dvh,12px);border-radius:10px}
- .control-card .control-actions{gap:clamp(7px,.9vw,10px)}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(32px,5.5dvh,42px);padding:clamp(5px,.7vw,8px);font-size:clamp(8px,1.4dvh,11px);border-radius:10px}
- .control-card .connection-card{margin-top:auto;gap:clamp(6px,.8vw,9px);padding:clamp(6px,.8dvh,9px)}
- .control-card .wifi-icon{width:clamp(26px,4.5dvh,36px);font-size:14px}
- .control-card .connection-copy strong{font-size:clamp(8px,1.45dvh,11px)}
- .control-card .connection-copy span,.control-card .connection-copy small,.control-card .connection-badge{font-size:clamp(6px,1.15dvh,9px)}
- .control-card .connection-badge{padding:clamp(3px,.5dvh,5px) clamp(5px,.6vw,8px)}
+ .timer-card .primary-controls{gap:clamp(5px,.8vw,9px)}
+ .timer-card .primary-controls button{min-height:clamp(32px,6dvh,46px);padding:5px 7px;font-size:clamp(8px,1.7dvh,12px)}
 }
 @media (orientation:landscape) and (max-height:560px){
- .timer-card .timer-orbit{width:min(100%,min(48dvh,34vw,290px))}
- .timer-card .primary-controls button{min-height:clamp(34px,6dvh,42px)}
- .control-card .adjust-grid button{min-height:clamp(30px,5.2dvh,36px)}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(28px,4.8dvh,34px)}
+ .timer-card .timer-orbit{width:min(100%,min(40dvh,28vw,270px))}
+ .timer-card .primary-controls button{min-height:clamp(30px,5.5dvh,40px)}
 }
-
-
-/* LANDSCAPE ACTION REACH: lift the main touch buttons from the bottom edge with extra card breathing room. */
-@media (orientation:landscape) and (max-height:800px){
- .timer-card{
-  padding-bottom:clamp(18px,2.5dvh,30px);
- }
- .timer-card .primary-controls{
-  margin-bottom:clamp(10px,1.8dvh,20px);
- }
- .panel{
-  margin-bottom:clamp(10px,1.4dvh,16px);
- }
-}
-@media (orientation:landscape) and (max-height:560px){
- .timer-card{padding-bottom:clamp(12px,2dvh,20px)}
- .timer-card .primary-controls{margin-bottom:clamp(7px,1.4dvh,12px)}
- .panel{margin-bottom:clamp(6px,1dvh,10px)}
-}
-
-
-/* LANDSCAPE FRAME EDGE RECOVERY: prevent the panel's 100% height plus vertical margins from clipping its bottom border. */
-@media (orientation:landscape){
- .remote-shell{grid-template-rows:auto minmax(0,1fr) auto}
- .panel{height:auto!important;min-height:0;align-self:stretch;margin-block:clamp(4px,.7dvh,8px);overflow:visible}
- .timer-card,.control-card{min-height:0;overflow:visible}
-}
-@media (orientation:landscape) and (max-height:600px){
- .panel{margin-block:3px!important}
- .timer-card,.control-card{padding-bottom:clamp(8px,1.2dvh,12px)}
-}
-
-
-/* LANDSCAPE PRIMARY BUTTON CLEARANCE — give Start/Reset a visibly larger safe inset from the lower frame. */
-@media (orientation:landscape) and (max-height:800px){
- .timer-card{padding-bottom:clamp(26px,4dvh,42px)!important}
- .timer-card .primary-controls{margin-bottom:clamp(18px,3dvh,32px)!important}
-}
-@media (orientation:landscape) and (max-height:560px){
- .timer-card{padding-bottom:clamp(20px,3.5dvh,30px)!important}
- .timer-card .primary-controls{margin-bottom:clamp(12px,2.5dvh,20px)!important}
-}
-
-
-/* LANDSCAPE CONTROL TOUCH TARGETS — make adjustment/action buttons taller and add clearer row spacing, responsive to available height. */
-@media (orientation:landscape) and (max-height:800px){
- .control-card{gap:clamp(9px,1.5dvh,14px)!important}
- .control-card .control-intro{padding:clamp(9px,1.25dvh,13px)!important}
- .control-card .adjust-grid{gap:clamp(9px,1.1vw,13px)!important}
- .control-card .adjust-grid button{min-height:clamp(40px,7dvh,52px)!important;padding:clamp(7px,.8vw,10px)!important}
- .control-card .control-actions{gap:clamp(9px,1.1vw,13px)!important}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(38px,6.2dvh,48px)!important;padding:clamp(6px,.8vw,10px)!important}
-}
-@media (orientation:landscape) and (max-height:560px){
- .control-card{gap:clamp(5px,1dvh,8px)!important}
- .control-card .control-intro{padding:clamp(5px,1dvh,8px)!important}
- .control-card .adjust-grid{gap:clamp(5px,.8vw,8px)!important}
- .control-card .adjust-grid button{min-height:clamp(30px,5.5dvh,38px)!important;padding:4px!important}
- .control-card .control-actions{gap:clamp(5px,.8vw,8px)!important}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(27px,4.8dvh,34px)!important;padding:4px!important}
-}
-
-
-/* GLOBAL BUTTON COMFORT PASS — increase touch-target heights and spacing across remote layouts without affecting timer logic. */
-.primary-controls{gap:clamp(10px,1.2vw,14px)}
-.primary-controls button{min-height:clamp(48px,6.8dvh,66px);padding-block:clamp(10px,1.1dvh,14px)}
-.adjust-grid{gap:clamp(9px,1vw,13px)}
-.adjust-grid button{min-height:clamp(48px,6.8dvh,62px);padding-block:clamp(10px,1dvh,13px)}
-.control-actions{gap:clamp(9px,1vw,13px)}
-.undo-control,.lock-control{min-height:clamp(44px,6dvh,56px);padding-block:clamp(9px,1dvh,12px)}
-#fullscreen{min-height:clamp(40px,5dvh,50px);padding-block:clamp(10px,1dvh,13px)}
-.reset-dialog-actions{gap:12px}
-.reset-dialog-actions button{min-height:46px;padding-block:12px}
-@media(max-width:800px) and (orientation:portrait){
- .primary-controls{gap:clamp(9px,2.2vw,13px)}
- .primary-controls button{min-height:clamp(46px,6.4dvh,58px)}
- .adjust-grid{gap:clamp(8px,2vw,11px)}
- .adjust-grid button{min-height:clamp(40px,5.8dvh,50px)}
- .control-actions{gap:clamp(8px,1.8vw,11px)}
- .undo-control,.lock-control{min-height:clamp(38px,5.3dvh,46px)}
-}
-@media(orientation:landscape) and (max-height:800px){
- .primary-controls{gap:clamp(9px,1.1vw,13px)}
- .primary-controls button{min-height:clamp(44px,7.5dvh,58px)!important}
- .control-card .adjust-grid{gap:clamp(9px,1.1vw,13px)!important}
- .control-card .adjust-grid button{min-height:clamp(44px,7.5dvh,56px)!important}
- .control-card .control-actions{gap:clamp(9px,1.1vw,13px)!important}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(42px,6.8dvh,52px)!important}
-}
-@media(orientation:landscape) and (max-height:560px){
- .primary-controls{gap:clamp(6px,.8vw,9px)}
- .primary-controls button{min-height:clamp(32px,6.5dvh,42px)!important}
- .control-card{gap:clamp(5px,1dvh,8px)!important}
- .control-card .adjust-grid{gap:clamp(5px,.8vw,8px)!important}
- .control-card .adjust-grid button{min-height:clamp(30px,5.8dvh,40px)!important}
- .control-card .control-actions{gap:clamp(5px,.8vw,8px)!important}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(28px,5.2dvh,36px)!important}
- #fullscreen{min-height:32px;padding-block:5px}
-}
-
-
-/* EXTRA TOUCH SIZE PASS — incremental enlargement, scoped per orientation to protect viewport fit. */
-@media(orientation:landscape) and (max-height:800px){
- .timer-card .primary-controls{gap:clamp(11px,1.3vw,15px)!important}
- .timer-card .primary-controls button{min-height:clamp(48px,8dvh,60px)!important;padding-block:clamp(8px,1.1dvh,12px)!important}
- .control-card .adjust-grid{gap:clamp(10px,1.2vw,14px)!important}
- .control-card .adjust-grid button{min-height:clamp(46px,8dvh,58px)!important;padding-block:clamp(8px,.9vw,11px)!important}
- .control-card .control-actions{gap:clamp(10px,1.2vw,14px)!important}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(44px,7dvh,54px)!important;padding-block:clamp(7px,.9vw,10px)!important}
-}
-@media(orientation:landscape) and (max-height:560px){
- .timer-card .primary-controls button{min-height:clamp(36px,7dvh,46px)!important}
- .control-card .adjust-grid{gap:clamp(6px,.9vw,9px)!important}
- .control-card .adjust-grid button{min-height:clamp(32px,6.2dvh,42px)!important}
- .control-card .undo-control,.control-card .lock-control{min-height:clamp(30px,5.5dvh,38px)!important}
-}
-
-
-/* NOTICEABLE BUTTON SIZE OVERRIDE — stronger touch targets; this intentionally supersedes earlier conservative clamp rules. */
-@media (orientation:landscape) and (min-height:561px){
- .remote-shell .timer-card .primary-controls{gap:14px!important}
- .remote-shell .timer-card .primary-controls button{min-height:clamp(58px,9dvh,70px)!important;padding:12px!important}
- .remote-shell .control-card .adjust-grid{gap:13px!important}
- .remote-shell .control-card .adjust-grid button{min-height:clamp(54px,8dvh,64px)!important;padding:10px!important}
- .remote-shell .control-card .control-actions{gap:13px!important}
- .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(50px,7dvh,60px)!important;padding:10px!important}
-}
-@media (orientation:landscape) and (max-height:560px){
- .remote-shell .timer-card .primary-controls{gap:8px!important}
- .remote-shell .timer-card .primary-controls button{min-height:44px!important;padding:6px!important}
- .remote-shell .control-card .adjust-grid{gap:7px!important}
- .remote-shell .control-card .adjust-grid button{min-height:38px!important;padding:5px!important}
- .remote-shell .control-card .control-actions{gap:7px!important}
- .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:34px!important;padding:5px!important}
-}
-
-
-/* LANDSCAPE-FIRST FIX: distinctly larger controls for landscape tablet/phone viewport. */
-@media (orientation:landscape) and (min-height:561px){
- .remote-shell .timer-card .primary-controls{gap:16px!important}
- .remote-shell .timer-card .primary-controls button{min-height:clamp(68px,10dvh,78px)!important;padding:14px 12px!important}
- .remote-shell .control-card .adjust-grid{gap:15px!important}
- .remote-shell .control-card .adjust-grid button{min-height:clamp(62px,9dvh,72px)!important;padding:12px 10px!important}
- .remote-shell .control-card .control-actions{gap:15px!important}
- .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(58px,8dvh,66px)!important;padding:12px 10px!important}
-}
-@media (orientation:landscape) and (max-height:560px){
- .remote-shell .timer-card .primary-controls{gap:10px!important}
- .remote-shell .timer-card .primary-controls button{min-height:clamp(46px,8dvh,54px)!important;padding:8px!important}
- .remote-shell .control-card .adjust-grid{gap:9px!important}
- .remote-shell .control-card .adjust-grid button{min-height:clamp(40px,7dvh,48px)!important;padding:7px!important}
- .remote-shell .control-card .control-actions{gap:9px!important}
- .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(36px,6dvh,44px)!important;padding:7px!important}
-}
-
-
 /* PORTRAIT TIMER DIAL ENLARGEMENT — scale the circle and its contents together, portrait only. */
 @media (max-width:800px) and (orientation:portrait){
  .timer-card .timer-orbit{
@@ -909,101 +735,57 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
-/* LANDSCAPE ZONING — equal 50% timer zone left and adjustment zone right.
-   Internal timer zones and fit-to-screen behavior retained. CSS-only. */
+/* LANDSCAPE ZONING — independent bounded layout for timer and right control frame. */
 @media (orientation:landscape){
- .remote-shell .panel{
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,1fr)!important;
- }
+ .remote-shell .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
  .remote-shell .timer-card{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
   grid-template-rows:auto auto auto minmax(0,1fr) auto!important;
-  align-items:stretch!important;
-  min-height:0!important;
+  align-items:stretch!important;min-height:0!important;
+  gap:clamp(3px,.8dvh,7px)!important;padding:clamp(7px,1.2dvh,12px) clamp(8px,1vw,14px)!important;
  }
- .remote-shell .timer-card .eyebrow,
- .remote-shell .timer-card #roomName,
- .remote-shell .timer-card .hint,
- .remote-shell .timer-card .primary-controls{min-width:0!important;}
+ .remote-shell .timer-card .eyebrow,.remote-shell .timer-card #roomName,.remote-shell .timer-card .hint,.remote-shell .timer-card .primary-controls{min-width:0!important}
  .remote-shell .timer-card .timer-orbit{
-  width:min(100%,min(58dvh,39vw,440px))!important;
-  max-width:min(100%,min(58dvh,39vw,440px))!important;
-  height:auto!important;
-  aspect-ratio:1/1!important;
-  min-width:0!important;
-  flex:0 1 auto!important;
-  margin:auto!important;
- }
-}
-@media (orientation:landscape) and (max-height:600px){
- .remote-shell .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
- .remote-shell .timer-card .timer-orbit{
-  width:min(100%,min(55dvh,38vw,300px))!important;
-  max-width:min(100%,min(55dvh,38vw,300px))!important;
- }
-}
-
-
-/* LANDSCAPE VERTICAL ZONES — allocate each section its own bounded row.
-   Timer and controls are fitted independently inside the balanced 50:50 frames. */
-@media (orientation:landscape){
- .remote-shell .timer-card{
-  grid-template-rows:auto auto auto minmax(0,1fr) auto!important;
-  gap:clamp(3px,.8dvh,7px)!important;
-  padding:clamp(7px,1.2dvh,12px) clamp(8px,1vw,14px)!important;
- }
- .remote-shell .timer-card .eyebrow{font-size:clamp(6px,1.15dvh,9px)!important}
- .remote-shell .timer-card #roomName{font-size:clamp(12px,2.4dvh,19px)!important;padding:3px 8px!important}
- .remote-shell .timer-card .hint{font-size:clamp(6px,1.25dvh,9px)!important;line-height:1.2!important}
- .remote-shell .timer-card .timer-orbit{
-  width:min(100%,min(42dvh,30vw,300px))!important;
-  max-width:min(100%,min(42dvh,30vw,300px))!important;
-  min-height:0!important;
+  width:min(100%,min(42dvh,30vw,300px))!important;max-width:min(100%,min(42dvh,30vw,300px))!important;
+  height:auto!important;aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;flex:0 1 auto!important;margin:auto!important;
  }
  .remote-shell .timer-card .primary-controls{gap:clamp(5px,.8vw,9px)!important;margin:0!important}
  .remote-shell .timer-card .primary-controls button{min-height:clamp(32px,6dvh,46px)!important;padding:5px 7px!important;font-size:clamp(8px,1.7dvh,12px)!important}
  .remote-shell .control-card{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
   grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
-  align-content:stretch!important;
-  gap:clamp(4px,.8dvh,8px)!important;
-  padding:clamp(7px,1.2dvh,12px) clamp(8px,1vw,14px)!important;
-  min-height:0!important;
+  align-content:stretch!important;gap:clamp(4px,.8dvh,8px)!important;
+  padding:clamp(7px,1.2dvh,12px) clamp(8px,1vw,14px)!important;min-height:0!important;
  }
- .remote-shell .control-card .adjust-heading{min-height:0;gap:6px!important}
+ .remote-shell .control-card .adjust-heading{min-height:0!important;gap:6px!important}
  .remote-shell .control-card .adjust-heading-icon{width:clamp(24px,4dvh,32px)!important;font-size:clamp(12px,2dvh,17px)!important}
  .remote-shell .control-card .adjust-title{font-size:clamp(11px,2.5dvh,19px)!important}
  .remote-shell .control-card .control-intro{padding:clamp(4px,.8dvh,8px)!important;gap:2px 5px!important}
  .remote-shell .control-card .control-intro-icon{font-size:clamp(10px,1.8dvh,14px)!important}
  .remote-shell .control-card .control-intro strong{font-size:clamp(7px,1.45dvh,10px)!important}
  .remote-shell .control-card .control-intro-copy{font-size:clamp(6px,1.2dvh,8px)!important;line-height:1.15!important}
+ /* Zone 3: adjustment buttons share the available height evenly, with one controlled gap value. */
  .remote-shell .control-card .adjust-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-template-rows:repeat(3,minmax(0,1fr))!important;
-  gap:clamp(4px,.7vw,7px)!important;
-  min-height:0!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(5px,.8vw,9px)!important;min-height:0!important;align-content:stretch!important;
  }
  .remote-shell .control-card .adjust-grid button{
-  min-height:0!important;height:100%!important;padding:3px 5px!important;
+  min-height:0!important;height:100%!important;padding:clamp(3px,.6dvh,6px) 5px!important;
   font-size:clamp(7px,1.45dvh,10px)!important;line-height:1.1!important;
  }
  .remote-shell .control-card .adjust-grid button:nth-child(5){grid-column:1/-1}
- .remote-shell .control-card .control-actions{gap:clamp(4px,.7vw,7px)!important}
+ /* Zone 4: action buttons get consistent touch height and spacing. */
+ .remote-shell .control-card .control-actions{gap:clamp(5px,.8vw,9px)!important;min-height:0!important}
  .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{
-  min-height:clamp(27px,4.8dvh,36px)!important;padding:4px!important;
+  min-height:clamp(30px,5.5dvh,40px)!important;padding:clamp(4px,.6dvh,6px)!important;
   font-size:clamp(6px,1.15dvh,8px)!important;line-height:1.1!important;
  }
- .remote-shell .control-card .connection-card{
-  margin:0!important;min-height:0!important;gap:4px!important;padding:clamp(4px,.7dvh,7px)!important;
- }
+ .remote-shell .control-card .connection-card{margin:0!important;min-height:0!important;gap:4px!important;padding:clamp(4px,.7dvh,7px)!important}
  .remote-shell .control-card .wifi-icon{width:clamp(18px,3.5dvh,26px)!important;font-size:10px!important}
  .remote-shell .control-card .connection-copy{gap:0!important;padding-left:4px!important}
- .remote-shell .control-card .connection-copy strong,
- .remote-shell .control-card .connection-copy span,
- .remote-shell .control-card .connection-copy small,
- .remote-shell .control-card .connection-badge{font-size:clamp(5px,1dvh,7px)!important;line-height:1.15!important}
+ .remote-shell .control-card .connection-copy strong,.remote-shell .control-card .connection-copy span,.remote-shell .control-card .connection-copy small,.remote-shell .control-card .connection-badge{font-size:clamp(5px,1dvh,7px)!important;line-height:1.15!important}
  .remote-shell .control-card .connection-badge{padding:2px 3px!important}
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .timer-card .timer-orbit{width:min(100%,min(40dvh,28vw,270px))!important;max-width:min(100%,min(40dvh,28vw,270px))!important}
 }
