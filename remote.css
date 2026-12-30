@@ -1086,12 +1086,12 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
-/* LANDSCAPE LEFT TIMER PANEL — vertical zone proportions: top 25%, middle 55%, bottom 20%.
+/* LANDSCAPE LEFT TIMER PANEL — vertical zone proportions: top 25%, middle 60%, bottom 15%.
    Applied only to Remote landscape; timer synchronization logic and portrait layout untouched. */
 @media (orientation:landscape){
  .remote-shell .timer-card{
   display:grid!important;
-  grid-template-rows:minmax(0,6fr) minmax(0,11fr) minmax(0,8fr) minmax(0,55fr) minmax(0,20fr)!important;
+  grid-template-rows:minmax(0,6fr) minmax(0,11fr) minmax(0,8fr) minmax(0,60fr) minmax(0,15fr)!important;
   gap:0!important;
   align-items:stretch!important;
  }
