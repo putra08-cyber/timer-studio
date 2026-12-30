@@ -490,3 +490,46 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .control-card{justify-content:flex-start;gap:clamp(2px,.35dvh,4px)}
  .control-card .connection-card{margin-top:auto}
 }
+
+
+/* PORTRAIT TOUCH COMFORT: increase hit targets, breathing room and timer orbit size responsively. */
+@media(max-width:800px) and (orientation:portrait){
+ .timer-card .timer-orbit{
+  width:min(100%,clamp(145px,22dvh,215px));
+  gap:clamp(3px,.6dvh,6px);
+ }
+ .timer-card .clock{font-size:clamp(34px,9vw,56px)}
+ .timer-card .primary-controls{gap:clamp(8px,2vw,12px)}
+ .timer-card .primary-controls button{
+  min-height:clamp(44px,6dvh,54px);
+  padding:clamp(7px,1.8vw,11px);
+  font-size:clamp(11px,3vw,15px);
+  border-radius:14px;
+ }
+ .control-card .adjust-grid{gap:clamp(7px,1.8vw,10px)}
+ .control-card .adjust-grid button{
+  min-height:clamp(36px,5.4dvh,46px);
+  padding:clamp(6px,1.6vw,9px);
+  font-size:clamp(9px,2.4vw,12px);
+  border-radius:10px;
+ }
+ .control-card .control-actions{gap:clamp(7px,1.7vw,10px)}
+ .control-card .undo-control,.control-card .lock-control{
+  min-height:clamp(34px,4.8dvh,42px);
+  padding:6px;
+  font-size:clamp(8px,2vw,10px);
+  border-radius:11px;
+ }
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:700px){
+ .timer-card .timer-orbit{width:min(100%,clamp(125px,19dvh,175px))}
+ .timer-card .primary-controls button{min-height:clamp(38px,5.5dvh,46px)}
+ .control-card .adjust-grid button{min-height:clamp(30px,4.8dvh,38px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .timer-card .timer-orbit{width:min(100%,min(46dvh,32vw,285px))}
+ .timer-card .primary-controls{gap:clamp(7px,1vw,10px)}
+ .timer-card .primary-controls button{min-height:clamp(30px,5.5dvh,42px)}
+ .control-card .adjust-grid{gap:clamp(5px,.8vw,8px)}
+ .control-card .adjust-grid button{min-height:clamp(24px,4.6dvh,34px)}
+}
