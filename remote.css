@@ -566,3 +566,22 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .control-card .adjust-grid button{min-height:clamp(30px,5.2dvh,36px)}
  .control-card .undo-control,.control-card .lock-control{min-height:clamp(28px,4.8dvh,34px)}
 }
+
+
+/* LANDSCAPE ACTION REACH: lift the main touch buttons from the bottom edge with extra card breathing room. */
+@media (orientation:landscape) and (max-height:800px){
+ .timer-card{
+  padding-bottom:clamp(18px,2.5dvh,30px);
+ }
+ .timer-card .primary-controls{
+  margin-bottom:clamp(10px,1.8dvh,20px);
+ }
+ .panel{
+  margin-bottom:clamp(10px,1.4dvh,16px);
+ }
+}
+@media (orientation:landscape) and (max-height:560px){
+ .timer-card{padding-bottom:clamp(12px,2dvh,20px)}
+ .timer-card .primary-controls{margin-bottom:clamp(7px,1.4dvh,12px)}
+ .panel{margin-bottom:clamp(6px,1dvh,10px)}
+}
