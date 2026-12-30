@@ -167,10 +167,12 @@ function checkWarnings(left){
  stage.dataset.warning="";
  if(cfg.presetId==="premium"){
   const urgency=reached.length?Math.min(reached.length,active.length):0;
+  // Preset 1: warna urgensi bertahap yang redup dan nyaman dilihat.
+  // Background menjadi indikator utama; warna digit dipilih agar tetap kontras.
   const palettes={
-   1:{bg:"#641C2B",fg:"#FFF1F2"},
-   2:[{bg:"#66320F",fg:"#FFE1B3"},{bg:"#641C2B",fg:"#FFF1F2"}],
-   3:[{bg:"#5B4A0D",fg:"#FFF1A6"},{bg:"#66320F",fg:"#FFE1B3"},{bg:"#641C2B",fg:"#FFF1F2"}]
+   1:{bg:"#633A3D",fg:"#F4E8E4"},
+   2:[{bg:"#665238",fg:"#F4EBDD"},{bg:"#633A3D",fg:"#F4E8E4"}],
+   3:[{bg:"#35483A",fg:"#EAF0E6"},{bg:"#665238",fg:"#F4EBDD"},{bg:"#633A3D",fg:"#F4E8E4"}]
   };
   const colors=palettes[active.length];
   if(urgency&&colors){
