@@ -1277,32 +1277,32 @@ body{min-height:100vh;min-height:100dvh}
    vertical room for the sync status after the action buttons. Prior rules fixed
    the panel height and clipped overflow, so the connection card was overlayed. */
 @media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
- :is(:fullscreen,.desktop-page) .remote-shell{
+ :fullscreen .remote-shell{
   overflow:auto!important;height:auto!important;min-height:100dvh!important;max-height:none!important;
  }
- :is(:fullscreen,.desktop-page) .panel{
+ :fullscreen .panel{
   position:relative!important;top:auto!important;bottom:auto!important;
   height:auto!important;min-height:100dvh!important;max-height:none!important;
   overflow:visible!important;display:grid!important;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
  }
- :is(:fullscreen,.desktop-page) .timer-card,:is(:fullscreen,.desktop-page) .control-card{
+ :fullscreen .timer-card,:fullscreen .control-card{
   height:auto!important;min-height:0!important;max-height:none!important;
   overflow:visible!important;
  }
- :is(:fullscreen,.desktop-page) .control-card{
+ :fullscreen .control-card{
   justify-content:flex-start!important;gap:clamp(4px,.8dvh,7px)!important;
  }
- :is(:fullscreen,.desktop-page) .adjust-grid{
+ :fullscreen .adjust-grid{
   height:auto!important;flex:0 0 auto!important;
   grid-template-rows:repeat(3,minmax(30px,auto))!important;
  }
- :is(:fullscreen,.desktop-page) .adjust-grid button{
+ :fullscreen .adjust-grid button{
   height:auto!important;min-height:clamp(30px,5dvh,38px)!important;
  }
- :is(:fullscreen,.desktop-page) .control-actions{flex:0 0 auto!important}
- :is(:fullscreen,.desktop-page) .connection-card{
+ :fullscreen .control-actions{flex:0 0 auto!important}
+ :fullscreen .connection-card{
   position:relative!important;inset:auto!important;transform:none!important;
   flex:0 0 auto!important;min-height:clamp(38px,8dvh,48px)!important;
   margin-top:clamp(3px,.5dvh,6px)!important;
