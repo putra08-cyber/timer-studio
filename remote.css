@@ -868,3 +868,35 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   padding-block:clamp(7px,1dvh,9px)!important;
  }
 }
+
+/* BUTTON TYPOGRAPHY + ICONS — all Remote orientations; fullscreen intentionally excluded */
+.remote-shell .timer-card .primary-controls button,
+.remote-shell .control-card .adjust-grid button,
+.remote-shell .control-card .undo-control,
+.remote-shell .control-card .lock-control,
+.reset-dialog-actions button{
+ font-size:clamp(10.5px,1.25vw + .2dvh,15px)!important;
+ font-weight:800!important;
+ letter-spacing:.01em;
+}
+.remote-shell .timer-card .primary-controls button,
+.remote-shell .control-card .undo-control,
+.remote-shell .control-card .lock-control,
+.reset-dialog-actions button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:clamp(5px,.65vw,9px)!important;
+}
+.remote-shell .timer-card .primary-controls #toggle::before{content:"▶";font-size:1.12em}
+.remote-shell .timer-card .primary-controls #toggle[data-mode="running"]::before{content:"Ⅱ"}
+.remote-shell .timer-card .primary-controls #toggle[data-mode="paused"]::before{content:"▶"}
+.remote-shell .timer-card .primary-controls #reset::before{content:"↻";font-size:1.22em}
+.remote-shell .control-card .adjust-grid button[data-seconds="-60"]::before{content:"−";font-size:1.35em}
+.remote-shell .control-card .adjust-grid button[data-seconds="10"]::before{content:"＋";font-size:1.15em}
+.remote-shell .control-card .adjust-grid button[data-seconds="30"]::before{content:"＋";font-size:1.15em}
+.remote-shell .control-card .adjust-grid button[data-seconds="60"]::before{content:"＋";font-size:1.15em}
+.remote-shell .control-card .adjust-grid button[data-seconds="300"]::before{content:"⏱";font-size:1.05em}
+.remote-shell .control-card .undo-control::before{content:"↶";font-size:1.35em}
+.remote-shell .control-card .lock-control::before{content:"🔒";font-size:1em}
+.reset-dialog-actions .reset-dialog-cancel::before{content:"×";font-size:1.2em}
+.reset-dialog-actions .reset-dialog-confirm::before{content:"↻";font-size:1.2em}
+/* Do not alter #fullscreen sizing or typography. */
