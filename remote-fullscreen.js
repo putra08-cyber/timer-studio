@@ -37,16 +37,16 @@ const primaryControls=document.querySelector(".primary-controls");
 const controlCard=document.querySelector(".control-card");
 const controlActions=document.querySelector(".control-actions");
 const controlNotice=document.getElementById("notice");
-const laptopProfile=()=>window.matchMedia("(pointer:fine)").matches;
 const syncDesktopPageSkin=()=>{
  /* Apply the desktop-page skin in normal browser mode for both portrait and landscape.
     Fullscreen keeps using the native :fullscreen selectors. */
- const enabled=window.matchMedia("(pointer:fine)").matches&&!document.fullscreenElement;
+ const hasUnifiedViewMode=Boolean(document.getElementById("remoteViewMode"));
+ const enabled=!hasUnifiedViewMode&&window.matchMedia("(pointer:fine)").matches&&!document.fullscreenElement;
  document.documentElement.classList.toggle("desktop-page",enabled);
 };
 const relocateConnection=()=>{
  syncDesktopPageSkin();
- const moveToRight=Boolean(document.fullscreenElement)||document.documentElement.classList.contains("desktop-page");
+ const moveToRight=Boolean(document.fullscreenElement);
  if(moveToRight&&connectionCard&&controlCard&&controlActions){
   controlCard.insertBefore(connectionCard,controlNotice||null);
  }else if(connectionCard&&timerCard&&primaryControls&&connectionCard.parentElement!==timerCard){

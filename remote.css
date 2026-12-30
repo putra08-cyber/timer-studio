@@ -1223,3 +1223,36 @@ body{min-height:100vh;min-height:100dvh}
  html.desktop-page .adjust-grid button,
  html.desktop-page .undo-control,html.desktop-page .lock-control{min-height:30px!important;padding:5px 7px!important}
 }
+
+
+/* Remote view modes — narrowly scoped additive rules; existing responsive profiles remain untouched. */
+.remote-mode-picker{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;color:#9bbbd4;font:800 9px var(--sans);white-space:nowrap}
+.remote-mode-picker select{width:clamp(112px,14vw,168px);min-width:0;max-width:100%;padding:8px 7px;border:1px solid #168fc488;border-radius:9px;background:linear-gradient(135deg,#0c3551,#10243b);color:#effaff;font:800 10px var(--sans);outline:none}
+.remote-mode-picker select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+/* Portrait profile: stacked content regardless of the physical viewport orientation. */
+html.remote-mode-portrait body{overflow:auto!important}
+html.remote-mode-portrait .remote-shell{width:min(calc(100% - 24px),760px)!important;min-height:100dvh!important;height:auto!important;max-height:none!important;margin-inline:auto!important;display:flex!important;flex-direction:column!important}
+html.remote-mode-portrait header{flex:0 0 auto!important}
+html.remote-mode-portrait .panel{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:clamp(10px,2dvh,18px)!important;flex:0 0 auto!important;min-height:0!important;margin:clamp(8px,1.5dvh,18px) 0!important;padding:clamp(12px,2.5dvh,28px) clamp(12px,2.5vw,26px)!important;overflow:visible!important}
+html.remote-mode-portrait .timer-card,html.remote-mode-portrait .control-card{width:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important}
+html.remote-mode-portrait .timer-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:clamp(6px,1.3dvh,12px)!important}
+html.remote-mode-portrait .timer-card .timer-orbit{width:min(100%,clamp(190px,42dvh,380px))!important;height:auto!important;aspect-ratio:1/1!important;max-height:none!important;flex:0 0 auto!important;margin:clamp(4px,1dvh,10px) auto!important}
+html.remote-mode-portrait .timer-card .clock{width:100%!important;max-width:100%!important;white-space:nowrap!important;font-size:clamp(32px, min(18vw, 22cqi), 108px)!important;letter-spacing:-.06em!important;line-height:1!important}
+html.remote-mode-portrait .control-card{display:flex!important;flex-direction:column!important;gap:clamp(8px,1.5dvh,14px)!important}
+html.remote-mode-portrait .adjust-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important}
+html.remote-mode-portrait footer{flex:0 0 auto!important}
+
+/* Landscape profile: two self-contained panels; dimensions fluidly adapt on phones and desktops. */
+html.remote-mode-landscape body{overflow:auto!important}
+html.remote-mode-landscape .remote-shell{width:min(calc(100% - 20px),1600px)!important;min-height:100dvh!important;height:auto!important;max-height:none!important;margin-inline:auto!important;display:flex!important;flex-direction:column!important}
+html.remote-mode-landscape header{flex:0 0 clamp(42px,6.5dvh,62px)!important;height:auto!important;gap:clamp(5px,.8vw,12px)!important}
+html.remote-mode-landscape .panel{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;gap:clamp(8px,1.5vw,24px)!important;flex:1 0 auto!important;min-height:0!important;margin:clamp(6px,1.2dvh,14px) 0!important;padding:clamp(8px,1.6dvh,24px) clamp(8px,1.5vw,24px)!important;overflow:visible!important}
+html.remote-mode-landscape .timer-card,html.remote-mode-landscape .control-card{display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;width:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;margin:0!important;align-self:stretch!important;flex:0 0 auto!important;padding:clamp(8px,1.4dvh,20px) clamp(8px,1.2vw,18px)!important;overflow:visible!important}
+html.remote-mode-landscape .timer-card{align-items:stretch!important;gap:clamp(4px,.8dvh,10px)!important}
+html.remote-mode-landscape .timer-card .timer-orbit{width:min(100%,clamp(120px,35dvh,340px))!important;height:auto!important;aspect-ratio:1/1!important;max-height:none!important;flex:0 0 auto!important;align-self:center!important;margin:clamp(2px,.6dvh,8px) auto!important}
+html.remote-mode-landscape .timer-card .clock{width:100%!important;max-width:100%!important;white-space:nowrap!important;font-size:clamp(22px, min(15vw, 22cqi), 100px)!important;letter-spacing:-.06em!important;line-height:1!important}
+html.remote-mode-landscape .control-card{gap:clamp(5px,.9dvh,12px)!important}
+html.remote-mode-landscape .adjust-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:clamp(4px,.8dvh,9px)!important}
+html.remote-mode-landscape .adjust-grid button,html.remote-mode-landscape .primary-controls button,html.remote-mode-landscape .control-actions button,html.remote-mode-landscape .undo-control,html.remote-mode-landscape .lock-control{min-width:0!important;min-height:clamp(28px,5.2dvh,50px)!important;padding:clamp(4px,.8dvh,9px)!important;font-size:clamp(8px,1vw,12px)!important;overflow-wrap:anywhere!important}
+html.remote-mode-landscape .primary-controls{gap:clamp(5px,.8vw,12px)!important}
+html.remote-mode-landscape .notice{font-size:clamp(8px,.8vw,11px)!important;line-height:1.45!important}
