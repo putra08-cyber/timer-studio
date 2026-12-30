@@ -817,3 +817,17 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  }
  .reset-dialog-actions button{min-height:clamp(30px,4.8dvh,38px)}
 }
+
+
+/* LANDSCAPE — increase the height of the Start/Reset and Undo/Lock rows. */
+@media (orientation:landscape){
+ .remote-shell .timer-card .primary-controls button{
+  min-height:clamp(40px,7dvh,50px)!important;
+  padding-block:clamp(7px,1dvh,10px)!important;
+ }
+ .remote-shell .control-card .control-actions .undo-control,
+ .remote-shell .control-card .control-actions .lock-control{
+  min-height:clamp(40px,7dvh,50px)!important;
+  padding-block:clamp(7px,1dvh,10px)!important;
+ }
+}
