@@ -1170,3 +1170,14 @@ body{min-height:100vh;min-height:100dvh}
   max-height:none!important;
  }
 }
+
+/* Desktop portrait: add breathing room around the timer and slightly reduce clock typography. */
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+ html.desktop-page .timer-card .timer-orbit{
+  width:min(100%,34dvh,310px)!important;
+  height:min(100%,34dvh,310px)!important;
+ }
+ html.desktop-page .timer-card .clock{
+  font-size:clamp(56px,16vw,96px)!important;
+ }
+}
