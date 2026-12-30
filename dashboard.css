@@ -261,3 +261,32 @@ img,svg,video,canvas{max-width:100%}
 
 /* Custom delete confirmation popup */
 .delete-confirm-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(3,13,25,.72);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}.delete-confirm-backdrop.show{opacity:1;visibility:visible}.delete-confirm-card{width:min(100%,440px);padding:clamp(22px,4vw,32px);border:1px solid #2a536d;border-radius:24px;background:linear-gradient(145deg,#102b42,#091b2b);box-shadow:0 24px 80px #0008;color:#edf8ff;transform:translateY(12px) scale(.98);transition:transform .22s ease}.delete-confirm-backdrop.show .delete-confirm-card{transform:translateY(0) scale(1)}.delete-confirm-icon{display:grid;place-items:center;width:54px;height:54px;margin-bottom:20px;border:1px solid #8c4051;border-radius:16px;background:#492536;color:#ff8294}.delete-confirm-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.delete-confirm-eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:#ff9aaa}.delete-confirm-card h2{margin:9px 0;font-size:clamp(20px,4vw,26px);letter-spacing:-.04em}.delete-confirm-card p{margin:0;color:#a9c4d6;font-size:14px;line-height:1.65}.delete-confirm-card p strong{color:#f2f9ff;overflow-wrap:anywhere}.delete-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}.delete-confirm-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 17px;border-radius:12px;font:700 13px inherit;cursor:pointer}.delete-confirm-actions #cancelDeleteRoom{border:1px solid #31536a;background:#122f45;color:#d8eaf5}.delete-confirm-actions #confirmDeleteRoom{border:1px solid #e75e75;background:linear-gradient(135deg,#e6536c,#b92e4b);color:white;box-shadow:0 5px 18px #e6536c30}.delete-confirm-actions svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}@media(max-width:420px){.delete-confirm-actions{display:grid;grid-template-columns:1fr 1fr}.delete-confirm-actions button{padding:9px 10px}}
+
+/* Dashboard room editor — equal two-zone Landscape, stacked Portrait */
+.room-config-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch;width:100%;min-width:0;margin-top:8px}
+.room-config-columns>.room-settings-zone,.room-config-columns>.room-preview-zone{min-width:0;width:100%;display:flex;flex-direction:column;gap:10px}
+.room-config-columns .room-basic-settings,.room-config-columns .room-warning-settings,.room-config-columns .room-start-countdown-settings,.room-config-columns .room-preset-area{margin:0;min-width:0;width:100%}
+.room-config-columns .room-preset-area{display:flex;flex-direction:column;gap:9px;height:100%}
+.room-config-columns .room-preset-preview{flex:1;min-height:140px}
+.room-config-columns .room-logo-field{display:grid;gap:5px;min-width:0;font-size:11px}
+.room-config-columns .room-logo-field input{width:100%;min-width:0}
+.room-config-columns .room-actions{margin:0;justify-content:flex-start;flex-wrap:wrap}
+.room-config-save{display:block;width:100%;margin-top:12px;padding:12px 16px;font-weight:800;font-size:12px;border-radius:12px;background:linear-gradient(135deg,#45e0bd,#29bda2);border-color:#45e0bd;color:#06221c;box-shadow:0 7px 20px #45e0bd20}
+.room-config-save:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media (orientation:landscape){
+ .room-config-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .room-card{align-items:stretch}
+}
+@media (orientation:portrait){
+ .room-config-columns{grid-template-columns:minmax(0,1fr);gap:10px}
+ .room-config-columns>.room-settings-zone,.room-config-columns>.room-preview-zone{width:100%}
+ .room-config-columns .room-preset-preview{min-height:180px;flex:initial}
+ .room-config-save{margin-top:10px}
+}
+@media (orientation:landscape) and (max-width:760px){
+ .room-config-columns{gap:7px}
+ .room-config-columns>.room-settings-zone,.room-config-columns>.room-preview-zone{gap:7px}
+ .room-config-columns .room-basic-settings,.room-config-columns .room-warning-settings,.room-config-columns .room-start-countdown-settings,.room-config-columns .room-preset-area{padding:7px}
+ .room-config-columns .room-preset-preview{min-height:95px}
+ .room-config-save{padding:9px;font-size:10px}
+}
