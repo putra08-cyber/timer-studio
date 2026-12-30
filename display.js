@@ -123,6 +123,14 @@ function checkWarnings(left){
  }
  if(!(checkWarnings.playedThresholds instanceof Set))checkWarnings.playedThresholds=new Set();
 
+ // Jika waktu ditambah dan countdown kembali ke atas ambang, izinkan suara diputar lagi saat ambang dilewati berikutnya.
+ if(previousLeft!==null&&previousLeft!==undefined&&left>previousLeft){
+  warnings.forEach(w=>{
+   const thresholdKey=w.i+":"+w.seconds;
+   if(left>w.seconds)checkWarnings.playedThresholds.delete(thresholdKey);
+  });
+ }
+
  // Satu evaluasi ambang untuk warna preset dan suara notifikasi.
  const active=warnings.filter(w=>w.enabled).sort((a,b)=>b.seconds-a.seconds);
  const reached=active.filter(w=>left<=w.seconds&&left>0);
