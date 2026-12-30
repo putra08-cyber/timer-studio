@@ -944,3 +944,66 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   max-width:min(100%,min(55dvh,38vw,300px))!important;
  }
 }
+
+
+/* LANDSCAPE VERTICAL ZONES — allocate each section its own bounded row.
+   Timer and controls are fitted independently inside the balanced 50:50 frames. */
+@media (orientation:landscape){
+ .remote-shell .timer-card{
+  grid-template-rows:auto auto auto minmax(0,1fr) auto!important;
+  gap:clamp(3px,.8dvh,7px)!important;
+  padding:clamp(7px,1.2dvh,12px) clamp(8px,1vw,14px)!important;
+ }
+ .remote-shell .timer-card .eyebrow{font-size:clamp(6px,1.15dvh,9px)!important}
+ .remote-shell .timer-card #roomName{font-size:clamp(12px,2.4dvh,19px)!important;padding:3px 8px!important}
+ .remote-shell .timer-card .hint{font-size:clamp(6px,1.25dvh,9px)!important;line-height:1.2!important}
+ .remote-shell .timer-card .timer-orbit{
+  width:min(100%,min(42dvh,30vw,300px))!important;
+  max-width:min(100%,min(42dvh,30vw,300px))!important;
+  min-height:0!important;
+ }
+ .remote-shell .timer-card .primary-controls{gap:clamp(5px,.8vw,9px)!important;margin:0!important}
+ .remote-shell .timer-card .primary-controls button{min-height:clamp(32px,6dvh,46px)!important;padding:5px 7px!important;font-size:clamp(8px,1.7dvh,12px)!important}
+ .remote-shell .control-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+  align-content:stretch!important;
+  gap:clamp(4px,.8dvh,8px)!important;
+  padding:clamp(7px,1.2dvh,12px) clamp(8px,1vw,14px)!important;
+  min-height:0!important;
+ }
+ .remote-shell .control-card .adjust-heading{min-height:0;gap:6px!important}
+ .remote-shell .control-card .adjust-heading-icon{width:clamp(24px,4dvh,32px)!important;font-size:clamp(12px,2dvh,17px)!important}
+ .remote-shell .control-card .adjust-title{font-size:clamp(11px,2.5dvh,19px)!important}
+ .remote-shell .control-card .control-intro{padding:clamp(4px,.8dvh,8px)!important;gap:2px 5px!important}
+ .remote-shell .control-card .control-intro-icon{font-size:clamp(10px,1.8dvh,14px)!important}
+ .remote-shell .control-card .control-intro strong{font-size:clamp(7px,1.45dvh,10px)!important}
+ .remote-shell .control-card .control-intro-copy{font-size:clamp(6px,1.2dvh,8px)!important;line-height:1.15!important}
+ .remote-shell .control-card .adjust-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(4px,.7vw,7px)!important;
+  min-height:0!important;
+ }
+ .remote-shell .control-card .adjust-grid button{
+  min-height:0!important;height:100%!important;padding:3px 5px!important;
+  font-size:clamp(7px,1.45dvh,10px)!important;line-height:1.1!important;
+ }
+ .remote-shell .control-card .adjust-grid button:nth-child(5){grid-column:1/-1}
+ .remote-shell .control-card .control-actions{gap:clamp(4px,.7vw,7px)!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{
+  min-height:clamp(27px,4.8dvh,36px)!important;padding:4px!important;
+  font-size:clamp(6px,1.15dvh,8px)!important;line-height:1.1!important;
+ }
+ .remote-shell .control-card .connection-card{
+  margin:0!important;min-height:0!important;gap:4px!important;padding:clamp(4px,.7dvh,7px)!important;
+ }
+ .remote-shell .control-card .wifi-icon{width:clamp(18px,3.5dvh,26px)!important;font-size:10px!important}
+ .remote-shell .control-card .connection-copy{gap:0!important;padding-left:4px!important}
+ .remote-shell .control-card .connection-copy strong,
+ .remote-shell .control-card .connection-copy span,
+ .remote-shell .control-card .connection-copy small,
+ .remote-shell .control-card .connection-badge{font-size:clamp(5px,1dvh,7px)!important;line-height:1.15!important}
+ .remote-shell .control-card .connection-badge{padding:2px 3px!important}
+}
