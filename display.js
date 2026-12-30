@@ -177,13 +177,11 @@ function checkWarnings(left){
   const colors=palettes[active.length];
   if(urgency&&colors){
    const c=active.length===1?colors:colors[urgency-1];
-   stage.style.background=c.bg;
-   stage.querySelector(".timer").style.background=c.bg;
+   stage.style.setProperty("--solid-background",c.bg);
    document.getElementById("clock").style.color=c.fg;
    stage.dataset.urgency="active";
   }else{
-   stage.style.background=cfg.background||"";
-   stage.querySelector(".timer").style.background="";
+   stage.style.setProperty("--solid-background",cfg.background||"#10131a");
    document.getElementById("clock").style.color=cfg.digitColor||"#f4f6fa";
    stage.dataset.urgency="";
   }
