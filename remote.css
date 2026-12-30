@@ -983,3 +983,27 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .control-card .connection-copy small{font-size:clamp(8px,1.15dvh,9px)!important}
  .remote-shell .control-card .connection-badge{font-size:clamp(9px,1.3dvh,10px)!important}
 }
+
+/* LANDSCAPE — enlarge typography in the Fungsi Kontrol zone. */
+@media (orientation:landscape){
+ .remote-shell .control-card .control-intro strong{
+  font-size:clamp(15px,2.1dvh,20px)!important;
+  line-height:1.18!important;font-weight:800!important;
+ }
+ .remote-shell .control-card .control-intro-copy{
+  font-size:clamp(12px,1.7dvh,16px)!important;
+  line-height:1.3!important;
+ }
+ .remote-shell .control-card .control-intro-icon{
+  font-size:clamp(23px,3dvh,30px)!important;
+ }
+ .remote-shell .control-card .control-intro{
+  column-gap:clamp(9px,1vw,13px)!important;
+  row-gap:clamp(3px,.45dvh,5px)!important;
+ }
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .control-card .control-intro strong{font-size:clamp(13px,2.1dvh,15px)!important}
+ .remote-shell .control-card .control-intro-copy{font-size:clamp(10px,1.7dvh,12px)!important}
+ .remote-shell .control-card .control-intro-icon{font-size:clamp(20px,3dvh,23px)!important}
+}
