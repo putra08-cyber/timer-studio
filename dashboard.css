@@ -373,3 +373,7 @@ img,svg,video,canvas{max-width:100%}
 
 /* Add a little breathing room between 'detik' and the speaker icon */
 .room-config-columns .room-warning-seconds{margin-right:11px}
+
+/* Fine-tune notification label and seconds-field spacing */
+.room-config-columns .room-warning-name{margin-left:3px}
+.room-config-columns .room-warning-seconds{gap:1px}
