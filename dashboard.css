@@ -411,3 +411,54 @@ img,svg,video,canvas{max-width:100%}
 /* Match Countdown 'detik' typography with Notification 'detik': same size and italic */
 .room-config-columns .room-start-countdown-seconds small,
 .room-config-columns .room-warning-seconds em{font-size:9px!important;font-style:italic!important;line-height:1.25!important;}
+
+/* Carefully scoped proportional typography for the existing room-card Display miniature.
+   Preserve the preview zone/card structure; size contents relative to its own width. */
+.room-config-columns .room-preset-preview{
+  container-type:inline-size;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(2px,1.1cqw,8px);
+  padding:clamp(8px,3.2cqw,22px) clamp(5px,2cqw,14px);
+  overflow:hidden;
+}
+.room-config-columns .room-preset-preview .room-preview-logo{
+  display:block;
+  width:auto;
+  max-width:28cqw;
+  max-height:12cqw;
+  object-fit:contain;
+  margin:0 auto;
+  flex:0 0 auto;
+}
+.room-config-columns .room-preset-preview .preview-caption{
+  font-size:clamp(6px,3.1cqw,22px);
+  line-height:1.15;
+  letter-spacing:clamp(.3px,.45cqw,3px);
+  font-weight:700;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.room-config-columns .room-preset-preview .preview-title{
+  font-size:clamp(7px,4cqw,28px);
+  line-height:1.15;
+  letter-spacing:clamp(-.4px,-.05cqw,-1px);
+  font-weight:700;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.room-config-columns .room-preset-preview .preview-clock{
+  font-size:clamp(18px,15cqw,100px);
+  line-height:1;
+  letter-spacing:-.07em;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  max-width:100%;
+}
+.room-config-columns .room-preset-preview .preview-progress{
+  width:100%;
+  max-width:100%;
+  flex:0 0 auto;
+}
