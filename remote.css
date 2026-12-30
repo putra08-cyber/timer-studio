@@ -907,3 +907,41 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 @media (max-width:800px) and (orientation:portrait) and (max-height:700px){
  .remote-shell .panel{grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;}
 }
+
+
+/* LANDSCAPE ZONING — 65% timer zone left, 35% adjustment zone right.
+   Inside the timer frame: header/info zone, dial zone, and Start/Reset zone.
+   CSS-only: preserve remote.js, synchronization, and fit-to-screen behavior. */
+@media (orientation:landscape){
+ .remote-shell .panel{
+  grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+ }
+ .remote-shell .timer-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto minmax(0,1fr) auto!important;
+  align-items:stretch!important;
+  min-height:0!important;
+ }
+ .remote-shell .timer-card .eyebrow,
+ .remote-shell .timer-card #roomName,
+ .remote-shell .timer-card .hint,
+ .remote-shell .timer-card .primary-controls{min-width:0!important;}
+ .remote-shell .timer-card .timer-orbit{
+  width:min(100%,min(58dvh,39vw,440px))!important;
+  max-width:min(100%,min(58dvh,39vw,440px))!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  min-width:0!important;
+  flex:0 1 auto!important;
+  margin:auto!important;
+ }
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .panel{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)!important;}
+ .remote-shell .timer-card .timer-orbit{
+  width:min(100%,min(55dvh,38vw,300px))!important;
+  max-width:min(100%,min(55dvh,38vw,300px))!important;
+ }
+}
