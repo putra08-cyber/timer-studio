@@ -37,7 +37,7 @@ const primaryControls=document.querySelector(".primary-controls");
 const controlCard=document.querySelector(".control-card");
 const controlActions=document.querySelector(".control-actions");
 const controlNotice=document.getElementById("notice");
-const laptopProfile=()=>window.matchMedia("(min-width:601px) and (min-height:600px) and (max-aspect-ratio:1/1) and (pointer:fine)").matches;
+const laptopProfile=()=>window.matchMedia("(min-width:601px) and (min-height:600px) and (pointer:fine)").matches;
 const syncDesktopPageSkin=()=>{
  const enabled=laptopProfile()&&!document.fullscreenElement;
  document.documentElement.classList.toggle("desktop-page",enabled);
