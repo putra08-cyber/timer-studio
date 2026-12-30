@@ -100,16 +100,9 @@ function checkWarnings(left){
   stopNotificationAudio();
   checkWarnings.previousLeft=null;
   checkWarnings.playedThresholds=new Set();
-  checkWarnings.test50Played=false;
   return;
  }
  const previousLeft=checkWarnings.previousLeft;
- const test50Crossed=previousLeft!==null&&previousLeft!==undefined&&previousLeft>50&&left<=50;
- const test50StartsAtTarget=(previousLeft===null||previousLeft===undefined)&&left===50;
- if((test50Crossed||test50StartsAtTarget)&&!checkWarnings.test50Played){
-  checkWarnings.test50Played=true;
-  playCustomWarningSound("pendek1");
- }
  const custom=room.displayConfig?.warnings;
  if(!Array.isArray(custom)){
   document.querySelector(".stage").dataset.warning="";
