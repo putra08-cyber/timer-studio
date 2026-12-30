@@ -115,6 +115,20 @@ function checkWarnings(left){
   return;
  }
  const previousLeft=checkWarnings.previousLeft;
+
+ // Peringatan umum Display: bunyikan suara pendek saat countdown melewati 50 detik.
+ const generalThreshold=50;
+ if(!(checkWarnings.generalPlayed instanceof Set))checkWarnings.generalPlayed=new Set();
+ if(previousLeft!==null&&previousLeft!==undefined&&left>previousLeft&&left>generalThreshold){
+  checkWarnings.generalPlayed.delete(generalThreshold);
+ }
+ const generalCrossed=previousLeft!==null&&previousLeft!==undefined&&previousLeft>generalThreshold&&left<=generalThreshold&&left>0;
+ const generalStartsAtThreshold=(previousLeft===null||previousLeft===undefined)&&left===generalThreshold;
+ if((generalCrossed||generalStartsAtThreshold)&&!checkWarnings.generalPlayed.has(generalThreshold)){
+  checkWarnings.generalPlayed.add(generalThreshold);
+  playCustomWarningSound("short");
+ }
+
  const custom=room.displayConfig?.warnings;
  if(!Array.isArray(custom)){
   document.querySelector(".stage").dataset.warning="";
