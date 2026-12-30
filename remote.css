@@ -1308,3 +1308,30 @@ body{min-height:100vh;min-height:100dvh}
   margin-top:clamp(3px,.5dvh,6px)!important;
  }
 }
+
+
+/* Correct the phone-landscape fullscreen viewport stacking.
+   Reserve a dedicated header row; the prior min-height:100dvh on .panel made
+   the panel start underneath the header and visually cover it. */
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
+ html:fullscreen body{overflow:hidden!important}
+ html:fullscreen .remote-shell{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  margin:0!important;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+ }
+ html:fullscreen header{
+  position:relative!important;z-index:5!important;
+  flex:0 0 clamp(38px,7dvh,48px)!important;height:auto!important;min-height:0!important;
+ }
+ html:fullscreen .panel{
+  position:relative!important;z-index:1!important;
+  flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;overflow:hidden!important;
+  grid-template-rows:minmax(0,1fr)!important;
+ }
+ html:fullscreen .timer-card,html:fullscreen .control-card{
+  min-height:0!important;height:100%!important;max-height:none!important;overflow:hidden!important;
+ }
+}
