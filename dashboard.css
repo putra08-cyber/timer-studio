@@ -305,3 +305,6 @@ img,svg,video,canvas{max-width:100%}
 }
 
 .room-config-save{display:flex!important;align-items:center;justify-content:center;gap:9px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}.room-config-save:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 9px 24px #45e0bd35}.save-change-icon{width:18px;height:18px;flex:0 0 18px;stroke:currentColor}.room-config-save span{line-height:1.2}
+
+/* Logo URL field: align entered/pasted link text to the left */
+.room-config-columns .room-logo-field input{text-align:left}
