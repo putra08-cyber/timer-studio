@@ -469,3 +469,10 @@
 .room-basic-settings input[type="number"]{border-radius:6px!important;background:#111720!important}
 .room-warning-row .room-warning-seconds .warning-stepper input[type="number"]{padding-left:0!important;padding-right:14px!important}
 .room-start-countdown-seconds input[type="number"]{padding-left:2px!important;padding-right:2px!important}
+
+/* Normalize every numeric field across Dashboard: plain box, centered value, no browser spinner */
+input[type="number"]{appearance:textfield!important;-moz-appearance:textfield!important;-webkit-appearance:none!important;text-align:center!important;font-variant-numeric:tabular-nums!important}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{appearance:none!important;-webkit-appearance:none!important;display:none!important;margin:0!important}
+.room-basic-settings input[type="number"]{padding-left:5px!important;padding-right:5px!important}
+.room-warning-row .room-warning-seconds .warning-stepper input[type="number"]{padding:2px 5px!important;text-align:center!important}
+.room-start-countdown-seconds input[type="number"]{padding-left:2px!important;padding-right:2px!important}
