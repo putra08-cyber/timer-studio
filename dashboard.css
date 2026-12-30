@@ -411,12 +411,3 @@ img,svg,video,canvas{max-width:100%}
 /* Match Countdown 'detik' typography with Notification 'detik': same size and italic */
 .room-config-columns .room-start-countdown-seconds small,
 .room-config-columns .room-warning-seconds em{font-size:9px!important;font-style:italic!important;line-height:1.25!important;}
-
-/* Dashboard room-card preview now embeds the actual Display page in preview mode.
-   The iframe keeps Display's own DOM, typography, logo fit, progress and responsive layout. */
-.room-preset-preview{display:block;position:relative;min-height:0!important;height:auto;flex:1 1 auto;overflow:hidden;padding:0;background:#080d13!important;border:1px solid #263342;}
-.room-display-preview-viewport{display:block;width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;background:#080d13;border-radius:8px;}
-.room-display-preview-frame{display:block;width:100%;height:100%;border:0;overflow:hidden;background:#080d13;}
-.room-preview-label{position:absolute;right:7px;bottom:7px;z-index:2;display:grid;place-items:center;width:24px;height:24px;border:1px solid #ffffff25;border-radius:7px;background:#0b1017d9;color:#91a0b1;pointer-events:none;}
-.room-preview-label svg{width:13px;height:13px;}
-@media (orientation:portrait){.room-display-preview-viewport{aspect-ratio:16/9;}}
