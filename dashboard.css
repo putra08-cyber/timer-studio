@@ -4,6 +4,8 @@
 html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text)}
 body{font-family:Manrope,Arial,sans-serif;font-size:14px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
+/* Center values inside Dashboard text fields */
+input{text-align:center}
 button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#182330;padding:9px 13px;transition:background .18s,border-color .18s,transform .18s}
 button:hover{background:#223243;border-color:#3b5065}
 button:active{transform:translateY(1px)}
