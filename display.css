@@ -187,3 +187,34 @@
 #pairingSubmit::before{content:"⌁";font-size:1.15em;margin-right:7px}
 #saveTheme::before{content:"✓";font-size:1.1em;margin-right:7px}
 #notificationSoundToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+
+
+/* LANDSCAPE — give the Sesi Tanya Jawab activity-caption zone more vertical room
+   and scale its typography to the display viewport. Portrait remains unchanged. */
+@media (orientation:landscape){
+ .stage .timer #activityCaption{
+  min-height:clamp(58px,10dvh,100px)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:clamp(30px,4.8vw,64px)!important;
+  line-height:1.12!important;
+  margin:clamp(8px,1.4dvh,16px) 0 clamp(6px,1dvh,12px)!important;
+  flex:0 0 auto!important;
+ }
+ .stage:fullscreen .timer #activityCaption{
+  min-height:clamp(64px,11dvh,110px)!important;
+  font-size:clamp(34px,5.2vw,76px)!important;
+  margin:clamp(8px,1.4dvh,18px) 0 clamp(6px,1dvh,12px)!important;
+ }
+}
+@media (orientation:landscape) and (max-height:600px){
+ .stage .timer #activityCaption{
+  min-height:clamp(42px,7.5dvh,60px)!important;
+  font-size:clamp(24px,4.5vw,42px)!important;
+  margin:4px 0 3px!important;
+ }
+ .stage:fullscreen .timer #activityCaption{
+  min-height:clamp(44px,8dvh,66px)!important;
+  font-size:clamp(26px,4.7vw,48px)!important;
+  margin:4px 0 3px!important;
+ }
+}
