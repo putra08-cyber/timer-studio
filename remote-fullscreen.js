@@ -29,31 +29,12 @@ button.addEventListener("click",async()=>{
 document.addEventListener("fullscreenchange",setState);
 setState();
 })();
-/* Laptop fullscreen only: place synchronized-status card below Undo/Lock controls.
-   Restore its original position when fullscreen ends or the viewport leaves laptop profile. */
-const connectionCard=document.getElementById("connectionCard");
-const timerCard=document.querySelector(".timer-card");
-const primaryControls=document.querySelector(".primary-controls");
-const controlCard=document.querySelector(".control-card");
-const controlActions=document.querySelector(".control-actions");
-const controlNotice=document.getElementById("notice");
-const laptopProfile=()=>window.matchMedia("(pointer:fine)").matches;
+/* Keep the synchronized status in its source markup location on compact screens.
+   Only toggle the desktop visual skin; CSS adapts layout without moving DOM nodes. */
 const syncDesktopPageSkin=()=>{
- /* Apply the desktop-page skin in normal browser mode for both portrait and landscape.
-    Fullscreen keeps using the native :fullscreen selectors. */
  const enabled=!document.fullscreenElement;
  document.documentElement.classList.toggle("desktop-page",enabled);
 };
-const relocateConnection=()=>{
- syncDesktopPageSkin();
- /* Use one consistent placement across screen ratios and device profiles. */
- const moveToRight=Boolean(document.fullscreenElement)||document.documentElement.classList.contains("desktop-page");
- if(moveToRight&&connectionCard&&controlCard&&controlActions){
-  controlCard.insertBefore(connectionCard,controlNotice||null);
- }else if(connectionCard&&timerCard&&primaryControls&&connectionCard.parentElement!==timerCard){
-  primaryControls.insertAdjacentElement("afterend",connectionCard);
- }
-};
-document.addEventListener("fullscreenchange",relocateConnection);
-window.addEventListener("resize",relocateConnection);
-relocateConnection();
+document.addEventListener("fullscreenchange",syncDesktopPageSkin);
+window.addEventListener("resize",syncDesktopPageSkin);
+syncDesktopPageSkin();
