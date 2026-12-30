@@ -1193,3 +1193,21 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .timer-card .room-data-row{gap:clamp(4px,1vw,8px);}
  .remote-shell .timer-card .room-data-row .activity-name{font-size:clamp(9px,2.5vw,13px);padding:3px 7px;}
 }
+
+
+/* LANDSCAPE RIGHT CONTROL TYPOGRAPHY — larger, readable labels; preserve button geometry. */
+@media (orientation:landscape){
+ .remote-shell .control-card .adjust-grid button{
+  font-size:clamp(14px,2.1dvh,20px)!important;
+  line-height:1.15!important;
+ }
+ .remote-shell .control-card .undo-control,
+ .remote-shell .control-card .lock-control{
+  font-size:clamp(13px,1.9dvh,18px)!important;
+  line-height:1.15!important;
+ }
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .control-card .adjust-grid button{font-size:clamp(12px,2dvh,15px)!important;}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{font-size:clamp(11px,1.8dvh,14px)!important;}
+}
