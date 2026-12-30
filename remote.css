@@ -1153,8 +1153,8 @@ body{min-height:100vh;min-height:100dvh}
 /* Portrait desktop: centered bounded content with full-viewport background. */
 @media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
  html.desktop-page .remote-shell{
-  width:min(calc(100vw - 24px),800px)!important;
-  max-width:800px!important;
+  width:min(calc(100vw - 24px),600px)!important;
+  max-width:600px!important;
   left:50%!important;right:auto!important;
   margin-left:0!important;margin-right:0!important;
   transform:translateX(-50%)!important;
