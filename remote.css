@@ -464,3 +464,14 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 @media(prefers-reduced-motion:reduce){
  .remote-shell::before,.orbit-accent,.live i{animation:none!important}
 }
+
+
+/* PORTRAIT PANEL HEIGHT TUNING: tighter vertical split, keep controls and sync footer intact. */
+@media(max-width:800px) and (orientation:portrait){
+ .panel{grid-template-rows:minmax(0,.95fr) minmax(0,1.05fr);align-content:stretch}
+ .control-card{gap:clamp(3px,.45dvh,5px)}
+ .control-card .connection-card{margin-top:auto}
+}
+@media(max-width:800px) and (orientation:portrait) and (min-height:760px){
+ .panel{grid-template-rows:minmax(0,.92fr) minmax(0,1.08fr)}
+}
