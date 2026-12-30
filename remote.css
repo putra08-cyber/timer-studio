@@ -855,3 +855,16 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   padding-block:clamp(6px,.8dvh,8px)!important;
  }
 }
+
+
+/* LANDSCAPE balance: shave a little height from adjustment rows to give Undo/Lock more room. */
+@media (orientation:landscape){
+ .remote-shell .control-card{
+  grid-template-rows:auto auto minmax(0,1fr) minmax(clamp(48px,7dvh,54px),auto) auto!important;
+ }
+ .remote-shell .control-card .control-actions .undo-control,
+ .remote-shell .control-card .control-actions .lock-control{
+  min-height:clamp(48px,7dvh,54px)!important;
+  padding-block:clamp(7px,1dvh,9px)!important;
+ }
+}
