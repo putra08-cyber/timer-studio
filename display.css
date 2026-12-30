@@ -111,3 +111,70 @@
 .pairing-screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#10131a;color:#f4f6fa;font-family:Manrope,sans-serif}.pairing-screen[hidden],.stage[hidden]{display:none!important}.pairing-card{width:min(100%,440px);padding:clamp(24px,5vw,38px);border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#1a2230,#111720);box-shadow:0 24px 70px #0005}.pairing-eyebrow{font:700 10px "DM Mono",monospace;letter-spacing:2px;color:#8cf0cf;text-align:center}.pairing-card h1{font-size:clamp(23px,5vw,30px);letter-spacing:-.8px;text-align:center;margin:16px 0 10px}.pairing-card>p{font-size:13px;line-height:1.65;color:#aab3c1;text-align:center;margin:0 0 24px}.pairing-card form{display:grid;gap:10px}.pairing-card label{font:700 11px "DM Mono",monospace;letter-spacing:1px;color:#8cf0cf}.pairing-card input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #ffffff20;border-radius:10px;background:#0b111a;color:#fff;font:700 30px "DM Mono",monospace;letter-spacing:10px;text-align:center;outline:none}.pairing-card input:focus{border-color:#8cf0cf80}.pairing-card button{padding:13px;border:1px solid #8cf0cf40;border-radius:10px;background:#263746;color:#e8fff8;font-weight:800;cursor:pointer}.pairing-card button:disabled{opacity:.6;cursor:wait}#pairingMessage{margin-top:16px;font-size:11px;line-height:1.6;color:#9aa8bb;text-align:center}
 
 .notification-sound-toggle{font-weight:800!important;border-color:#ffffff25!important;background:#252b36!important;color:#aeb8c6!important;white-space:nowrap}.notification-sound-toggle[aria-pressed="true"]{background:#143b31!important;border-color:#48c99a80!important;color:#9df5d1!important}.notification-sound-toggle:focus-visible{outline:2px solid #8cf0cf;outline-offset:2px}
+
+
+/* TIMER STUDIO unified responsive display modes: portrait and landscape layouts
+   share one AutoFit system across phone, tablet and desktop. Fullscreen follows
+   the live viewport orientation; no device-specific profile is required. */
+.stage{--display-safe-x:clamp(10px,2.5vw,40px);--display-safe-y:clamp(8px,2dvh,28px);width:100%;height:100dvh;min-height:0;padding:var(--display-safe-y) var(--display-safe-x);gap:clamp(6px,1.2dvh,16px);overflow:hidden}
+.stage .display-header{flex:0 0 auto;min-width:0;gap:clamp(6px,1.5vw,18px);padding:0 0 clamp(6px,1dvh,14px)}
+.stage .display-brand,.stage .display-tools{min-width:0;flex-wrap:wrap}
+.stage .timer{width:min(100%,1100px);max-width:100%;min-width:0;min-height:0;flex:1 1 auto;margin:0 auto;padding:clamp(12px,3dvh,48px) clamp(12px,3vw,48px);gap:clamp(4px,1dvh,14px);overflow:hidden;justify-content:center}
+.stage .timer #roomLogo{max-width:min(24vw,220px);max-height:clamp(36px,12dvh,140px);height:auto;flex:0 1 auto;object-fit:contain}
+.stage .timer .caption{font-size:clamp(20px,4.2vmin,64px);line-height:1.12;margin:clamp(2px,1dvh,12px) 0}
+.stage .timer h1{font-size:clamp(13px,2.2vmin,28px);line-height:1.2;margin:0}
+.stage .timer #clock{font-size:clamp(48px, min(18vw,28dvh),190px);line-height:1;letter-spacing:-.07em;margin:clamp(4px,1dvh,16px) 0;white-space:nowrap}
+.stage .timer[data-timer-style="circle"] #clock,.stage[data-timer-style="circle"] .timer #clock{width:min(72vw,58dvh, min(100%,520px));height:auto;aspect-ratio:1/1;font-size:clamp(28px, min(10vw,15dvh),110px);padding:clamp(8px,2vw,24px);margin:clamp(4px,1dvh,14px) auto;}
+.stage .timer .track{flex:0 0 auto;width:100%;max-width:100%;height:clamp(4px,.8dvh,10px)}
+.stage .timer .bottom{flex:0 0 auto;min-width:0;flex-wrap:wrap;justify-content:space-between;font-size:clamp(8px,1.4vmin,12px);margin:clamp(4px,1dvh,12px) 0 0}
+.stage footer{flex:0 0 auto;padding:clamp(4px,1dvh,14px);font-size:clamp(8px,1.2vmin,11px)}
+/* Unified portrait AutoFit: vertical hierarchy, bounded circular clock, and safe gutters. */
+@media (orientation:portrait){
+ .stage{padding:env(safe-area-inset-top,0px) clamp(8px,2.8vw,28px) env(safe-area-inset-bottom,0px);gap:clamp(4px,1dvh,12px)}
+ .stage .display-header{flex-wrap:wrap;align-items:center}
+ .stage .display-brand{gap:clamp(6px,1.5vw,16px)}
+ .stage .display-tools{gap:clamp(5px,1.5vw,14px)}
+ .stage .timer{width:min(100%,900px);padding:clamp(10px,2.5dvh,32px) clamp(10px,3vw,30px);border-radius:clamp(12px,2vw,24px)}
+ .stage .timer #roomLogo{max-width:min(32vw,220px);max-height:clamp(30px,10dvh,120px)}
+ .stage .timer .caption{font-size:clamp(20px,5.2vw,54px)}
+ .stage .timer h1{font-size:clamp(12px,3vw,22px)}
+ .stage .timer #clock{font-size:clamp(44px, min(19vw,20dvh),150px);margin:clamp(2px,.8dvh,10px) 0}
+ .stage[data-timer-style="circle"] .timer #clock{width:min(78vw,42dvh,100%);font-size:clamp(24px, min(10vw,9dvh),84px)}
+ .stage .timer .bottom{font-size:clamp(8px,2vw,11px)}
+}
+/* Unified landscape AutoFit: a wide canvas with elements scaled by available height and width. */
+@media (orientation:landscape){
+ .stage{padding:clamp(6px,1.8dvh,22px) clamp(10px,2.4vw,36px);gap:clamp(4px,.8dvh,10px)}
+ .stage .display-header{flex-wrap:nowrap;padding-bottom:clamp(4px,.8dvh,10px)}
+ .stage .timer{width:min(100%,1600px);padding:clamp(8px,2.4dvh,34px) clamp(12px,3vw,48px);gap:clamp(3px,.7dvh,10px)}
+ .stage .timer #roomLogo{max-width:min(18vw,180px);max-height:clamp(28px,9dvh,100px)}
+ .stage .timer .caption{font-size:clamp(18px,4.2dvh,54px);margin:clamp(2px,.7dvh,8px) 0}
+ .stage .timer h1{font-size:clamp(12px,2.4dvh,24px)}
+ .stage .timer #clock{font-size:clamp(48px, min(15vw,36dvh),180px);margin:clamp(2px,.8dvh,10px) 0}
+ .stage[data-timer-style="circle"] .timer #clock{width:min(52vw,58dvh,100%);font-size:clamp(26px, min(8vw,13dvh),100px)}
+}
+/* Fullscreen uses the same AutoFit rules, selected solely by current orientation. */
+.stage:fullscreen{width:100vw;height:100dvh;min-height:0;max-height:100dvh;padding:env(safe-area-inset-top,0px) clamp(8px,2.2vw,32px) env(safe-area-inset-bottom,0px);gap:clamp(4px,1dvh,14px);overflow:hidden}
+.stage:fullscreen .timer{width:100%;max-width:1600px;min-height:0;flex:1 1 auto;margin:0 auto;padding:clamp(8px,2.5dvh,40px) clamp(10px,3vw,48px);gap:clamp(3px,1dvh,12px);overflow:hidden}
+.stage:fullscreen .timer #clock{font-size:clamp(48px, min(20vw,36dvh),220px);margin:clamp(2px,.8dvh,12px) 0;transform:none!important}
+.stage:fullscreen .timer .caption{font-size:clamp(20px,5vmin,72px);margin:clamp(2px,.8dvh,12px) 0}
+.stage:fullscreen .timer h1{font-size:clamp(12px,2.5vmin,28px);margin:0}
+.stage:fullscreen .timer #roomLogo{max-width:min(24vw,220px);max-height:clamp(28px,10dvh,120px);margin:0 auto}
+.stage:fullscreen[data-timer-style="circle"] .timer #clock{width:min(78vw,62dvh,100%);font-size:clamp(24px, min(10vw,14dvh),120px);aspect-ratio:1/1}
+@media (orientation:portrait){
+ .stage:fullscreen .timer #clock{font-size:clamp(44px, min(22vw,24dvh),170px)}
+ .stage:fullscreen[data-timer-style="circle"] .timer #clock{width:min(82vw,46dvh,100%);font-size:clamp(24px, min(11vw,10dvh),90px)}
+}
+@media (orientation:landscape){
+ .stage:fullscreen .timer #clock{font-size:clamp(48px, min(17vw,40dvh),210px)}
+ .stage:fullscreen[data-timer-style="circle"] .timer #clock{width:min(56vw,64dvh,100%);font-size:clamp(26px, min(9vw,14dvh),110px)}
+}
+@media (max-height:420px){
+ .stage,.stage:fullscreen{padding:4px 10px;gap:3px}
+ .stage .display-header{padding-bottom:3px}
+ .stage .timer,.stage:fullscreen .timer{padding:4px 10px;gap:2px}
+ .stage .timer #clock,.stage:fullscreen .timer #clock{font-size:clamp(36px, min(14vw,30dvh),100px);margin:1px 0}
+ .stage .timer .caption,.stage:fullscreen .timer .caption{font-size:clamp(14px,3.5dvh,26px);margin:1px 0}
+ .stage .timer #roomLogo,.stage:fullscreen .timer #roomLogo{max-height:7dvh}
+ .stage footer,.stage:fullscreen footer{padding:2px}
+}
