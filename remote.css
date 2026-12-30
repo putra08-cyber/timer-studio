@@ -1170,3 +1170,15 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell footer{display:none!important}
  .remote-shell .timer-card,.remote-shell .control-card{min-height:0!important;max-height:100%!important}
 }
+
+
+/* LANDSCAPE ROOM DATA — activity sits to the right of the room name, blank when absent. */
+@media (orientation:landscape){
+ .remote-shell .timer-card .room-data-row{display:flex!important;align-items:center!important;justify-self:stretch!important;align-self:stretch!important;min-width:0!important;min-height:0!important;gap:clamp(6px,.8vw,12px)!important;}
+ .remote-shell .timer-card .room-data-row #roomName{flex:0 1 auto!important;min-width:0!important;justify-self:auto!important;}
+ .remote-shell .timer-card .activity-name{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:48%;padding:clamp(4px,.65dvh,8px) clamp(7px,.9vw,12px);border:1px solid #247d98;border-radius:clamp(8px,1.2dvh,13px);background:#0a2639;color:#80d8ed;font-size:clamp(11px,1.65dvh,16px);font-weight:800;line-height:1.15;overflow-wrap:anywhere;}
+ .remote-shell .timer-card .activity-name[hidden]{display:none!important;}
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .timer-card .activity-name{font-size:clamp(9px,1.5dvh,12px);padding:clamp(3px,.5dvh,5px) clamp(5px,.65vw,8px);}
+}
