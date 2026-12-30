@@ -431,3 +431,36 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .control-card .connection-badge{padding:2px 4px}
  footer{padding:1px 0;font-size:6px}
 }
+
+
+/* RESPONSIVE PORTRAIT BALANCE — distribute controls to reduce dead space; landscape/fullscreen rules remain intact. */
+@media(max-width:800px) and (orientation:portrait){
+ .remote-shell{width:100%;padding-inline:clamp(6px,1.6vw,10px)}
+ .panel{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(6px,1dvh,9px);margin-block:clamp(5px,.9dvh,8px)}
+ .timer-card{justify-content:flex-start}
+ .timer-card .timer-orbit{margin-block:auto;max-width:min(100%,20dvh,190px)}
+ .timer-card .primary-controls{margin-top:0}
+ .control-card{justify-content:space-between;gap:clamp(4px,.7dvh,7px)}
+ .control-card .connection-card{margin-top:0;flex-shrink:0}
+ .control-card .adjust-heading,.control-card .control-intro,.control-card .adjust-grid,.control-card .control-actions,.control-card .notice,.control-card .connection-card{flex-shrink:0}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:700px){
+ .panel{grid-template-rows:minmax(0,.82fr) minmax(0,1.18fr)}
+ .timer-card .timer-orbit{max-width:min(100%,17dvh,150px)}
+ .control-card{gap:clamp(3px,.45dvh,5px)}
+ .control-card .adjust-grid button{min-height:clamp(22px,3.4dvh,29px)}
+ .control-card .undo-control,.control-card .lock-control{min-height:clamp(21px,3dvh,26px)}
+}
+@media(min-width:801px) and (orientation:portrait){
+ .remote-shell{width:min(100% - 28px,900px);margin-inline:auto}
+ .panel{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.88fr) minmax(0,1.12fr);width:100%;max-width:760px;margin-inline:auto}
+ .control-card{justify-content:space-between}
+ .control-card .connection-card{margin-top:0}
+}
+@media(orientation:landscape){
+ .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .control-card .connection-card{margin-top:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .remote-shell::before,.orbit-accent,.live i{animation:none!important}
+}
