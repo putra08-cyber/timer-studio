@@ -320,3 +320,10 @@ img,svg,video,canvas{max-width:100%}
 @media (orientation:landscape) and (max-width:760px){
  .room-config-columns .room-settings-zone>.room-actions{padding:7px}
 }
+
+/* Countdown and Akhiran labels/checkboxes match the Notif 1 row */
+.room-config-columns .room-start-countdown-toggle>span,
+.room-config-columns .room-overtime-toggle>span{font-size:9px}
+.room-config-columns .room-start-countdown-toggle input[type=checkbox],
+.room-config-columns .room-overtime-toggle input[type=checkbox],
+.room-config-columns .room-warning-toggle input[type=checkbox]{width:16px;height:16px;min-width:16px;min-height:16px;padding:0;margin:0;accent-color:var(--mint)}
