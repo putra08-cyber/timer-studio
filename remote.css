@@ -1223,3 +1223,28 @@ body{min-height:100vh;min-height:100dvh}
  html.desktop-page .adjust-grid button,
  html.desktop-page .undo-control,html.desktop-page .lock-control{min-height:30px!important;padding:5px 7px!important}
 }
+
+
+/* Phone portrait fullscreen: prevent control panel children from overlapping.
+   Keep this narrowly scoped; desktop fullscreen and landscape remain unchanged. */
+@media (max-width:600px) and (orientation:portrait){
+ html:fullscreen body{overflow:auto!important}
+ html:fullscreen .remote-shell{
+  position:relative!important;inset:auto!important;
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  overflow:visible!important;
+ }
+ html:fullscreen .panel{
+  flex:0 0 auto!important;min-height:0!important;
+  overflow:visible!important;overflow-y:visible!important;
+ }
+ html:fullscreen .timer-card{flex:0 0 auto!important;min-height:min(64dvh,620px)!important}
+ html:fullscreen .control-card{
+  flex:0 0 auto!important;max-height:none!important;height:auto!important;
+  min-height:0!important;justify-content:flex-start!important;gap:clamp(8px,1.4dvh,12px)!important;
+  overflow:visible!important;
+ }
+ html:fullscreen .adjust-grid{flex:0 0 auto!important;grid-template-rows:auto auto!important}
+ html:fullscreen .adjust-grid button{height:auto!important;min-height:clamp(40px,6dvh,48px)!important}
+ html:fullscreen .control-actions{flex:0 0 auto!important}
+}
