@@ -380,3 +380,8 @@ img,svg,video,canvas{max-width:100%}
 
 /* Make the 'detik' label snug against its numeric field */
 .room-config-columns .room-warning-seconds{gap:0!important}
+
+/* Correct the actual cause: the seconds label was stretching/space-distributing inside its grid track */
+.room-config-columns .room-warning-seconds{justify-content:flex-start!important;width:max-content!important;max-width:100%;gap:2px!important;margin-right:11px}
+.room-config-columns .room-warning-seconds .warning-stepper{flex:0 0 50px!important;width:50px!important;min-width:50px!important}
+.room-config-columns .room-warning-seconds em{margin:0!important;padding:0!important}
