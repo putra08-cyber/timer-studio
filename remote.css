@@ -1007,3 +1007,32 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .control-card .connection-badge{font-size:clamp(5px,1dvh,7px)!important;line-height:1.15!important}
  .remote-shell .control-card .connection-badge{padding:2px 3px!important}
 }
+
+
+/* LANDSCAPE PROPORTION TUNING — compact adjustment buttons, more room for actions. */
+@media (orientation:landscape){
+ .remote-shell .control-card{
+  grid-template-rows:auto auto minmax(0,1fr) minmax(0,auto) auto!important;
+ }
+ .remote-shell .control-card .adjust-grid{
+  grid-template-rows:repeat(3,minmax(0,clamp(30px,6.2dvh,44px)))!important;
+  align-content:center!important;
+  gap:clamp(4px,.65vw,6px)!important;
+ }
+ .remote-shell .control-card .adjust-grid button{
+  min-height:clamp(30px,6.2dvh,44px)!important;
+  height:clamp(30px,6.2dvh,44px)!important;
+  font-size:clamp(8px,1.55dvh,11px)!important;
+ }
+ .remote-shell .control-card .control-actions{
+  min-height:clamp(36px,7.2dvh,50px)!important;
+  align-items:stretch!important;
+ }
+ .remote-shell .control-card .undo-control,
+ .remote-shell .control-card .lock-control{
+  min-height:clamp(36px,7.2dvh,50px)!important;
+  height:100%!important;
+  font-size:clamp(8px,1.5dvh,10px)!important;
+  padding:5px 7px!important;
+ }
+}
