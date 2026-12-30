@@ -585,3 +585,15 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .timer-card .primary-controls{margin-bottom:clamp(7px,1.4dvh,12px)}
  .panel{margin-bottom:clamp(6px,1dvh,10px)}
 }
+
+
+/* LANDSCAPE FRAME EDGE RECOVERY: prevent the panel's 100% height plus vertical margins from clipping its bottom border. */
+@media (orientation:landscape){
+ .remote-shell{grid-template-rows:auto minmax(0,1fr) auto}
+ .panel{height:auto!important;min-height:0;align-self:stretch;margin-block:clamp(4px,.7dvh,8px);overflow:visible}
+ .timer-card,.control-card{min-height:0;overflow:visible}
+}
+@media (orientation:landscape) and (max-height:600px){
+ .panel{margin-block:3px!important}
+ .timer-card,.control-card{padding-bottom:clamp(8px,1.2dvh,12px)}
+}
