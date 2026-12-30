@@ -1130,3 +1130,23 @@ body{min-height:100vh;min-height:100dvh}
   margin-inline:auto!important;
  }
 }
+
+/* Desktop portrait: enlarge the timer orbit and its contents within the phone-portrait composition. */
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+ html.desktop-page .timer-card .timer-orbit{
+  width:min(100%,clamp(220px,56dvh,460px))!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  flex:0 0 auto!important;
+  max-height:none!important;
+  margin:clamp(3px,.7dvh,8px) auto!important;
+ }
+ html.desktop-page .timer-card .clock{
+  width:100%!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  font-size:clamp(24px,23cqi,120px)!important;
+  letter-spacing:clamp(-3px,-.55cqi,-.5px)!important;
+  line-height:1!important;
+ }
+}
