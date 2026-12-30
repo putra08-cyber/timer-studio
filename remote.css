@@ -751,3 +751,26 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .timer-card .timer-orbit{width:min(100%,clamp(190px,27dvh,250px))!important}
  .timer-card .clock{font-size:clamp(38px,9.5vw,62px)!important}
 }
+
+
+/* PORTRAIT DIAL SIZE — stronger final override for visibly larger timer face. */
+@media (max-width:800px) and (orientation:portrait){
+ .remote-shell .timer-card .timer-orbit{
+  width:min(100%,clamp(260px,36dvh,340px))!important;
+  max-width:min(100%,36dvh,340px)!important;
+  margin-block:clamp(4px,.8dvh,10px)!important;
+  gap:clamp(5px,1dvh,9px)!important;
+ }
+ .remote-shell .timer-card .clock{font-size:clamp(48px,11vw,76px)!important}
+ .remote-shell .timer-card .timer-symbol{font-size:clamp(18px,3.5dvh,26px)!important}
+ .remote-shell .timer-card .timer-state-pill{font-size:clamp(9px,2.2vw,12px)!important;padding:4px 10px!important}
+ .remote-shell .timer-card .critical-indicator{font-size:clamp(9px,2.1vw,11px)!important}
+ .remote-shell .timer-card .realtime-label{font-size:clamp(10px,2.2vw,12px)!important}
+}
+@media (max-width:800px) and (orientation:portrait) and (max-height:700px){
+ .remote-shell .timer-card .timer-orbit{
+  width:min(100%,clamp(220px,32dvh,280px))!important;
+  max-width:min(100%,32dvh,280px)!important;
+ }
+ .remote-shell .timer-card .clock{font-size:clamp(42px,10vw,66px)!important}
+}
