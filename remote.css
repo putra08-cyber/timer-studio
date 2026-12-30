@@ -327,3 +327,10 @@ header::after{content:"";position:absolute;bottom:-1px;left:0;width:min(24%,180p
  .orbit-accent,.live i{animation:none!important}
  .primary-controls #toggle,.primary-controls #reset,.adjust-grid button,.undo-control,.lock-control,#fullscreen,.timer-card,.control-card{transition:none!important}
 }
+
+
+/* PORTRAIT ALIGNMENT FIX: center the stacked panel after Fit-to-Screen margins override. */
+@media(min-width:801px) and (orientation:portrait){
+ .remote-shell{width:min(100% - 28px,900px);margin-inline:auto}
+ .panel{width:100%;max-width:760px;margin-inline:auto}
+}
