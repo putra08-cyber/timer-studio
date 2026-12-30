@@ -1,5 +1,5 @@
 (()=>{
-const token=new URLSearchParams(location.search).get("token"),$=s=>document.getElementById(s);
+const token=new URLSearchParams(location.search).get("token"),$=s=>s==="notice"?{textContent:""}:document.getElementById(s);
 const sb=window.supabase.createClient("https://icuusxgmzboneqlpiopv.supabase.co","sb_publishable_73AJ7MGX0Vdeq5hxn8zApw_hNJF0Fgq");
 let room=null,loading=false,roomSyncChannel=null,clockOffset=0,clockSamples=[],controlsLocked=false,adjustmentHistory=[];let startCountdownEndsAt=null,startCountdownInterval=null,startCountdownOverlayInterval=null,startCountdownInProgress=false,startCountdownOverlay=null;const MAX_UNDO_STEPS=20;
 async function syncClock(){const t0=Date.now(),{data,error}=await sb.rpc("timer_room_clock",{p_token:token}),t1=Date.now();if(error||data==null||!Number.isFinite(Number(data)))return;clockSamples.push(t1-t0);if(clockSamples.length>9)clockSamples.shift();clockOffset=Number(data)-((t0+t1)/2)}
