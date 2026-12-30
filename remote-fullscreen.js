@@ -41,7 +41,7 @@ const laptopProfile=()=>window.matchMedia("(pointer:fine)").matches;
 const syncDesktopPageSkin=()=>{
  /* Apply the desktop-page skin in normal browser mode for both portrait and landscape.
     Fullscreen keeps using the native :fullscreen selectors. */
- const enabled=window.matchMedia("(pointer:fine)").matches&&!document.fullscreenElement;
+ const enabled=!document.fullscreenElement;
  document.documentElement.classList.toggle("desktop-page",enabled);
 };
 const relocateConnection=()=>{
