@@ -29,12 +29,26 @@ button.addEventListener("click",async()=>{
 document.addEventListener("fullscreenchange",setState);
 setState();
 })();
-/* Keep the synchronized status in its source markup location on compact screens.
-   Only toggle the desktop visual skin; CSS adapts layout without moving DOM nodes. */
+/* Keep status placement stable on compact layouts. On wide desktop layouts,
+   preserve the established right-panel placement. CSS handles all sizing. */
+const connectionCard=document.getElementById("connectionCard");
+const timerCard=document.querySelector(".timer-card");
+const primaryControls=document.querySelector(".primary-controls");
+const controlCard=document.querySelector(".control-card");
+const controlNotice=document.getElementById("notice");
 const syncDesktopPageSkin=()=>{
  const enabled=!document.fullscreenElement;
  document.documentElement.classList.toggle("desktop-page",enabled);
 };
-document.addEventListener("fullscreenchange",syncDesktopPageSkin);
-window.addEventListener("resize",syncDesktopPageSkin);
-syncDesktopPageSkin();
+const placeConnectionForViewport=()=>{
+ syncDesktopPageSkin();
+ if(!connectionCard||!timerCard||!primaryControls||!controlCard)return;
+ if(window.matchMedia("(min-width:901px)").matches){
+  controlCard.insertBefore(connectionCard,controlNotice||null);
+ }else if(connectionCard.parentElement!==timerCard){
+  primaryControls.insertAdjacentElement("afterend",connectionCard);
+ }
+};
+document.addEventListener("fullscreenchange",placeConnectionForViewport);
+window.addEventListener("resize",placeConnectionForViewport);
+placeConnectionForViewport();
