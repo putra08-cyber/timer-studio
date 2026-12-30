@@ -903,6 +903,12 @@ body{min-height:100vh;min-height:100dvh}
  html.desktop-page header{flex:0 0 clamp(44px,7dvh,64px);height:auto}
  html.desktop-page .panel{flex:1 1 0;min-height:0;margin:clamp(6px,1.5dvh,16px) 0;padding:clamp(12px,2.6dvh,36px) clamp(18px,2.8vw,48px);row-gap:clamp(4px,1dvh,12px);overflow:hidden}
  html.desktop-page .clock{font-size:clamp(62px, min(8.5vw, 17dvh), 150px);margin:clamp(4px,1.4dvh,20px) 0;line-height:1}
+ /* Keep the timer ornament geometrically circular while AutoFit scales it.
+    A fixed square sizing basis avoids flex stretching into an ellipse. */
+ html.desktop-page .timer-card .timer-orbit{
+  flex:0 0 auto; width:min(100%,44dvh,34vw); height:auto; aspect-ratio:1/1;
+  min-height:0; max-height:min(44dvh,34vw); margin:clamp(3px,1dvh,10px) auto;
+ }
  html.desktop-page .primary-controls button{min-height:clamp(36px,6dvh,56px);padding:clamp(6px,1.2dvh,12px) 10px}
  html.desktop-page .adjust-grid{min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));align-content:stretch}
  html.desktop-page .adjust-grid button{min-height:clamp(30px,5.6dvh,50px);padding:clamp(4px,1dvh,10px) 8px}
