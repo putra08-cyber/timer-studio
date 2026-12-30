@@ -1159,3 +1159,14 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
   justify-self:center!important;align-self:center!important;
  }
 }
+
+
+/* LANDSCAPE FIT-TO-VIEWPORT — keep both panel bottom frames visible in fullscreen. */
+@media (orientation:landscape){
+ html,body{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+ .remote-shell{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+ .remote-shell header{flex:0 0 clamp(36px,5.2dvh,48px)!important;min-height:0!important;padding-block:clamp(3px,.5dvh,5px)!important}
+ .remote-shell .panel{flex:1 1 0!important;min-height:0!important;height:auto!important;margin-block:clamp(3px,.7dvh,7px)!important;align-items:stretch!important}
+ .remote-shell footer{display:none!important}
+ .remote-shell .timer-card,.remote-shell .control-card{min-height:0!important;max-height:100%!important}
+}
