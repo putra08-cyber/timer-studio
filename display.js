@@ -19,7 +19,7 @@ function fitClockFont(){
  const baseSize=parseFloat(getComputedStyle(clock).fontSize)||190;
  const parent=clock.parentElement;
  const style=getComputedStyle(clock);
- const available=Math.max(0,parent.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0));
+ const available=Math.max(0,(parent.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0))*.90); // retain 5% breathing room on each side
  if(!available)return;
  const probe=clock.cloneNode(false);
  probe.textContent=clock.textContent||"";
