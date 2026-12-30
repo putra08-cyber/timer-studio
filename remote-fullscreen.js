@@ -38,8 +38,13 @@ const controlCard=document.querySelector(".control-card");
 const controlActions=document.querySelector(".control-actions");
 const controlNotice=document.getElementById("notice");
 const laptopProfile=()=>window.matchMedia("(min-width:901px) and (min-height:600px) and (orientation:landscape) and (pointer:fine)").matches;
+const syncDesktopPageSkin=()=>{
+ const enabled=laptopProfile()&&!document.fullscreenElement;
+ document.documentElement.classList.toggle("desktop-page",enabled);
+};
 const relocateConnection=()=>{
- const moveToRight=Boolean(document.fullscreenElement)&&laptopProfile();
+ syncDesktopPageSkin();
+ const moveToRight=laptopProfile()&&(Boolean(document.fullscreenElement)||document.documentElement.classList.contains("desktop-page"));
  if(moveToRight&&connectionCard&&controlCard&&controlActions){
   controlCard.insertBefore(connectionCard,controlNotice||null);
  }else if(connectionCard&&timerCard&&primaryControls&&connectionCard.parentElement!==timerCard){
