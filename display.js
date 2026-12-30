@@ -22,9 +22,10 @@ if(previewMode){
 
 const themeKey="timerstudio.display.theme."+id;
 function applyTheme(t){const stage=document.querySelector(".stage");if(!stage)return;stage.dataset.theme=t.theme||"midnight";stage.dataset.size=t.size||"normal";stage.dataset.progress=t.progress===false?"off":"on";$("themeSelect").value=stage.dataset.theme;$("sizeSelect").value=stage.dataset.size;$("progressToggle").checked=stage.dataset.progress!=="off"}
-let warned=new Set(),audioCtx=null,activeNotificationOscillators=new Set(),activeNotificationAudios=new Set(),notificationAudioQueue=[],notificationAudioPlaying=false;
+let warned=new Set(),audioCtx=null,activeNotificationOscillators=new Set(),activeNotificationAudios=new Set(),notificationAudioQueue=[],notificationAudioPlaying=false,notificationAudioGeneration=0,notificationAudioBuffers=new Map();
 function stopNotificationAudio(){
- for(const osc of activeNotificationOscillators){try{osc.stop()}catch(e){}}
+ notificationAudioGeneration++;
+ for(const source of activeNotificationOscillators){try{source.stop()}catch(e){}}
  activeNotificationOscillators.clear();
  for(const audio of activeNotificationAudios){try{audio.pause();audio.currentTime=0;clearTimeout(audio._notifLimit)}catch(e){}}
  activeNotificationAudios.clear();
@@ -40,46 +41,59 @@ function unlockNotificationAudio(){
  if(htmlAudioUnlocked)return;
  try{
   unlockAudioElement=unlockAudioElement||new Audio("/assets/notif/pendek1.wav");
-  unlockAudioElement.preload="auto";
-  unlockAudioElement.volume=0;
+  unlockAudioElement.preload="auto";unlockAudioElement.volume=0;
   const p=unlockAudioElement.play();
-  if(p&&p.then)p.then(()=>{
-   htmlAudioUnlocked=true;
-   unlockAudioElement.pause();
-   try{unlockAudioElement.currentTime=0}catch(e){}
-   unlockAudioElement.volume=1;
-  }).catch(e=>console.warn("HTML audio unlock blocked; will retry on next user interaction",e));
+  if(p&&p.then)p.then(()=>{htmlAudioUnlocked=true;unlockAudioElement.pause();try{unlockAudioElement.currentTime=0}catch(e){}unlockAudioElement.volume=1}).catch(e=>console.warn("HTML audio unlock blocked; retrying on interaction",e));
  }catch(e){console.warn("HTML audio unlock unavailable",e)}
 }
 document.addEventListener("pointerdown",unlockNotificationAudio,{passive:true});
 document.addEventListener("keydown",unlockNotificationAudio);
 document.addEventListener("touchstart",unlockNotificationAudio,{passive:true});
+async function getNotificationBuffer(path){
+ if(notificationAudioBuffers.has(path))return notificationAudioBuffers.get(path);
+ if(!audioCtx)throw new Error("AudioContext belum dibuat; klik Display sekali untuk mengaktifkan audio.");
+ const response=await fetch(path,{cache:"force-cache"});
+ if(!response.ok)throw new Error("HTTP "+response.status+" saat memuat "+path);
+ const buffer=await response.arrayBuffer();
+ const decoded=await audioCtx.decodeAudioData(buffer);
+ notificationAudioBuffers.set(path,decoded);
+ return decoded;
+}
+async function playNotificationQueue(){
+ if(notificationAudioPlaying)return;
+ notificationAudioPlaying=true;
+ const generation=notificationAudioGeneration;
+ try{
+  while(notificationAudioQueue.length&&generation===notificationAudioGeneration){
+   const path=notificationAudioQueue.shift();
+   try{
+    if(!audioCtx)throw new Error("AudioContext tidak tersedia.");
+    if(audioCtx.state==="suspended")await audioCtx.resume();
+    const buffer=await getNotificationBuffer(path);
+    if(generation!==notificationAudioGeneration)break;
+    if(audioCtx.state==="suspended")await audioCtx.resume();
+    const source=audioCtx.createBufferSource();source.buffer=buffer;
+    const gain=audioCtx.createGain();gain.gain.value=1;
+    source.connect(gain);gain.connect(audioCtx.destination);
+    activeNotificationOscillators.add(source);
+    await new Promise(resolve=>{
+     let settled=false;const finish=()=>{if(settled)return;settled=true;clearTimeout(source._notifLimit);activeNotificationOscillators.delete(source);resolve()};
+     source.onended=finish;
+     source._notifLimit=setTimeout(()=>{try{source.stop()}catch(e){}finish()},7000);
+     try{source.start(0)}catch(e){finish();throw e}
+    });
+   }catch(e){console.error("Gagal memutar audio notifikasi via Web Audio:",path,e);
+    // Fallback HTMLAudio untuk browser yang tidak mendukung decodeAudioData.
+    try{await new Promise(resolve=>{const audio=new Audio(path);audio.volume=1;activeNotificationAudios.add(audio);const finish=()=>{activeNotificationAudios.delete(audio);resolve()};audio.onended=finish;audio.onerror=()=>{console.error("File suara gagal dimuat:",path);finish()};audio._notifLimit=setTimeout(()=>{audio.pause();finish()},7000);const p=audio.play();if(p?.catch)p.catch(err=>{console.error("HTMLAudio playback blocked:",err);finish()})})}catch(err){console.error("Fallback audio gagal:",err)}
+   }
+  }
+ }finally{if(generation===notificationAudioGeneration)notificationAudioPlaying=false}
+}
 function playCustomWarningSound(value){
  if(value==="none"||!value)return;
  const file=/^(pendek[1-9]|panjang[1-6])$/.test(value)?value:null,kind=value==="long"?"long":"short",count=kind==="long"?6:9,index=Math.floor(Math.random()*count)+1,path="/assets/notif/"+(file||((kind==="long"?"panjang":"pendek")+index))+".wav";
  notificationAudioQueue.push(path);
- if(notificationAudioPlaying)return;
- notificationAudioPlaying=true;
- const playNext=()=>{
-  const nextPath=notificationAudioQueue.shift();
-  if(!nextPath){notificationAudioPlaying=false;return}
-  try{
-   const audio=new Audio(nextPath);
-   audio.preload="auto";
-   audio.volume=1;
-   activeNotificationAudios.add(audio);
-   const cleanup=()=>{clearTimeout(audio._notifLimit);activeNotificationAudios.delete(audio);playNext()};
-   audio.onended=cleanup;
-   audio.onerror=()=>{console.warn("File suara notifikasi gagal dimuat:",nextPath);cleanup()};
-   audio._notifLimit=setTimeout(()=>{audio.pause();try{audio.currentTime=0}catch(e){}cleanup()},7000);
-   const result=audio.play();
-   if(result&&result.catch)result.catch(e=>{
-    console.warn("Notification audio playback blocked",e);
-    cleanup();
-   });
-  }catch(e){console.warn("Notification audio unavailable",e);playNext()}
- };
- playNext();
+ playNotificationQueue();
 }
 function checkWarnings(left){
  if(!room||room.status!=="running"){
