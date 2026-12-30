@@ -405,7 +405,7 @@ img,svg,video,canvas{max-width:100%}
 
 
 /* Align Countdown and Akhiran groups closely to the left edge of their frame */
-.room-config-columns .room-start-countdown-settings{justify-content:flex-start!important;gap:5px!important}
+.room-config-columns .room-start-countdown-settings{justify-content:flex-start!important;gap:12px!important}
 .room-config-columns .room-countdown-control-group,.room-config-columns .room-overtime-control-group{margin:0!important}
 
 /* Match Countdown 'detik' typography with Notification 'detik': same size and italic */
