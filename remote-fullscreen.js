@@ -39,7 +39,9 @@ const controlActions=document.querySelector(".control-actions");
 const controlNotice=document.getElementById("notice");
 const laptopProfile=()=>window.matchMedia("(pointer:fine)").matches;
 const syncDesktopPageSkin=()=>{
- const enabled=window.matchMedia("(pointer:fine)").matches&&window.innerHeight>window.innerWidth&&!document.fullscreenElement;
+ /* Apply the desktop-page skin in normal browser mode for both portrait and landscape.
+    Fullscreen keeps using the native :fullscreen selectors. */
+ const enabled=window.matchMedia("(pointer:fine)").matches&&!document.fullscreenElement;
  document.documentElement.classList.toggle("desktop-page",enabled);
 };
 const relocateConnection=()=>{
