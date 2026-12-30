@@ -1181,3 +1181,45 @@ body{min-height:100vh;min-height:100dvh}
   font-size:clamp(56px,16vw,96px)!important;
  }
 }
+
+/* Desktop landscape normal-window AutoFit: preserve the premium two-column profile,
+   but let constrained viewports access the complete panel without clipping. */
+@media (min-width:601px) and (orientation:landscape) and (pointer:fine){
+ html.desktop-page body{overflow:auto!important}
+ html.desktop-page .remote-shell{
+  width:min(calc(100% - 32px),1600px)!important;
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;
+ }
+ html.desktop-page header{flex:0 0 clamp(42px,7dvh,64px)!important;height:auto!important}
+ html.desktop-page .panel{
+  flex:1 0 auto!important;min-height:0!important;
+  margin:clamp(6px,1.2dvh,14px) 0!important;
+  padding:clamp(12px,2.2dvh,30px) clamp(16px,2.5vw,42px)!important;
+  row-gap:clamp(4px,.8dvh,10px)!important;
+  overflow:visible!important;
+ }
+ html.desktop-page .timer-card,html.desktop-page .control-card{min-width:0!important;min-height:0!important}
+ html.desktop-page .timer-card .timer-orbit{
+  width:min(100%,38dvh,30vw,380px)!important;
+  height:auto!important;aspect-ratio:1/1!important;
+  max-height:none!important;flex:0 0 auto!important;
+ }
+ html.desktop-page .timer-card .clock{
+  font-size:clamp(42px, min(7.5vw, 15dvh), 112px)!important;
+  line-height:1!important;white-space:nowrap!important;
+ }
+ html.desktop-page .primary-controls button,
+ html.desktop-page .adjust-grid button,
+ html.desktop-page .undo-control,html.desktop-page .lock-control{
+  min-width:0!important;max-width:100%!important;
+ }
+}
+@media (min-width:601px) and (orientation:landscape) and (pointer:fine) and (max-height:620px){
+ html.desktop-page .panel{padding:8px clamp(12px,1.8vw,24px)!important;row-gap:3px!important}
+ html.desktop-page .timer-card .timer-orbit{width:min(100%,30dvh,25vw,300px)!important}
+ html.desktop-page .timer-card .clock{font-size:clamp(38px, min(6.5vw, 12dvh), 88px)!important}
+ html.desktop-page .primary-controls button,
+ html.desktop-page .adjust-grid button,
+ html.desktop-page .undo-control,html.desktop-page .lock-control{min-height:30px!important;padding:5px 7px!important}
+}
