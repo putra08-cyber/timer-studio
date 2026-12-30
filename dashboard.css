@@ -440,3 +440,12 @@
 .room-actions{grid-row:6}
 .room-preset-area{grid-row:1 / span 6}
 @media(max-width:850px){.room-start-countdown-settings{grid-column:1;grid-row:auto!important}.room-actions{grid-row:auto!important}.room-preset-area{grid-row:auto!important}}
+
+/* Compact inline countdown control: no frame or helper text */
+.room-start-countdown-settings{grid-column:1;grid-row:5;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#dce3ed}
+.room-start-countdown-toggle{display:flex;flex:0 0 auto;align-items:center;gap:6px;margin:0;font-size:10px;color:#aeb8c6;white-space:nowrap;line-height:1.2}
+.room-start-countdown-toggle input{width:14px;height:14px;margin:0;accent-color:var(--mint);flex:0 0 14px}
+.room-start-countdown-seconds{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;gap:5px;margin:0;font-size:10px;color:#8993a2}
+.room-start-countdown-seconds input{width:48px;box-sizing:border-box;height:27px;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:#171b24;color:#e8edf5;font-size:10px}
+.room-start-countdown-seconds small{font-size:9px;color:#8993a2}
+@media(max-width:850px){.room-start-countdown-settings{grid-column:1;grid-row:auto!important}.room-actions{grid-row:auto!important}.room-preset-area{grid-row:auto!important}}
