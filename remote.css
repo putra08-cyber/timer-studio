@@ -969,7 +969,7 @@ body{min-height:100vh;min-height:100dvh}
 
 /* Half-screen laptop: portrait-fullscreen inspired single-column presentation.
    Scope to the laptop desktop-page profile in a split/narrow desktop window only. */
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  html.desktop-page body{overflow:auto}
  html.desktop-page .remote-shell{width:min(calc(100% - 28px),760px);height:auto;min-height:100dvh;max-height:none}
  html.desktop-page header{height:clamp(48px,7dvh,64px);grid-template-columns:1fr auto 1fr;gap:8px}
@@ -1005,7 +1005,7 @@ body{min-height:100vh;min-height:100dvh}
 /* TIMER STUDIO portrait-phone fullscreen profile.
    Strictly scoped: fullscreen + portrait + small/coarse-pointer device only.
    Laptop fullscreen and phone-landscape styles are intentionally unaffected. */
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  :is(:fullscreen,.desktop-page){background:#031326!important}
  :is(:fullscreen,.desktop-page) body{overflow:hidden!important;background:radial-gradient(ellipse at 50% 0%,#073c65 0%,#031a32 48%,#020b18 100%)!important;color:#f4faff!important}
  :is(:fullscreen,.desktop-page) .remote-shell{
@@ -1099,14 +1099,14 @@ body{min-height:100vh;min-height:100dvh}
 }
 
 
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  html.desktop-page .timer-orbit{container-type:inline-size}
  html.desktop-page .timer-orbit .clock{width:100%!important;max-width:100%!important;white-space:nowrap!important;font-size:clamp(20px,22cqi,110px)!important;letter-spacing:clamp(-3px,-.55cqi,-.5px)!important;line-height:1!important}
 }
 
 
 /* Portrait desktop viewport: reduce timer orbit only, keeping its circular shape. */
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  html.desktop-page .timer-orbit{
   width:min(100%,clamp(190px,28dvh,270px))!important;
   height:auto!important;aspect-ratio:1/1!important;
@@ -1118,7 +1118,7 @@ body{min-height:100vh;min-height:100dvh}
 
 /* Portrait desktop: preserve the exact phone-portrait fullscreen composition and element ratios.
    Only cap the content width for desktop browser windows; keep viewport background full-width. */
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  html.desktop-page .remote-shell{
   width:min(calc(100vw - 24px),800px)!important;
   max-width:800px!important;
@@ -1132,7 +1132,7 @@ body{min-height:100vh;min-height:100dvh}
 }
 
 /* Desktop portrait: enlarge the timer orbit and its contents within the phone-portrait composition. */
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  html.desktop-page .timer-card .timer-orbit{
   box-sizing:border-box!important;
   width:min(100%,38dvh,340px)!important;
@@ -1158,7 +1158,7 @@ body{min-height:100vh;min-height:100dvh}
 }
 
 /* Desktop portrait: allow the lower control panel to scroll instead of clipping its contents. */
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  html.desktop-page .panel{
   overflow-x:hidden!important;
   overflow-y:auto!important;
@@ -1172,7 +1172,7 @@ body{min-height:100vh;min-height:100dvh}
 }
 
 /* Desktop portrait: add breathing room around the timer and slightly reduce clock typography. */
-@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1){
  html.desktop-page .timer-card .timer-orbit{
   width:min(100%,34dvh,310px)!important;
   height:min(100%,34dvh,310px)!important;
@@ -1184,7 +1184,7 @@ body{min-height:100vh;min-height:100dvh}
 
 /* Desktop landscape normal-window AutoFit: preserve the premium two-column profile,
    but let constrained viewports access the complete panel without clipping. */
-@media (min-width:601px) and (orientation:landscape) and (pointer:fine){
+@media (min-width:601px) and (orientation:landscape){
  html.desktop-page body{overflow:auto!important}
  html.desktop-page .remote-shell{
   width:min(calc(100% - 32px),1600px)!important;
@@ -1215,7 +1215,7 @@ body{min-height:100vh;min-height:100dvh}
   min-width:0!important;max-width:100%!important;
  }
 }
-@media (min-width:601px) and (orientation:landscape) and (pointer:fine) and (max-height:620px){
+@media (min-width:601px) and (orientation:landscape) and (max-height:620px){
  html.desktop-page .panel{padding:8px clamp(12px,1.8vw,24px)!important;row-gap:3px!important}
  html.desktop-page .timer-card .timer-orbit{width:min(100%,30dvh,25vw,300px)!important}
  html.desktop-page .timer-card .clock{font-size:clamp(38px, min(6.5vw, 12dvh), 88px)!important}
