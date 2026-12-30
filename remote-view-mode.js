@@ -2,7 +2,6 @@
 const select=document.getElementById("remoteViewMode");
 const root=document.documentElement;
 const notice=document.getElementById("notice");
-const fullscreenButton=document.getElementById("fullscreen");
 if(!select)return;
 const KEY="timerStudioRemoteViewMode";
 const valid=new Set(["portrait","landscape","fullscreen"]);
@@ -58,19 +57,7 @@ document.addEventListener("fullscreenchange",()=>{
   saveMode("portrait");
  }
 });
-if(fullscreenButton){
- fullscreenButton.addEventListener("click",()=>{
-  /* Existing fullscreen controller remains the sole owner of the button action.
-     This listener only synchronizes the selected profile with its state. */
-  window.setTimeout(()=>{
-   if(document.fullscreenElement){
-    applyClass("fullscreen");select.value="fullscreen";saveMode("fullscreen");
-   }else if(select.value==="fullscreen"){
-    applyClass("portrait");select.value="portrait";saveMode("portrait");
-   }
-  },0);
- });
-}
+
 let initial="portrait";
 try{const stored=localStorage.getItem(KEY);if(valid.has(stored))initial=stored}catch(error){}
 if(initial==="fullscreen")initial="portrait";
