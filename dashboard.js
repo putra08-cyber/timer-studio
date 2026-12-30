@@ -78,7 +78,7 @@ sb.auth.getSession().then(async({data,error})=>{if(error||!data.session){locatio
 const {data:actRows,error:actError}=await sb.from("activities").select("*").eq("owner_id",uid).order("created_at",{ascending:true});if(actError){console.error("Activities load:",actError);toast("Gagal memuat aktivitas: "+actError.message)}else activities=actRows||[];
 const {data:rows,error:loadError}=await sb.from("timer_rooms").select("*").eq("owner_id",uid).order("created_at",{ascending:true});
 if(loadError){console.error("Supabase load:",loadError);const local=localStorage.getItem(key());rooms=local?JSON.parse(local):[];toast("Database belum siap. Periksa konfigurasi tabel/RLS Supabase.");render();return}
-dbReady=true;const badge=document.querySelector(".status-value"),note=document.querySelector(".stat-highlight small");if(badge)badge.textContent="Terhubung";if(note)note.textContent="Data tersimpan di Supabase";
+dbReady=true;const badge=document.querySelector(".status-value"),note=document.querySelector(".stat-highlight small");if(badge)badge.textContent="Terhubung";if(note)note.textContent="Data tersimpan dan tersinkronisasi";
 rooms=(rows||[]).map(fromRow);initializeRoomClocks();
 if(!rooms.length){rooms=[{id:crypto.randomUUID(),name:"Presentasi Utama",duration:15,remaining:900,status:"ready",endsAt:null,color:"mint-bg"},{id:crypto.randomUUID(),name:"Sesi Tanya Jawab",duration:5,remaining:300,status:"ready",endsAt:null,color:"purple-bg"}];const {error:seedError}=await sb.from("timer_rooms").insert(rooms.map(toRow));if(seedError){console.error(seedError);toast("Gagal membuat ruang awal: "+seedError.message)}}
 cache();render();
