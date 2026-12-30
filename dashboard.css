@@ -32,3 +32,36 @@ img,svg,video,canvas{max-width:100%}
 @media (orientation:landscape) and (max-width:1100px){.shell{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding-inline:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.room-grid{grid-template-columns:1fr}.welcome{padding-top:22px}.main{padding-inline:20px}}
 @media (orientation:landscape) and (max-height:700px){.sidebar{gap:12px;padding-top:15px}.welcome{padding:18px 0}.stats article{padding:12px 15px}.activities-section,.rooms-section,.activity-section{margin-top:20px}.room-card{padding:14px}.main{padding-inline:24px}}
 @media (orientation:portrait){.shell{display:block}.sidebar{position:relative;height:auto;min-height:0;overflow:visible}.sidebar nav,.nav-caption,.workspace,.upgrade-card{display:none}.sidebar-bottom{margin-top:0}.main{padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.room-grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}.activity-tools,.room-tools{width:100%;flex-wrap:wrap}.search{flex:1}.search input{width:100%}}
+
+
+/* Compact touch controls — Dashboard Landscape refinement */
+.room-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
+.room-actions .icon-action{flex:0 0 48px;width:48px;height:48px;min-width:48px;min-height:48px;padding:7px;display:grid;place-items:center;border-radius:12px}
+.room-actions .icon-action img{display:block;width:30px;height:30px;max-width:100%;max-height:100%;object-fit:contain}
+.room-actions .display-btn{background:#18332d;border-color:#2b5146}
+.room-actions .remote-btn{display:grid;place-items:center;text-decoration:none;background:#192431;border:1px solid #293746;border-radius:12px;color:inherit}
+.room-actions .qr-btn{background:#192431;border-color:#293746}
+.room-actions .icon-action:hover{border-color:var(--mint);background:#20332f}
+.room-card{padding:16px}
+.room-icon{width:32px;height:32px;font-size:16px}
+.room-time{padding:9px 0}
+.room-time strong,.clock{font-size:22px}
+.room-meta{margin:9px 0;font-size:9px}
+.room-preset-area,.room-basic-settings,.room-warning-settings,.room-start-countdown-settings,.room-overtime-settings{margin-top:10px;padding:11px}
+.room-preset-thumb{flex:0 0 70px;min-height:45px;font-size:11px}
+.room-preset-strip,.room-preset-gallery{gap:6px;padding:7px 0}
+.room-preset-preview{min-height:65px}
+.room-warning-settings input[type=number],.room-start-countdown-settings input[type=number],.room-overtime-settings input[type=number]{width:64px;padding:7px 8px;font-size:11px}
+.room-warning-settings select{padding:7px 8px;font-size:10px;max-width:118px}
+.room-warning-stepper button,.warning-stepper button{padding:3px 6px;font-size:10px}
+.room-start-countdown-controls button,.room-overtime-controls button{padding:6px 9px;font-size:10px}
+@media (orientation:landscape) and (max-width:1100px){
+ .room-actions{justify-content:flex-start}
+ .room-actions .icon-action{flex-basis:44px;width:44px;height:44px;min-width:44px;min-height:44px}
+ .room-actions .icon-action img{width:27px;height:27px}
+}
+@media (orientation:portrait){
+ .room-actions{justify-content:flex-start}
+ .room-actions .icon-action{flex-basis:46px;width:46px;height:46px;min-width:46px;min-height:46px}
+ .room-actions .icon-action img{width:28px;height:28px}
+}
