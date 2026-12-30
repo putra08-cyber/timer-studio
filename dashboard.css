@@ -427,8 +427,8 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-preset-preview .room-preview-logo{
   display:block;
   width:auto;
-  max-width:24cqw;
-  max-height:8cqw;
+  max-width:19cqw;
+  max-height:6cqw;
   object-fit:contain;
   margin:0 auto;
   flex:0 0 auto;
