@@ -1428,3 +1428,83 @@ body{min-height:100vh;min-height:100dvh}
  html:fullscreen .timer-card,html:fullscreen .control-card{height:100%!important;min-height:0!important;max-height:none!important;align-self:stretch!important}
  html:fullscreen .timer-card .timer-orbit{width:min(100%,46dvh,36vw)!important;height:auto!important;aspect-ratio:1/1!important;flex:0 0 auto!important}
 }
+
+
+/* Consolidated final layout: phone fullscreen landscape only.
+   Reserve the header first, let both cards use the remaining viewport height,
+   keep the timer orbit square, and keep sync status in normal layout flow. */
+@media (max-width:900px) and (max-height:600px) and (orientation:landscape) and (pointer:coarse){
+ html:fullscreen body{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+ html:fullscreen .remote-shell{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  min-height:0!important;max-height:100dvh!important;margin:0!important;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+ }
+ html:fullscreen header{position:relative!important;z-index:2!important;flex:0 0 clamp(36px,7dvh,46px)!important;height:auto!important;min-height:0!important}
+ html:fullscreen .remote-shell>.panel{
+  position:relative!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:clamp(4px,1dvh,8px)!important;overflow:hidden!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;gap:clamp(5px,1vw,10px)!important;
+ }
+ html:fullscreen .timer-card,html:fullscreen .control-card{
+  position:relative!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:none!important;
+  margin:0!important;overflow:hidden!important;align-self:stretch!important;
+ }
+ /* Left column: fit title, perfectly round orbit, then start/reset controls. */
+ html:fullscreen .timer-card{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+  grid-template-areas:"eyebrow" "room" "orbit" "primary" "sync"!important;
+  align-content:stretch!important;justify-content:stretch!important;gap:clamp(2px,.55dvh,5px)!important;
+  padding:clamp(5px,1dvh,9px)!important;
+ }
+ html:fullscreen .timer-card>.eyebrow{grid-area:eyebrow!important}
+ html:fullscreen .timer-card>#roomName{grid-area:room!important;margin:0!important;font-size:clamp(13px,2.7dvh,20px)!important;line-height:1.1!important}
+ html:fullscreen .timer-card>.hint{display:none!important}
+ html:fullscreen .timer-card>.timer-orbit{
+  grid-area:orbit!important;position:relative!important;place-self:center!important;
+  width:min(100%,44dvh,34vw)!important;height:min(100%,44dvh,34vw)!important;
+  min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+  aspect-ratio:1/1!important;flex:0 0 auto!important;margin:0!important;
+ }
+ html:fullscreen .timer-card .clock{font-size:clamp(30px,7.8dvh,54px)!important;line-height:1!important;letter-spacing:-1.5px!important;white-space:nowrap!important}
+ html:fullscreen .timer-card .timer-symbol{font-size:clamp(10px,2.2dvh,16px)!important}
+ html:fullscreen .timer-card .timer-state-pill,html:fullscreen .timer-card .critical-indicator,html:fullscreen .timer-card .realtime-label{font-size:clamp(6px,1.25dvh,9px)!important;line-height:1.1!important}
+ html:fullscreen .timer-card>.primary-controls{grid-area:primary!important;align-self:stretch!important;gap:clamp(3px,.7vw,7px)!important}
+ html:fullscreen .timer-card>.primary-controls button{min-width:0!important;min-height:clamp(30px,6dvh,42px)!important;padding:4px!important;font-size:clamp(8px,1.6dvh,11px)!important}
+ html:fullscreen .timer-card>.connection-card{
+  grid-area:sync!important;position:relative!important;inset:auto!important;transform:none!important;
+  width:100%!important;min-width:0!important;min-height:clamp(26px,5.5dvh,36px)!important;
+  max-height:none!important;height:auto!important;margin:0!important;padding:3px 5px!important;
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;
+  gap:4px!important;overflow:hidden!important;
+ }
+ html:fullscreen .timer-card .connection-copy strong{font-size:clamp(6px,1.25dvh,9px)!important;line-height:1.1!important}
+ html:fullscreen .timer-card .connection-copy span,html:fullscreen .timer-card .connection-copy small,html:fullscreen .timer-card .connection-badge{font-size:clamp(5px,1.05dvh,7px)!important;line-height:1.1!important;white-space:normal!important}
+ /* Right column: controls and sync/notice content all remain in-flow. */
+ html:fullscreen .control-card{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+  align-content:stretch!important;justify-content:stretch!important;gap:clamp(3px,.65dvh,6px)!important;
+  padding:clamp(5px,1dvh,9px)!important;
+ }
+ html:fullscreen .control-card .adjust-heading{margin:0!important;gap:5px!important}
+ html:fullscreen .control-card .adjust-heading-icon{width:clamp(22px,4.5dvh,30px)!important;height:clamp(22px,4.5dvh,30px)!important;font-size:clamp(12px,2.2dvh,17px)!important}
+ html:fullscreen .control-card .adjust-title{font-size:clamp(11px,2.3dvh,17px)!important;line-height:1.1!important;margin:0!important}
+ html:fullscreen .control-card .control-intro{padding:clamp(3px,.65dvh,5px)!important;gap:2px 5px!important}
+ html:fullscreen .control-card .control-intro strong{font-size:clamp(6px,1.25dvh,9px)!important}
+ html:fullscreen .control-card .control-intro-copy{font-size:clamp(5px,1.05dvh,7px)!important;line-height:1.1!important}
+ html:fullscreen .control-card .adjust-grid{
+  min-height:0!important;height:auto!important;flex:1 1 0!important;align-self:stretch!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(3px,.55dvh,5px)!important;align-content:stretch!important;
+ }
+ html:fullscreen .control-card .adjust-grid button{height:auto!important;min-height:0!important;padding:3px!important;font-size:clamp(7px,1.35dvh,9px)!important;border-radius:7px!important}
+ html:fullscreen .control-card .adjust-grid button:last-child{grid-column:1/-1!important}
+ html:fullscreen .control-card .control-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(3px,.55vw,5px)!important;margin:0!important;padding-top:2px!important}
+ html:fullscreen .control-card .undo-control,html:fullscreen .control-card .lock-control{min-width:0!important;min-height:clamp(27px,5dvh,35px)!important;max-height:none!important;height:auto!important;margin:0!important;padding:3px!important;font-size:clamp(6px,1.2dvh,8px)!important}
+ html:fullscreen .control-card>.notice{display:block!important;min-height:0!important;max-height:none!important;margin:0!important;padding:3px 5px!important;font-size:clamp(5px,1dvh,7px)!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+ html:fullscreen footer{display:none!important}
+}
