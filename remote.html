@@ -1,34 +1,4 @@
 <!doctype html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10131a"><title>Remote Control — Timer Studio</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="remote.css">
-<style>
-/* TIMER STUDIO — refined default fullscreen skin.
-   Presentation-only CSS: timer logic, room sync and operator controls remain untouched. */
-@media (min-width:601px) and (orientation:landscape){
- :fullscreen .timer-card,:fullscreen .control-card{isolation:isolate}
- :fullscreen .timer-card:after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 48%,#0bdacb12 0%,transparent 52%),
-             linear-gradient(120deg,#ffffff04,transparent 45%,#20d9e508);
- }
- :fullscreen #roomName{
-  width:fit-content;max-width:100%;padding:7px 15px;
-  border:1px solid #23d7c466;border-radius:999px;
-  background:linear-gradient(90deg,#0b3547aa,#082b3aaa);
-  box-shadow:inset 0 1px #ffffff0b;
- }
- :fullscreen .timer-orbit{filter:drop-shadow(0 0 22px #00d8d812)}
- :fullscreen .clock{
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 0 1px #ffffff,0 0 32px #16daca22!important;
- }
- :fullscreen .timer-symbol{filter:drop-shadow(0 0 12px #14dfd0)!important}
- :fullscreen .timer-state-pill{box-shadow:0 0 16px #00e99d18}
- :fullscreen .critical-indicator{letter-spacing:.25px}
- :fullscreen .connection-card,:fullscreen .control-card{
-  backdrop-filter:blur(8px);
- }
- :fullscreen .primary-controls #toggle{letter-spacing:.2px}
- :fullscreen .primary-controls #reset{border:1px solid #ff788488;background:linear-gradient(145deg,#3c202c,#241825);color:#ffe9ed}
-}
-</style></head>
+</head>
 <body><main class="remote-shell"><header><a href="dashboard.html">← Dashboard</a><span class="brand-lockup"><span class="brand-mark">⏱</span><strong>TIMER <em>STUDIO</em></strong><span class="brand-divider"></span><span class="live"><i></i> REMOTE CONTROL</span></span><button id="fullscreen" type="button" aria-pressed="false">⛶ Fullscreen</button></header><section class="panel"><section class="timer-card"><div class="eyebrow">TIMER STUDIO · REMOTE</div><h1 id="roomName">Menghubungkan…</h1><p class="hint">Kontrol timer dari perangkat ini. Display akan tersinkron secara realtime.</p><div class="timer-orbit"><div class="orbit-accent"></div><div class="timer-symbol" aria-hidden="true">⏱</div><div class="clock" id="clock">--:--</div><div class="timer-state-pill" id="status">Memuat ruang timer</div><div class="critical-indicator" id="critical" data-level="normal">● Waktu normal</div><div class="realtime-label">⚡ Realtime</div></div><div class="primary-controls"><button id="toggle" data-mode="ready" disabled>▶ Mulai</button><button id="reset" class="secondary" disabled>Reset</button></div><div class="connection-card" id="connectionCard" data-state="connecting"><div class="wifi-icon" aria-hidden="true">◉</div><div class="connection-copy"><strong>Kontrol Tersinkron</strong><span id="connection" data-state="connecting">● Menghubungkan ke ruang</span><small id="latency">Estimasi latensi: — ms</small></div><div class="connection-badge" id="connectionBadge">◉ Menghubungkan</div></div></section><section class="control-card"><div class="adjust-heading"><span class="adjust-heading-icon" aria-hidden="true">☷</span><div class="adjust-title">Penyesuaian Waktu</div></div><div class="control-intro"><span class="control-intro-icon" aria-hidden="true">ⓘ</span><strong>Fungsi Kontrol</strong><span class="control-intro-copy">Ubah durasi timer yang sedang berjalan secara realtime dan tersinkron.</span></div><div class="adjust-grid"><button data-seconds="-60" disabled>−1 menit</button><button data-seconds="10" disabled>+10 detik</button><button data-seconds="30" disabled>+30 detik</button><button data-seconds="60" disabled>+1 menit</button><button data-seconds="300" disabled>+5 menit</button></div><div class="control-actions"><button id="undo" class="undo-control" type="button" disabled>Undo Penyesuaian</button><button id="lock" class="lock-control" type="button" aria-pressed="false">Kunci Kontrol</button></div><div class="notice" id="notice">Pastikan masuk menggunakan akun pemilik ruang timer.</div></section></section><footer>Create. Customize. Control.</footer><dialog id="resetDialog" class="reset-dialog" aria-labelledby="resetDialogTitle"><div class="reset-dialog-shell"><div class="reset-dialog-icon" aria-hidden="true">↻</div><div class="reset-dialog-eyebrow">TIMER STUDIO · KONFIRMASI</div><h2 id="resetDialogTitle">Reset timer?</h2><p>Timer akan kembali ke durasi awal ruang ini. Waktu yang sedang berjalan akan dihentikan.</p><div class="reset-dialog-meta"><span>Durasi awal</span><strong id="resetDuration">--:--</strong></div><div class="reset-dialog-actions"><button id="resetCancel" type="button" class="reset-dialog-cancel">Batal</button><button id="resetConfirm" type="button" class="reset-dialog-confirm"><span>↻</span> Reset Timer</button></div></div></dialog></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="remote.js?v=20261230-countdown-number-display1"></script><script src="remote-fullscreen.js"></script></body></html>
