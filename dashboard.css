@@ -409,5 +409,5 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-countdown-control-group,.room-config-columns .room-overtime-control-group{margin:0!important}
 
 /* Match Countdown 'detik' typography with Notification 'detik': same size and italic */
-.room-config-columns .room-start-countdown-seconds em,
+.room-config-columns .room-start-countdown-seconds small,
 .room-config-columns .room-warning-seconds em{font-size:9px!important;font-style:italic!important;line-height:1.25!important;}
