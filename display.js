@@ -22,7 +22,65 @@ if(previewMode){
 
 const themeKey="timerstudio.display.theme."+id;
 function applyTheme(t){const stage=document.querySelector(".stage");if(!stage)return;stage.dataset.theme=t.theme||"midnight";stage.dataset.size=t.size||"normal";stage.dataset.progress=t.progress===false?"off":"on";$("themeSelect").value=stage.dataset.theme;$("sizeSelect").value=stage.dataset.size;$("progressToggle").checked=stage.dataset.progress!=="off"}
-let warned=new Set(),audioCtx=null,activeNotificationOscillators=new Set(),activeNotificationAudios=new Set();function stopNotificationAudio(){for(const osc of activeNotificationOscillators){try{osc.stop()}catch(e){}}activeNotificationOscillators.clear();for(const audio of activeNotificationAudios){try{audio.pause();audio.currentTime=0;clearTimeout(audio._notifLimit)}catch(e){}}activeNotificationAudios.clear()}let htmlAudioUnlocked=false;function unlockNotificationAudio(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.01)}catch(e){console.warn("Notification audio unlock unavailable",e)}if(!htmlAudioUnlocked){const a=new Audio("/assets/notif/pendek1.wav");a.volume=0;a.preload="auto";const p=a.play();if(p&&p.then)p.then(()=>{htmlAudioUnlocked=true;a.pause();a.currentTime=0;a.volume=1}).catch(e=>console.warn("HTML audio unlock blocked",e));}}document.addEventListener("pointerdown",unlockNotificationAudio,{once:true});document.addEventListener("touchstart",unlockNotificationAudio,{once:true,passive:true});function playCustomWarningSound(value){if(value==="none"||!value)return;const file=/^(pendek[1-9]|panjang[1-6])$/.test(value)?value:null,kind=value==="long"?"long":"short",count=kind==="long"?6:9,index=Math.floor(Math.random()*count)+1,path="/assets/notif/"+(file||((kind==="long"?"panjang":"pendek")+index))+".wav";try{const audio=new Audio(path);audio.preload="auto";audio.volume=1;activeNotificationAudios.add(audio);audio._notifLimit=setTimeout(()=>{audio.pause();audio.currentTime=0;activeNotificationAudios.delete(audio)},7000);audio.onended=()=>{clearTimeout(audio._notifLimit);activeNotificationAudios.delete(audio)};audio.onerror=()=>{clearTimeout(audio._notifLimit);activeNotificationAudios.delete(audio);console.warn("File suara notifikasi gagal dimuat:",path)};const result=audio.play();if(result?.catch)result.catch(e=>{clearTimeout(audio._notifLimit);activeNotificationAudios.delete(audio);console.warn("Notification audio playback blocked",e)})}catch(e){console.warn("Notification audio unavailable",e)}}
+let warned=new Set(),audioCtx=null,activeNotificationOscillators=new Set(),activeNotificationAudios=new Set(),notificationAudioQueue=[],notificationAudioPlaying=false;
+function stopNotificationAudio(){
+ for(const osc of activeNotificationOscillators){try{osc.stop()}catch(e){}}
+ activeNotificationOscillators.clear();
+ for(const audio of activeNotificationAudios){try{audio.pause();audio.currentTime=0;clearTimeout(audio._notifLimit)}catch(e){}}
+ activeNotificationAudios.clear();
+ notificationAudioQueue=[];
+ notificationAudioPlaying=false;
+}
+let htmlAudioUnlocked=false,unlockAudioElement=null;
+function unlockNotificationAudio(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(AudioContextClass){audioCtx=audioCtx||new AudioContextClass();if(audioCtx.state==="suspended")audioCtx.resume().catch(e=>console.warn("AudioContext resume blocked",e));}
+ }catch(e){console.warn("Notification audio unlock unavailable",e)}
+ if(htmlAudioUnlocked)return;
+ try{
+  unlockAudioElement=unlockAudioElement||new Audio("/assets/notif/pendek1.wav");
+  unlockAudioElement.preload="auto";
+  unlockAudioElement.volume=0;
+  const p=unlockAudioElement.play();
+  if(p&&p.then)p.then(()=>{
+   htmlAudioUnlocked=true;
+   unlockAudioElement.pause();
+   try{unlockAudioElement.currentTime=0}catch(e){}
+   unlockAudioElement.volume=1;
+  }).catch(e=>console.warn("HTML audio unlock blocked; will retry on next user interaction",e));
+ }catch(e){console.warn("HTML audio unlock unavailable",e)}
+}
+document.addEventListener("pointerdown",unlockNotificationAudio,{passive:true});
+document.addEventListener("keydown",unlockNotificationAudio);
+document.addEventListener("touchstart",unlockNotificationAudio,{passive:true});
+function playCustomWarningSound(value){
+ if(value==="none"||!value)return;
+ const file=/^(pendek[1-9]|panjang[1-6])$/.test(value)?value:null,kind=value==="long"?"long":"short",count=kind==="long"?6:9,index=Math.floor(Math.random()*count)+1,path="/assets/notif/"+(file||((kind==="long"?"panjang":"pendek")+index))+".wav";
+ notificationAudioQueue.push(path);
+ if(notificationAudioPlaying)return;
+ notificationAudioPlaying=true;
+ const playNext=()=>{
+  const nextPath=notificationAudioQueue.shift();
+  if(!nextPath){notificationAudioPlaying=false;return}
+  try{
+   const audio=new Audio(nextPath);
+   audio.preload="auto";
+   audio.volume=1;
+   activeNotificationAudios.add(audio);
+   const cleanup=()=>{clearTimeout(audio._notifLimit);activeNotificationAudios.delete(audio);playNext()};
+   audio.onended=cleanup;
+   audio.onerror=()=>{console.warn("File suara notifikasi gagal dimuat:",nextPath);cleanup()};
+   audio._notifLimit=setTimeout(()=>{audio.pause();try{audio.currentTime=0}catch(e){}cleanup()},7000);
+   const result=audio.play();
+   if(result&&result.catch)result.catch(e=>{
+    console.warn("Notification audio playback blocked",e);
+    cleanup();
+   });
+  }catch(e){console.warn("Notification audio unavailable",e);playNext()}
+ };
+ playNext();
+}
 function checkWarnings(left){
  if(!room||room.status!=="running"){
   stopNotificationAudio();
