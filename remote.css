@@ -812,3 +812,37 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .adjust-grid button{min-height:clamp(26px,6dvh,38px)!important}
  :fullscreen .control-actions .undo-control,:fullscreen .control-actions .lock-control{min-height:clamp(26px,5.5dvh,36px)!important}
 }
+
+/* FINAL viewport lock: fullscreen Remote must fit in one screen without page scrolling. */
+:fullscreen body{
+ overflow:hidden!important;
+ height:100dvh!important;
+ min-height:0!important;
+}
+:fullscreen .remote-shell{
+ height:100dvh!important;
+ min-height:0!important;
+ max-height:100dvh!important;
+ overflow:hidden!important;
+ display:flex!important;
+ flex-direction:column!important;
+}
+:fullscreen header{flex:0 0 auto!important}
+:fullscreen .panel{
+ flex:1 1 0!important;
+ min-height:0!important;
+ max-height:none!important;
+}
+:fullscreen footer{flex:0 0 auto!important;padding-block:clamp(2px,1vh,8px)!important}
+/* Short desktop/laptop viewports: compress vertical spacing instead of creating scroll. */
+@media (min-width:601px) and (orientation:landscape) and (max-height:800px){
+ :fullscreen .panel{margin:clamp(3px,.7vh,8px) 0!important;row-gap:clamp(2px,.45vh,5px)!important;padding:clamp(8px,1.2vh,14px) clamp(14px,2vw,28px)!important}
+ :fullscreen .timer-card,:fullscreen .control-card{min-height:0!important}
+ :fullscreen .timer-card{padding:clamp(8px,1.2vh,14px)!important}
+ :fullscreen .control-card{padding:clamp(8px,1.2vh,14px)!important;gap:clamp(3px,.6vh,7px)!important}
+ :fullscreen .adjust-grid{gap:clamp(3px,.5vh,6px)!important}
+ :fullscreen .adjust-grid button{min-height:clamp(28px,4.2vh,42px)!important;padding:clamp(4px,.6vh,7px)!important}
+ :fullscreen .primary-controls button{min-height:clamp(34px,5.2vh,50px)!important;padding:clamp(5px,.8vh,9px)!important}
+ :fullscreen .undo-control,:fullscreen .lock-control{min-height:clamp(28px,4.2vh,40px)!important;padding:clamp(4px,.6vh,7px)!important}
+ :fullscreen .notice{min-height:0!important;max-height:none!important;padding:clamp(5px,.7vh,8px)!important}
+}
