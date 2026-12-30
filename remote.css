@@ -940,3 +940,16 @@ body{min-height:100vh;min-height:100dvh}
  html.desktop-page .notice{min-height:32px;max-height:38px;font-size:7px;padding:4px 6px}
  html.desktop-page footer{display:none}
 }
+
+
+/* Laptop AutoFit clock typography: scale down the digits with the timer-card width.
+   This keeps longer values (e.g. -00:09) inside the timer's writing area. */
+@media (min-width:901px) and (min-height:600px) and (orientation:landscape) and (pointer:fine){
+ html.desktop-page .timer-card{container-type:inline-size}
+ html.desktop-page .timer-card .clock{
+  width:100%;max-width:100%;white-space:nowrap;overflow:hidden;
+  font-size:clamp(48px,12cqi,88px)!important;
+  letter-spacing:clamp(-3px,-.25cqi,-1px)!important;
+  line-height:1!important;
+ }
+}
