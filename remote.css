@@ -1416,3 +1416,15 @@ body{min-height:100vh;min-height:100dvh}
  html:fullscreen .control-card .lock-control{min-height:clamp(30px,6dvh,40px)!important;max-height:none!important;height:auto!important;padding:4px!important;font-size:clamp(7px,1.4dvh,9px)!important;margin:0!important}
  html:fullscreen .control-card .notice{min-height:0!important;max-height:none!important;padding:clamp(3px,.6dvh,5px)!important;margin:0!important;font-size:clamp(6px,1.2dvh,8px)!important;line-height:1.2!important}
 }
+
+
+/* Targeted fix: use the unused lower viewport in phone landscape fullscreen.
+   Scoped to touch devices in short landscape fullscreen; other profiles untouched. */
+@media (max-width:900px) and (max-height:600px) and (orientation:landscape) and (pointer:coarse){
+ html:fullscreen,html:fullscreen body{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}
+ html:fullscreen .remote-shell{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;flex:0 0 100dvh!important}
+ html:fullscreen header{flex:0 0 clamp(38px,7dvh,48px)!important;height:clamp(38px,7dvh,48px)!important}
+ html:fullscreen .panel{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:clamp(8px,1.5dvh,12px)!important;align-self:stretch!important}
+ html:fullscreen .timer-card,html:fullscreen .control-card{height:100%!important;min-height:0!important;max-height:none!important;align-self:stretch!important}
+ html:fullscreen .timer-card .timer-orbit{width:min(100%,46dvh,36vw)!important;height:auto!important;aspect-ratio:1/1!important;flex:0 0 auto!important}
+}
