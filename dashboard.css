@@ -503,3 +503,46 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-preset-preview .preview-progress{
   margin-top:0!important;
 }
+
+/* Keep Activity label+dropdown and Time label+input+unit as two cohesive control groups. */
+.room-config-columns .room-basic-settings{
+  grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)!important;
+  align-items:center!important;
+}
+.room-config-columns .room-basic-settings>.room-basic-setting-group{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  min-width:0!important;
+  margin:0!important;
+  white-space:nowrap;
+}
+.room-config-columns .room-basic-settings>.activity-group>span,
+.room-config-columns .room-basic-settings>.time-group>span{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+.room-config-columns .room-basic-settings>.activity-group select{
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+}
+.room-config-columns .room-basic-settings>.time-group .time-value-group{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:4px!important;
+  min-width:0!important;
+  width:auto!important;
+  flex:0 0 auto!important;
+}
+.room-config-columns .room-basic-settings>.time-group input[type=number]{
+  flex:0 0 54px!important;
+  width:54px!important;
+  min-width:54px!important;
+}
+.room-config-columns .room-basic-settings>.time-group small{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
