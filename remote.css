@@ -695,3 +695,36 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .control-card .adjust-grid button{min-height:clamp(32px,6.2dvh,42px)!important}
  .control-card .undo-control,.control-card .lock-control{min-height:clamp(30px,5.5dvh,38px)!important}
 }
+
+
+/* NOTICEABLE BUTTON SIZE OVERRIDE — stronger touch targets; this intentionally supersedes earlier conservative clamp rules. */
+@media (max-width:800px) and (orientation:portrait){
+ .remote-shell .timer-card .primary-controls{gap:16px!important}
+ .remote-shell .timer-card .primary-controls button{min-height:clamp(66px,9dvh,78px)!important;padding:14px 12px!important}
+ .remote-shell .control-card .adjust-grid{gap:14px!important}
+ .remote-shell .control-card .adjust-grid button{min-height:clamp(58px,8dvh,68px)!important;padding:12px 10px!important}
+ .remote-shell .control-card .control-actions{gap:14px!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(54px,7dvh,62px)!important;padding:11px 10px!important}
+}
+@media (max-width:800px) and (orientation:portrait) and (max-height:620px){
+ .remote-shell .timer-card .primary-controls button{min-height:58px!important}
+ .remote-shell .control-card .adjust-grid{gap:9px!important}
+ .remote-shell .control-card .adjust-grid button{min-height:48px!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:44px!important}
+}
+@media (orientation:landscape) and (min-height:561px){
+ .remote-shell .timer-card .primary-controls{gap:14px!important}
+ .remote-shell .timer-card .primary-controls button{min-height:clamp(58px,9dvh,70px)!important;padding:12px!important}
+ .remote-shell .control-card .adjust-grid{gap:13px!important}
+ .remote-shell .control-card .adjust-grid button{min-height:clamp(54px,8dvh,64px)!important;padding:10px!important}
+ .remote-shell .control-card .control-actions{gap:13px!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(50px,7dvh,60px)!important;padding:10px!important}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .remote-shell .timer-card .primary-controls{gap:8px!important}
+ .remote-shell .timer-card .primary-controls button{min-height:44px!important;padding:6px!important}
+ .remote-shell .control-card .adjust-grid{gap:7px!important}
+ .remote-shell .control-card .adjust-grid button{min-height:38px!important;padding:5px!important}
+ .remote-shell .control-card .control-actions{gap:7px!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:34px!important;padding:5px!important}
+}
