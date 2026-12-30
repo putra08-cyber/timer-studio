@@ -347,3 +347,7 @@ img,svg,video,canvas{max-width:100%}
 .room-card:has(>.room-config-columns){border:1px solid #344657;border-radius:18px;background:linear-gradient(145deg,#141e29,#101923);padding:12px;gap:9px;box-shadow:inset 0 1px 0 #ffffff08}
 .room-card:has(>.room-config-columns)>.room-config-columns{margin-top:0}
 .room-card:has(>.room-config-columns)>.room-config-save{border-radius:11px}
+
+/* Preview heading anchored at the upper-left of the preview zone */
+.room-config-columns .room-preview-zone>.room-preset-area .room-preset-head{display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;width:100%;margin:0 0 8px;}
+.room-config-columns .room-preview-zone>.room-preset-area .room-preset-head>span{display:block;text-align:left;margin:0}
