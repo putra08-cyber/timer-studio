@@ -846,3 +846,36 @@ body{min-height:100vh;min-height:100dvh}
  :fullscreen .undo-control,:fullscreen .lock-control{min-height:clamp(28px,4.2vh,40px)!important;padding:clamp(4px,.6vh,7px)!important}
  :fullscreen .notice{min-height:0!important;max-height:none!important;padding:clamp(5px,.7vh,8px)!important}
 }
+
+/* Stabilize the laptop fullscreen composition after viewport locking.
+   Keep the timer orbit genuinely circular and distribute the two cards within the viewport. */
+@media (min-width:601px) and (orientation:landscape){
+ :fullscreen .panel{
+  box-sizing:border-box!important;
+  min-height:0!important;
+  align-items:stretch!important;
+ }
+ :fullscreen .timer-card,:fullscreen .control-card{
+  box-sizing:border-box!important;
+  min-height:0!important;
+  height:100%!important;
+ }
+ :fullscreen .timer-card{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  align-items:stretch!important;
+  gap:clamp(5px,1vh,12px)!important;
+ }
+ :fullscreen .timer-orbit{
+  flex:0 0 auto!important;
+  width:min(100%,32vw,58vh)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:center!important;
+  margin:clamp(4px,1vh,12px) auto!important;
+ }
+ :fullscreen .clock{flex:0 0 auto!important;line-height:1.02!important}
+}
