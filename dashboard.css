@@ -216,3 +216,26 @@ img,svg,video,canvas{max-width:100%}
   .room-actions .icon-action{flex-basis:32px;width:32px;height:32px;min-width:32px;min-height:32px}
   .room-actions .icon-action img{width:20px;height:20px}
 }
+
+
+/* Explicit card zones introduced in dashboard.js: settings left, preview right in Landscape; stacked in Portrait */
+@media (orientation:landscape) and (max-width:1200px){
+ .room-card{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto auto minmax(0,1fr);align-items:stretch}
+ .room-top{grid-column:1/-1;grid-row:1}
+ .room-name{grid-column:1/-1;grid-row:2}
+ .room-settings-zone{grid-column:1;grid-row:3;min-width:0;display:flex;flex-direction:column;gap:8px}
+ .room-settings-zone>.room-basic-settings,.room-settings-zone>.room-warning-settings,.room-settings-zone>.room-start-countdown-settings{margin:0;min-width:0}
+ .room-settings-zone>.room-actions{margin:0;justify-content:flex-start}
+ .room-preview-zone{grid-column:2;grid-row:3;min-width:0;display:flex;align-self:stretch}
+ .room-preview-zone>.room-preset-area{width:100%;margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+ .room-preview-zone .room-preset-preview{flex:1;min-height:100px}
+}
+@media (orientation:portrait){
+ .room-card{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ .room-top,.room-name{width:100%;grid-column:auto;grid-row:auto}
+ .room-settings-zone{width:100%;display:flex;flex-direction:column;gap:9px;min-width:0}
+ .room-settings-zone>.room-basic-settings,.room-settings-zone>.room-warning-settings,.room-settings-zone>.room-start-countdown-settings{margin:0;min-width:0}
+ .room-settings-zone>.room-actions{margin:0;justify-content:flex-start}
+ .room-preview-zone{width:100%;display:flex;min-width:0}
+ .room-preview-zone>.room-preset-area{width:100%;margin:0;min-width:0}
+}
