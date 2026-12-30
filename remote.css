@@ -728,3 +728,22 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .control-card .control-actions{gap:7px!important}
  .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:34px!important;padding:5px!important}
 }
+
+
+/* LANDSCAPE-FIRST FIX: distinctly larger controls for landscape tablet/phone viewport. */
+@media (orientation:landscape) and (min-height:561px){
+ .remote-shell .timer-card .primary-controls{gap:16px!important}
+ .remote-shell .timer-card .primary-controls button{min-height:clamp(68px,10dvh,78px)!important;padding:14px 12px!important}
+ .remote-shell .control-card .adjust-grid{gap:15px!important}
+ .remote-shell .control-card .adjust-grid button{min-height:clamp(62px,9dvh,72px)!important;padding:12px 10px!important}
+ .remote-shell .control-card .control-actions{gap:15px!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(58px,8dvh,66px)!important;padding:12px 10px!important}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .remote-shell .timer-card .primary-controls{gap:10px!important}
+ .remote-shell .timer-card .primary-controls button{min-height:clamp(46px,8dvh,54px)!important;padding:8px!important}
+ .remote-shell .control-card .adjust-grid{gap:9px!important}
+ .remote-shell .control-card .adjust-grid button{min-height:clamp(40px,7dvh,48px)!important;padding:7px!important}
+ .remote-shell .control-card .control-actions{gap:9px!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(36px,6dvh,44px)!important;padding:7px!important}
+}
