@@ -46,7 +46,13 @@ const syncDesktopPageSkin=()=>{
 };
 const relocateConnection=()=>{
  syncDesktopPageSkin();
- const moveToRight=Boolean(document.fullscreenElement)||document.documentElement.classList.contains("desktop-page");
+ /* Phone landscape fullscreen keeps the connection status in the timer card.
+    This avoids the narrow control column wrapping sync copy into a vertical strip.
+    Desktop/laptop profiles retain the established right-panel placement. */
+ const phoneLandscapeFullscreen=Boolean(document.fullscreenElement)&&
+  window.matchMedia("(max-width:900px) and (max-height:600px) and (orientation:landscape) and (pointer:coarse)").matches;
+ const moveToRight=!phoneLandscapeFullscreen&&
+  (Boolean(document.fullscreenElement)||document.documentElement.classList.contains("desktop-page"));
  if(moveToRight&&connectionCard&&controlCard&&controlActions){
   controlCard.insertBefore(connectionCard,controlNotice||null);
  }else if(connectionCard&&timerCard&&primaryControls&&connectionCard.parentElement!==timerCard){
