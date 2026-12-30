@@ -309,8 +309,8 @@ img,svg,video,canvas{max-width:100%}
 /* Logo URL field: align entered/pasted link text to the left */
 .room-config-columns .room-logo-field input{text-align:left}
 
-/* Countdown row typography/controls match notification row scale */
+/* Countdown row: match notification row typography and number field scale */
 .room-config-columns .room-start-countdown-settings label{font-size:11px}
 .room-config-columns .room-start-countdown-settings label>span{font-size:11px}
 .room-config-columns .room-start-countdown-settings input[type=number]{width:64px;min-width:64px;padding:7px 8px;font-size:11px}
-.room-config-columns .room-start-countdown-settings small{font-size:11px}
+.room-config-columns .room-start-countdown-settings small{font-size:8px}
