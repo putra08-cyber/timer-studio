@@ -290,3 +290,16 @@ img,svg,video,canvas{max-width:100%}
  .room-config-columns .room-preset-preview{min-height:95px}
  .room-config-save{padding:9px;font-size:10px}
 }
+
+
+/* FIX: keep the shared Save Changes action below both editor zones */
+@media (orientation:landscape){
+ .room-card:has(>.room-config-columns){grid-template-rows:auto auto auto auto;}
+ .room-card>.room-config-columns{grid-column:1/-1;grid-row:3;}
+ .room-card>.room-config-save{grid-column:1/-1;grid-row:4;align-self:stretch;width:100%;margin:0;}
+}
+@media (orientation:portrait){
+ .room-card:has(>.room-config-columns){display:flex;flex-direction:column;}
+ .room-card>.room-config-columns{order:3;width:100%;}
+ .room-card>.room-config-save{order:4;width:100%;margin:0;}
+}
