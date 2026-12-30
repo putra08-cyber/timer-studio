@@ -22,21 +22,48 @@ if(previewMode){
 
 const themeKey="timerstudio.display.theme."+id;
 function applyTheme(t){const stage=document.querySelector(".stage");if(!stage)return;stage.dataset.theme=t.theme||"midnight";stage.dataset.size=t.size||"normal";stage.dataset.progress=t.progress===false?"off":"on";$("themeSelect").value=stage.dataset.theme;$("sizeSelect").value=stage.dataset.size;$("progressToggle").checked=stage.dataset.progress!=="off"}
-let warned=new Set(),audioCtx=null,activeNotificationOscillators=new Set(),activeNotificationAudios=new Set(),notificationAudioQueue=[],notificationAudioPlaying=false,notificationAudioGeneration=0,notificationAudioBuffers=new Map();
+let warned=new Set(),audioCtx=null,activeNotificationOscillators=new Set(),activeNotificationAudios=new Set(),notificationAudioGeneration=0,notificationAudioBuffers=new Map(),notificationAudioBufferPromises=new Map();
 function stopNotificationAudio(){
  notificationAudioGeneration++;
  for(const source of activeNotificationOscillators){try{source.stop()}catch(e){}}
  activeNotificationOscillators.clear();
  for(const audio of activeNotificationAudios){try{audio.pause();audio.currentTime=0;clearTimeout(audio._notifLimit)}catch(e){}}
  activeNotificationAudios.clear();
- notificationAudioQueue=[];
- notificationAudioPlaying=false;
 }
-let htmlAudioUnlocked=false,unlockAudioElement=null;
+let htmlAudioUnlocked=false,unlockAudioElement=null,notificationAudioPreloadStarted=false;
+function getNotificationAudioContext(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return null;
+ audioCtx=audioCtx||new AudioContextClass();
+ return audioCtx;
+}
+async function getNotificationBuffer(path){
+ if(notificationAudioBuffers.has(path))return notificationAudioBuffers.get(path);
+ if(notificationAudioBufferPromises.has(path))return notificationAudioBufferPromises.get(path);
+ const ctx=getNotificationAudioContext();
+ if(!ctx)throw new Error("AudioContext tidak didukung browser.");
+ const promise=(async()=>{
+  const response=await fetch(path,{cache:"force-cache"});
+  if(!response.ok)throw new Error("HTTP "+response.status+" saat memuat "+path);
+  const buffer=await response.arrayBuffer();
+  const decoded=await ctx.decodeAudioData(buffer);
+  notificationAudioBuffers.set(path,decoded);
+  return decoded;
+ })();
+ notificationAudioBufferPromises.set(path,promise);
+ try{return await promise}finally{notificationAudioBufferPromises.delete(path)}
+}
+function preloadNotificationSounds(){
+ if(notificationAudioPreloadStarted)return;
+ notificationAudioPreloadStarted=true;
+ const paths=Array.from({length:9},(_,i)=>"/assets/notif/pendek"+(i+1)+".wav").concat(Array.from({length:6},(_,i)=>"/assets/notif/panjang"+(i+1)+".wav"));
+ Promise.all(paths.map(path=>getNotificationBuffer(path).catch(e=>console.warn("Preload suara notifikasi gagal:",path,e)))).then(()=>console.info("Preload suara notifikasi selesai"));
+}
 function unlockNotificationAudio(){
  try{
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(AudioContextClass){audioCtx=audioCtx||new AudioContextClass();if(audioCtx.state==="suspended")audioCtx.resume().catch(e=>console.warn("AudioContext resume blocked",e));}
+  const ctx=getNotificationAudioContext();
+  if(ctx&&ctx.state==="suspended")ctx.resume().catch(e=>console.warn("AudioContext resume blocked",e));
+  if(ctx)preloadNotificationSounds();
  }catch(e){console.warn("Notification audio unlock unavailable",e)}
  if(htmlAudioUnlocked)return;
  try{
@@ -49,51 +76,36 @@ function unlockNotificationAudio(){
 document.addEventListener("pointerdown",unlockNotificationAudio,{passive:true});
 document.addEventListener("keydown",unlockNotificationAudio);
 document.addEventListener("touchstart",unlockNotificationAudio,{passive:true});
-async function getNotificationBuffer(path){
- if(notificationAudioBuffers.has(path))return notificationAudioBuffers.get(path);
- if(!audioCtx)throw new Error("AudioContext belum dibuat; klik Display sekali untuk mengaktifkan audio.");
- const response=await fetch(path,{cache:"force-cache"});
- if(!response.ok)throw new Error("HTTP "+response.status+" saat memuat "+path);
- const buffer=await response.arrayBuffer();
- const decoded=await audioCtx.decodeAudioData(buffer);
- notificationAudioBuffers.set(path,decoded);
- return decoded;
-}
-async function playNotificationQueue(){
- if(notificationAudioPlaying)return;
- notificationAudioPlaying=true;
- const generation=notificationAudioGeneration;
- try{
-  while(notificationAudioQueue.length&&generation===notificationAudioGeneration){
-   const path=notificationAudioQueue.shift();
-   try{
-    if(!audioCtx)throw new Error("AudioContext tidak tersedia.");
-    if(audioCtx.state==="suspended")await audioCtx.resume();
-    const buffer=await getNotificationBuffer(path);
-    if(generation!==notificationAudioGeneration)break;
-    if(audioCtx.state==="suspended")await audioCtx.resume();
-    const source=audioCtx.createBufferSource();source.buffer=buffer;
-    const gain=audioCtx.createGain();gain.gain.value=1;
-    source.connect(gain);gain.connect(audioCtx.destination);
-    activeNotificationOscillators.add(source);
-    await new Promise(resolve=>{
-     let settled=false;const finish=()=>{if(settled)return;settled=true;clearTimeout(source._notifLimit);activeNotificationOscillators.delete(source);resolve()};
-     source.onended=finish;
-     source._notifLimit=setTimeout(()=>{try{source.stop()}catch(e){}finish()},7000);
-     try{source.start(0)}catch(e){finish();throw e}
-    });
-   }catch(e){console.error("Gagal memutar audio notifikasi via Web Audio:",path,e);
-    // Fallback HTMLAudio untuk browser yang tidak mendukung decodeAudioData.
-    try{await new Promise(resolve=>{const audio=new Audio(path);audio.volume=1;activeNotificationAudios.add(audio);const finish=()=>{activeNotificationAudios.delete(audio);resolve()};audio.onended=finish;audio.onerror=()=>{console.error("File suara gagal dimuat:",path);finish()};audio._notifLimit=setTimeout(()=>{audio.pause();finish()},7000);const p=audio.play();if(p?.catch)p.catch(err=>{console.error("HTMLAudio playback blocked:",err);finish()})})}catch(err){console.error("Fallback audio gagal:",err)}
-   }
-  }
- }finally{if(generation===notificationAudioGeneration)notificationAudioPlaying=false}
-}
-function playCustomWarningSound(value){
+async function playCustomWarningSound(value){
  if(value==="none"||!value)return;
  const file=/^(pendek[1-9]|panjang[1-6])$/.test(value)?value:null,kind=value==="long"?"long":"short",count=kind==="long"?6:9,index=Math.floor(Math.random()*count)+1,path="/assets/notif/"+(file||((kind==="long"?"panjang":"pendek")+index))+".wav";
- notificationAudioQueue.push(path);
- playNotificationQueue();
+ const generation=notificationAudioGeneration;
+ try{
+  const ctx=getNotificationAudioContext();
+  if(!ctx)throw new Error("AudioContext tidak tersedia.");
+  if(ctx.state==="suspended")await ctx.resume();
+  const buffer=await getNotificationBuffer(path);
+  if(generation!==notificationAudioGeneration)return;
+  if(ctx.state==="suspended")await ctx.resume();
+  if(generation!==notificationAudioGeneration)return;
+  const source=ctx.createBufferSource();source.buffer=buffer;
+  const gain=ctx.createGain();gain.gain.value=1;
+  source.connect(gain);gain.connect(ctx.destination);
+  activeNotificationOscillators.add(source);
+  source.onended=()=>{clearTimeout(source._notifLimit);activeNotificationOscillators.delete(source)};
+  source._notifLimit=setTimeout(()=>{try{source.stop()}catch(e){}activeNotificationOscillators.delete(source)},7000);
+  source.start(ctx.currentTime);
+ }catch(e){
+  console.error("Gagal memutar audio notifikasi via Web Audio:",path,e);
+  if(generation!==notificationAudioGeneration)return;
+  try{
+   const audio=new Audio(path);audio.volume=1;audio.preload="auto";activeNotificationAudios.add(audio);
+   const finish=()=>{clearTimeout(audio._notifLimit);activeNotificationAudios.delete(audio)};
+   audio.onended=finish;audio.onerror=()=>{console.error("File suara gagal dimuat:",path);finish()};
+   audio._notifLimit=setTimeout(()=>{audio.pause();finish()},7000);
+   const p=audio.play();if(p?.catch)p.catch(err=>{console.error("HTMLAudio playback blocked:",err);finish()});
+  }catch(err){console.error("Fallback audio gagal:",err)}
+ }
 }
 function checkWarnings(left){
  if(!room||room.status!=="running"){
