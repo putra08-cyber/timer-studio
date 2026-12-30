@@ -133,3 +133,25 @@ img,svg,video,canvas{max-width:100%}
   .activity-row strong,.activity-row p,.activity-row time{font-size:9px}
   footer{padding:14px 0;margin-top:15px;font-size:9px}
 }
+
+/* Landscape tablet: keep activity/duration and notification/sound controls on one line */
+@media (orientation:landscape) and (max-width:1200px){
+ .room-basic-settings{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(130px,.75fr);align-items:center;gap:8px 12px}
+ .room-basic-settings>label{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-width:0;margin:0}
+ .room-basic-settings>label>span{font-size:9px;white-space:nowrap}
+ .room-basic-settings select{width:100%;min-width:0;padding:6px 7px;font-size:9px}
+ .room-basic-settings>label>div{display:flex;align-items:center;gap:5px;min-width:0}
+ .room-basic-settings input[type=number]{width:54px;padding:6px 7px;font-size:9px}
+ .room-basic-settings small{font-size:9px;white-space:nowrap}
+ .room-warning-heading{display:flex;align-items:baseline;gap:5px;font-size:10px;font-weight:700;white-space:nowrap;margin-bottom:7px}
+ .room-warning-heading small{font-size:8px;font-weight:400}
+ .room-warning-row{grid-template-columns:18px 42px minmax(135px,1fr) minmax(115px,.8fr);gap:6px;align-items:center;margin:5px 0}
+ .room-warning-toggle{display:grid;place-items:center}
+ .room-warning-name{font-size:9px;white-space:nowrap}
+ .room-warning-seconds,.room-warning-sound{display:flex!important;align-items:center;gap:5px;min-width:0}
+ .room-warning-seconds>span,.room-warning-sound>span{font-size:8px;white-space:nowrap}
+ .room-warning-seconds .warning-stepper{flex:0 0 auto}
+ .room-warning-settings input[type=number]{width:48px;padding:5px 6px;font-size:9px}
+ .room-warning-seconds em{font-size:8px;white-space:nowrap}
+ .room-warning-sound select{width:100%;min-width:0;max-width:none!important;padding:5px 6px;font-size:9px}
+}
