@@ -533,3 +533,36 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .control-card .adjust-grid{gap:clamp(5px,.8vw,8px)}
  .control-card .adjust-grid button{min-height:clamp(24px,4.6dvh,34px)}
 }
+
+
+/* LANDSCAPE TOUCH COMFORT — enlarge the dial and touch controls while preserving the two-column fit and sync footer. */
+@media (orientation:landscape) and (max-height:800px){
+ .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,1.2vw,14px)}
+ .timer-card{gap:clamp(6px,1.1dvh,10px);padding:clamp(8px,1.2vw,14px)}
+ .timer-card .timer-orbit{width:min(100%,min(52dvh,38vw,330px));margin-block:auto;gap:clamp(3px,.7dvh,7px)}
+ .timer-card .clock{font-size:clamp(30px,7.5dvh,64px)}
+ .timer-card .primary-controls{gap:clamp(8px,1vw,12px)}
+ .timer-card .primary-controls button{min-height:clamp(38px,7dvh,50px);padding:clamp(6px,.8vw,10px);font-size:clamp(11px,1.8dvh,15px);border-radius:13px}
+ .control-card{gap:clamp(7px,1.2dvh,11px);padding:clamp(8px,1.2vw,14px)}
+ .control-card .adjust-heading{gap:clamp(8px,1vw,12px)}
+ .control-card .adjust-heading-icon{width:clamp(32px,5.5dvh,44px);font-size:clamp(16px,2.6dvh,22px)}
+ .control-card .adjust-title{font-size:clamp(16px,2.8dvh,23px)}
+ .control-card .control-intro{padding:clamp(7px,1dvh,10px);gap:4px 9px}
+ .control-card .control-intro strong{font-size:clamp(9px,1.6dvh,12px)}
+ .control-card .control-intro-copy{font-size:clamp(8px,1.35dvh,10px)}
+ .control-card .adjust-grid{gap:clamp(7px,.9vw,10px)}
+ .control-card .adjust-grid button{min-height:clamp(34px,6dvh,44px);padding:clamp(5px,.7vw,8px);font-size:clamp(9px,1.6dvh,12px);border-radius:10px}
+ .control-card .control-actions{gap:clamp(7px,.9vw,10px)}
+ .control-card .undo-control,.control-card .lock-control{min-height:clamp(32px,5.5dvh,42px);padding:clamp(5px,.7vw,8px);font-size:clamp(8px,1.4dvh,11px);border-radius:10px}
+ .control-card .connection-card{margin-top:auto;gap:clamp(6px,.8vw,9px);padding:clamp(6px,.8dvh,9px)}
+ .control-card .wifi-icon{width:clamp(26px,4.5dvh,36px);font-size:14px}
+ .control-card .connection-copy strong{font-size:clamp(8px,1.45dvh,11px)}
+ .control-card .connection-copy span,.control-card .connection-copy small,.control-card .connection-badge{font-size:clamp(6px,1.15dvh,9px)}
+ .control-card .connection-badge{padding:clamp(3px,.5dvh,5px) clamp(5px,.6vw,8px)}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .timer-card .timer-orbit{width:min(100%,min(48dvh,34vw,290px))}
+ .timer-card .primary-controls button{min-height:clamp(34px,6dvh,42px)}
+ .control-card .adjust-grid button{min-height:clamp(30px,5.2dvh,36px)}
+ .control-card .undo-control,.control-card .lock-control{min-height:clamp(28px,4.8dvh,34px)}
+}
