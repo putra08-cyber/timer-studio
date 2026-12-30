@@ -1229,8 +1229,6 @@ body{min-height:100vh;min-height:100dvh}
 .remote-mode-picker{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;color:#9bbbd4;font:800 9px var(--sans);white-space:nowrap}
 .remote-mode-picker select{width:clamp(112px,14vw,168px);min-width:0;max-width:100%;padding:8px 7px;border:1px solid #168fc488;border-radius:9px;background:linear-gradient(135deg,#0c3551,#10243b);color:#effaff;font:800 10px var(--sans);outline:none}
 .remote-mode-picker select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-@media(max-width:600px){.remote-mode-picker>span{display:none}.remote-mode-picker select{width:clamp(100px,31vw,138px);padding:7px 5px;font-size:9px}header{gap:5px}header .brand-lockup{min-width:0}}
-
 /* Portrait profile: stacked content regardless of the physical viewport orientation. */
 html.remote-mode-portrait body{overflow:auto!important}
 html.remote-mode-portrait .remote-shell{width:min(calc(100% - 24px),760px)!important;min-height:100dvh!important;height:auto!important;max-height:none!important;margin-inline:auto!important;display:flex!important;flex-direction:column!important}
@@ -1258,20 +1256,3 @@ html.remote-mode-landscape .adjust-grid{grid-template-columns:repeat(2,minmax(0,
 html.remote-mode-landscape .adjust-grid button,html.remote-mode-landscape .primary-controls button,html.remote-mode-landscape .control-actions button,html.remote-mode-landscape .undo-control,html.remote-mode-landscape .lock-control{min-width:0!important;min-height:clamp(28px,5.2dvh,50px)!important;padding:clamp(4px,.8dvh,9px)!important;font-size:clamp(8px,1vw,12px)!important;overflow-wrap:anywhere!important}
 html.remote-mode-landscape .primary-controls{gap:clamp(5px,.8vw,12px)!important}
 html.remote-mode-landscape .notice{font-size:clamp(8px,.8vw,11px)!important;line-height:1.45!important}
-@media(max-width:600px){
- html.remote-mode-landscape .remote-shell{width:100%!important}
- html.remote-mode-landscape header{padding-inline:6px!important}
- html.remote-mode-landscape header>a{font-size:0!important}
- html.remote-mode-landscape header>a:before{content:"‹ Dashboard";font-size:9px!important}
- html.remote-mode-landscape .brand-divider,html.remote-mode-landscape .live{display:none!important}
- html.remote-mode-landscape .panel{gap:5px!important;padding:5px!important}
- html.remote-mode-landscape .timer-card,html.remote-mode-landscape .control-card{border-radius:10px!important;padding:5px!important}
- html.remote-mode-landscape .timer-card .timer-orbit{width:min(100%,30dvh,42vw)!important}
- html.remote-mode-landscape .timer-card .clock{font-size:clamp(18px, min(12vw, 20cqi), 54px)!important}
- html.remote-mode-landscape .hint,html.remote-mode-landscape .notice{display:none!important}
- html.remote-mode-landscape .eyebrow{font-size:7px!important}
- html.remote-mode-landscape #roomName{font-size:clamp(10px,2.3vw,15px)!important;margin:2px 0!important}
- html.remote-mode-landscape .connection-card{grid-template-columns:auto minmax(0,1fr)!important}
- html.remote-mode-landscape .connection-badge{display:none!important}
- html.remote-mode-landscape footer{display:none!important}
-}
