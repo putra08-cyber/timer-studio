@@ -476,3 +476,17 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .room-basic-settings input[type="number"]{padding-left:5px!important;padding-right:5px!important}
 .room-warning-row .room-warning-seconds .warning-stepper input[type="number"]{padding:2px 5px!important;text-align:center!important}
 .room-start-countdown-seconds input[type="number"]{padding-left:2px!important;padding-right:2px!important}
+
+/* Dashboard action buttons: legible adaptive type and clear action glyphs */
+.primary,.secondary,.room-actions button,.filter-btn,.upgrade-card button,
+.display-pair-create button,.display-pair-create #copyDisplayPairCode,
+.qr-copy,.text-btn{
+ font-size:clamp(10px,.72vw + 8px,13px)!important;
+ font-weight:750;
+}
+#createRoom::before,#createActivity::before{content:"＋";font-size:1.2em}
+#cancelCreate::before,#cancelActivity::before{content:"×";font-size:1.15em}
+#createDisplayPairCode::before{content:"▣";font-size:1.05em}
+#copyDisplayPairCode::before{content:"⧉";font-size:1.05em}
+.room-actions .display-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.room-actions .control-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
