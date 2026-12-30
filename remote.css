@@ -965,3 +965,36 @@ body{min-height:100vh;min-height:100dvh}
  letter-spacing:clamp(-3px,-.55cqi,-.5px)!important;
  line-height:1!important;
 }
+
+
+/* Half-screen laptop: portrait-fullscreen inspired single-column presentation.
+   Scope to the laptop desktop-page profile in a split/narrow desktop window only. */
+@media (min-width:901px) and (max-width:1200px) and (min-height:600px) and (orientation:landscape) and (pointer:fine){
+ html.desktop-page body{overflow:auto}
+ html.desktop-page .remote-shell{width:min(calc(100% - 28px),760px);height:auto;min-height:100dvh;max-height:none}
+ html.desktop-page header{height:clamp(48px,7dvh,64px);grid-template-columns:1fr auto 1fr;gap:8px}
+ html.desktop-page .brand-lockup{font-size:clamp(15px,2vw,22px);gap:6px}
+ html.desktop-page .brand-divider{display:none}
+ html.desktop-page .brand-lockup .live{padding:5px 8px;font-size:9px}
+ html.desktop-page #fullscreen{padding:7px 10px;font-size:10px}
+ html.desktop-page .panel{display:flex;flex-direction:column;gap:clamp(12px,2dvh,20px);margin:clamp(8px,1.5dvh,14px) 0;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+ html.desktop-page .timer-card,html.desktop-page .control-card{width:100%;min-width:0;min-height:0;border:1px solid #00bfe0;border-radius:clamp(16px,2vw,24px);background:linear-gradient(145deg,#062b49f5,#03182cf5 62%,#06243bf5);box-shadow:0 0 20px #00d9e51a,inset 0 1px #ffffff12;overflow:hidden}
+ html.desktop-page .timer-card{display:flex;flex-direction:column;align-items:stretch;gap:clamp(5px,1dvh,10px);padding:clamp(18px,2.4vw,28px);}
+ html.desktop-page .eyebrow{font-size:clamp(9px,1vw,11px);letter-spacing:1.5px}
+ html.desktop-page #roomName{font-size:clamp(24px,3vw,34px);margin:5px 0;line-height:1.12}
+ html.desktop-page .hint{font-size:clamp(10px,1.15vw,13px);line-height:1.5}
+ html.desktop-page .timer-orbit{flex:0 0 auto;width:min(100%,clamp(230px,38dvh,340px));height:auto;aspect-ratio:1/1;max-height:none;margin:clamp(8px,1.5dvh,14px) auto}
+ html.desktop-page .primary-controls{width:100%;gap:10px}
+ html.desktop-page .primary-controls button{min-height:clamp(42px,6dvh,54px);font-size:clamp(12px,1.2vw,15px);border-radius:12px}
+ html.desktop-page .connection-card{margin-top:clamp(8px,1.5dvh,14px)}
+ html.desktop-page .control-card{display:flex;flex-direction:column;gap:clamp(10px,1.5dvh,16px);padding:clamp(16px,2.2vw,26px)}
+ html.desktop-page .adjust-heading .adjust-title{font-size:clamp(18px,2vw,24px);letter-spacing:-.5px}
+ html.desktop-page .control-intro{padding:clamp(10px,1.4dvh,14px)}
+ html.desktop-page .adjust-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:8px}
+ html.desktop-page .adjust-grid button{min-height:clamp(42px,5.5dvh,54px);font-size:clamp(11px,1.1vw,13px);border-radius:10px}
+ html.desktop-page .adjust-grid button:nth-child(5){grid-column:1/-1;width:100%;justify-self:stretch;min-height:clamp(44px,5.8dvh,58px)}
+ html.desktop-page .control-actions{gap:8px}
+ html.desktop-page .undo-control,html.desktop-page .lock-control{min-height:clamp(38px,5dvh,48px);max-height:none;font-size:clamp(10px,1vw,12px);border-radius:10px}
+ html.desktop-page .notice{min-height:44px;max-height:none;font-size:9px;padding:10px 12px}
+ html.desktop-page footer{padding:8px;font-size:8px}
+}
