@@ -155,3 +155,64 @@ img,svg,video,canvas{max-width:100%}
  .room-warning-seconds em{font-size:8px;white-space:nowrap}
  .room-warning-sound select{width:100%;min-width:0;max-width:none!important;padding:5px 6px;font-size:9px}
 }
+
+
+/* Stage 2 refinement — each timer card splits into settings and visual preview zones on Landscape */
+@media (orientation:landscape) and (max-width:1200px){
+  .room-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto auto auto auto auto auto;column-gap:12px;row-gap:8px;align-items:start;padding:12px}
+  .room-top{grid-column:1 / -1;grid-row:1}
+  .room-name{grid-column:1;grid-row:2;margin:2px 0 0;font-size:14px}
+  .room-basic-settings{grid-column:1;grid-row:3;margin:0;padding:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,.55fr);gap:8px;align-items:center}
+  .room-basic-settings label{display:flex;align-items:center;gap:6px;min-width:0;font-size:10px}
+  .room-basic-settings label>span{white-space:nowrap}
+  .room-basic-settings select{width:100%;padding:6px 7px;font-size:10px}
+  .room-basic-settings label>div{display:flex;align-items:center;gap:4px;min-width:0}
+  .room-basic-settings input{width:54px;padding:6px;font-size:10px}
+  .room-basic-settings small{font-size:9px}
+  .room-warning-settings{grid-column:1;grid-row:4;margin:0;padding:9px}
+  .room-warning-heading{font-size:10px;font-weight:700;margin-bottom:5px}
+  .room-warning-heading small{font-size:8px}
+  .room-warning-row{grid-template-columns:16px 38px minmax(0,1fr) minmax(0,1fr);gap:5px;margin:5px 0}
+  .room-warning-name{font-size:9px;white-space:nowrap}
+  .room-warning-seconds,.room-warning-sound{display:flex;align-items:center;gap:4px;min-width:0;font-size:8px!important}
+  .room-warning-seconds>span,.room-warning-sound>span{white-space:nowrap}
+  .room-warning-stepper{min-width:0}
+  .room-warning-settings input[type=number]{width:42px;min-width:0;padding:5px;font-size:9px}
+  .room-warning-settings select{width:100%;min-width:0;max-width:none;padding:5px;font-size:9px}
+  .room-warning-row em{font-size:8px}
+  .room-start-countdown-settings{grid-column:1;grid-row:5;margin:0;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .room-start-countdown-settings label{font-size:9px;gap:5px}
+  .room-start-countdown-settings input[type=number]{width:42px;padding:5px;font-size:9px}
+  .room-actions{grid-column:1;grid-row:6;margin:0;justify-content:flex-start;gap:6px}
+  .room-actions .icon-action{flex:0 0 36px;width:36px;height:36px;min-width:36px;min-height:36px;padding:5px;border-radius:9px}
+  .room-actions .icon-action img{width:23px;height:23px}
+  .room-preset-area{grid-column:2;grid-row:2 / 7;margin:0;padding:10px;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:7px}
+  .room-preset-head{align-items:flex-start;flex-direction:column;gap:2px}
+  .room-preset-head span{font-size:10px;font-weight:700}
+  .room-preset-head small{font-size:8px}
+  .room-preset-strip{gap:5px;padding:4px 0}
+  .room-preset-thumb{flex:0 0 54px;min-height:35px;font-size:9px}
+  .room-preset-preview{min-height:110px;margin:0;flex:1}
+  .room-preview-logo{max-width:28%;max-height:35px;object-fit:contain}
+  .room-preset-preview .preview-caption,.room-preset-preview .preview-title{font-size:7px}
+  .room-preset-preview .preview-clock{font-size:clamp(18px,2.4vw,30px)}
+  .room-logo-field{display:grid;gap:4px;font-size:9px}
+  .room-logo-field input{width:100%;padding:6px 7px;font-size:9px}
+  .room-preset-save{align-self:flex-start;padding:6px 10px;font-size:9px}
+}
+@media (orientation:landscape) and (max-width:760px){
+  .room-card{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);column-gap:8px;padding:9px}
+  .room-basic-settings{grid-template-columns:minmax(0,1fr) minmax(66px,.5fr);gap:5px;padding:7px}
+  .room-basic-settings label{gap:4px;font-size:9px}
+  .room-basic-settings label>span{white-space:normal}
+  .room-warning-settings{padding:7px}
+  .room-warning-row{grid-template-columns:14px 32px minmax(0,1fr);gap:4px}
+  .room-warning-sound{grid-column:3;grid-row:2}
+  .room-warning-seconds{grid-column:3;grid-row:1}
+  .room-warning-name{grid-column:2;grid-row:1 / span 2;white-space:normal}
+  .room-start-countdown-settings{flex-wrap:wrap}
+  .room-preset-area{padding:7px}
+  .room-preset-preview{min-height:90px}
+  .room-actions .icon-action{flex-basis:32px;width:32px;height:32px;min-width:32px;min-height:32px}
+  .room-actions .icon-action img{width:20px;height:20px}
+}
