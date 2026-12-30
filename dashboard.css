@@ -65,3 +65,71 @@ img,svg,video,canvas{max-width:100%}
  .room-actions .icon-action{flex-basis:46px;width:46px;height:46px;min-width:46px;min-height:46px}
  .room-actions .icon-action img{width:28px;height:28px}
 }
+
+
+/* Stage 2 — tablet/phone Landscape compact layout */
+@media (orientation:landscape) and (max-width:1200px){
+  .shell{grid-template-columns:clamp(150px,19vw,205px) minmax(0,1fr)}
+  .sidebar{height:100dvh;min-height:0;padding:14px 10px;gap:12px}
+  .brand{font-size:19px;padding-inline:6px}
+  .mark{height:19px;margin-right:6px}
+  .workspace{padding:8px;gap:7px}
+  .workspace-icon{width:29px;height:29px}
+  .sidebar nav{gap:3px}
+  .sidebar nav a{padding:8px 9px;gap:7px;font-size:11px}
+  .sidebar nav a span{width:15px;font-size:13px}
+  .nav-caption{font-size:9px;letter-spacing:1.1px;padding-inline:7px}
+  .sidebar-bottom{gap:9px}
+  .upgrade-card{padding:10px}
+  .main{padding:0 clamp(12px,2vw,22px)}
+  .topbar{height:52px}
+  .crumb,.connection{font-size:10px}
+  .top-actions{gap:9px}
+  .welcome{padding:17px 0 14px;gap:12px}
+  .welcome h1{font-size:clamp(20px,2.2vw,27px);margin:5px 0}
+  .welcome p{font-size:10px;max-width:70ch}
+  .create-btn{padding:9px 12px;font-size:10px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stats article{padding:11px 13px;border-radius:12px}
+  .stat-value{font-size:23px;margin:4px 0}
+  .status-value{font-size:18px}
+  .stats small{font-size:9px}
+  .activities-section,.rooms-section,.activity-section{margin-top:17px}
+  .section-head{gap:10px;margin-bottom:10px}
+  .section-head h2{font-size:14px}
+  .section-head p{font-size:9px}
+  .activity-tools,.room-tools{gap:6px}
+  .activity-tools select,.filter-btn,.activity-tools .primary{font-size:9px;padding:7px 9px}
+  .search{padding-inline:7px}
+  .search input{width:clamp(95px,14vw,160px);font-size:9px;padding:7px 0}
+  .activity-chip{font-size:9px;padding:5px 8px}
+  .room-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .room-card{padding:12px;border-radius:13px}
+  .room-name{font-size:13px;margin-top:8px}
+  .room-desc{font-size:9px;margin:3px 0 8px}
+  .room-icon{width:29px;height:29px;font-size:14px}
+  .room-time{padding:7px 0;gap:7px}
+  .room-time strong,.clock{font-size:19px}
+  .room-time span{font-size:9px}
+  .room-meta{margin:7px 0;font-size:8px}
+  .room-actions{justify-content:flex-start;gap:6px;margin-top:7px}
+  .room-actions .icon-action{flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px;padding:5px;border-radius:9px}
+  .room-actions .icon-action img{width:25px;height:25px}
+  .room-actions button:not(.icon-action){flex:0 1 auto;padding:6px 9px;font-size:9px}
+  .room-basic-settings,.room-preset-area,.room-warning-settings,.room-start-countdown-settings,.room-overtime-settings{margin-top:8px;padding:9px;border-radius:10px}
+  .room-preset-head strong,.room-preset-area-head strong,.room-basic-settings strong{font-size:10px}
+  .room-preset-thumb{flex-basis:58px;min-height:39px;font-size:10px}
+  .room-preset-preview{min-height:54px;margin:6px 0}
+  .room-preset-area input{font-size:9px;padding:6px 8px}
+  .room-warning-settings label,.room-start-countdown-settings label,.room-overtime-settings label{font-size:9px;gap:6px}
+  .room-warning-row,.room-warning-item{grid-template-columns:auto minmax(38px,1fr) auto;gap:5px;margin:6px 0}
+  .room-warning-settings input,.room-start-countdown-settings input,.room-overtime-settings input{width:54px;padding:5px 6px;font-size:9px}
+  .room-warning-settings select{max-width:95px;padding:5px 6px;font-size:9px}
+  .warning-stepper button,.room-start-countdown-controls button,.room-overtime-controls button{padding:4px 6px;font-size:9px}
+  .room-warning-settings small,.room-start-countdown-settings small,.room-overtime-settings small{font-size:8px}
+  .display-iframe-viewport{height:150px}
+  .activity-list{border-radius:11px}
+  .activity-row{padding:9px 11px;gap:8px}
+  .activity-row strong,.activity-row p,.activity-row time{font-size:9px}
+  footer{padding:14px 0;margin-top:15px;font-size:9px}
+}
