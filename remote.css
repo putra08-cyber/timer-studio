@@ -477,5 +477,3 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
-/* Remove the owner-account reminder strip visually; keep its DOM node for remote.js feedback handling. */
-.control-card .notice{display:none!important}
