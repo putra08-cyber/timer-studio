@@ -393,3 +393,12 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-warning-sound{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;min-width:0!important;width:100%!important}
 .room-config-columns .room-warning-sound .room-warning-sound-icon{flex:0 0 17px!important;margin:0!important}
 .room-config-columns .room-warning-sound select{flex:1 1 auto!important;min-width:0!important;width:100%!important;margin:0!important}
+
+/* Countdown: label + numeric seconds as one compact group; overtime checkbox + label as one group */
+.room-config-columns .room-start-countdown-settings{display:flex;align-items:center;gap:10px}
+.room-config-columns .room-countdown-control-group{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;white-space:nowrap}
+.room-config-columns .room-overtime-control-group{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}
+.room-config-columns .room-start-countdown-toggle,
+.room-config-columns .room-start-countdown-seconds,
+.room-config-columns .room-overtime-toggle{display:inline-flex;align-items:center;gap:3px;margin:0}
+.room-config-columns .room-start-countdown-seconds input[type=number]{width:54px;min-width:54px}
