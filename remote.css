@@ -1075,11 +1075,11 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 }
 
 
-/* LANDSCAPE TIMER ORBIT — size the circle from its allocated middle zone, not viewport guesses. */
+/* LANDSCAPE TIMER ORBIT — preserve a true 1:1 circle while fitting the middle zone. */
 @media (orientation:landscape){
  .remote-shell .timer-card .timer-orbit{
-  width:100%!important;height:100%!important;
-  max-width:100%!important;max-height:100%!important;
+  width:min(100%,min(42dvh,30vw,300px))!important;
+  height:auto!important;max-width:100%!important;max-height:100%!important;
   aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;
   justify-self:center!important;align-self:center!important;
  }
