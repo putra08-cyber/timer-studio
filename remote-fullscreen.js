@@ -37,14 +37,14 @@ const primaryControls=document.querySelector(".primary-controls");
 const controlCard=document.querySelector(".control-card");
 const controlActions=document.querySelector(".control-actions");
 const controlNotice=document.getElementById("notice");
-const laptopProfile=()=>window.matchMedia("(min-width:601px) and (min-height:600px) and (pointer:fine)").matches;
+const laptopProfile=()=>window.matchMedia("(pointer:fine)").matches;
 const syncDesktopPageSkin=()=>{
- const enabled=laptopProfile()&&!document.fullscreenElement;
+ const enabled=window.matchMedia("(pointer:fine)").matches&&window.innerHeight>window.innerWidth&&!document.fullscreenElement;
  document.documentElement.classList.toggle("desktop-page",enabled);
 };
 const relocateConnection=()=>{
  syncDesktopPageSkin();
- const moveToRight=laptopProfile()&&(Boolean(document.fullscreenElement)||document.documentElement.classList.contains("desktop-page"));
+ const moveToRight=Boolean(document.fullscreenElement)||document.documentElement.classList.contains("desktop-page");
  if(moveToRight&&connectionCard&&controlCard&&controlActions){
   controlCard.insertBefore(connectionCard,controlNotice||null);
  }else if(connectionCard&&timerCard&&primaryControls&&connectionCard.parentElement!==timerCard){
