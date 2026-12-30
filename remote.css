@@ -1182,3 +1182,14 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 @media (orientation:landscape) and (max-height:600px){
  .remote-shell .timer-card .activity-name{font-size:clamp(9px,1.5dvh,12px);padding:clamp(3px,.5dvh,5px) clamp(5px,.65vw,8px);}
 }
+
+
+/* GLOBAL REMOTE ROOM + ACTIVITY IDENTITY — all orientations and viewport sizes. */
+.remote-shell .timer-card .room-data-row{display:flex;align-items:center;justify-self:stretch;align-self:stretch;min-width:0;min-height:0;gap:clamp(6px,1vw,12px);flex-wrap:wrap;}
+.remote-shell .timer-card .room-data-row #roomName{flex:0 1 auto;min-width:0;max-width:100%;justify-self:auto;}
+.remote-shell .timer-card .room-data-row .activity-name{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:100%;padding:clamp(4px,.65dvh,8px) clamp(7px,.9vw,12px);border:1px solid #247d98;border-radius:clamp(8px,1.2dvh,13px);background:#0a2639;color:#80d8ed;font-size:clamp(11px,1.65dvh,16px);font-weight:800;line-height:1.15;overflow-wrap:anywhere;}
+.remote-shell .timer-card .room-data-row .activity-name[hidden]{display:none!important;}
+@media(max-width:800px){
+ .remote-shell .timer-card .room-data-row{gap:clamp(4px,1vw,8px);}
+ .remote-shell .timer-card .room-data-row .activity-name{font-size:clamp(9px,2.5vw,13px);padding:3px 7px;}
+}
