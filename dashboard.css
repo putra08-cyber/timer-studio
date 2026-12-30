@@ -355,3 +355,10 @@ img,svg,video,canvas{max-width:100%}
 /* Eye icon at the top-left corner inside the timer preview card */
 .room-config-columns .room-preset-preview .room-preview-label{position:absolute;top:7px;left:9px;margin:0;display:grid;place-items:center;width:15px;height:15px;color:var(--preview-digit,#fff);opacity:.72}
 .room-config-columns .room-preset-preview .room-preview-label svg{display:block;width:15px;height:15px}
+
+/* Refine notification row spacing, Detik text size and sound icon visibility */
+.room-config-columns .room-warning-row{grid-template-columns:16px 44px minmax(0,1fr) minmax(0,.92fr);column-gap:4px;row-gap:5px;margin:6px 0}
+.room-config-columns .room-warning-name{font-size:9px;line-height:1.25;white-space:nowrap}
+.room-config-columns .room-warning-seconds em{font-size:9px;line-height:1.25;white-space:nowrap}
+.room-config-columns .room-warning-sound-icon{display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;width:17px;height:17px;flex:0 0 17px}
+.room-config-columns .room-warning-sound{gap:4px}
