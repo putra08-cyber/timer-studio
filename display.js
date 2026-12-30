@@ -30,9 +30,13 @@ function stopNotificationAudio(){
  for(const audio of activeNotificationAudios){try{audio.pause();audio.currentTime=0;clearTimeout(audio._notifLimit)}catch(e){}}
  activeNotificationAudios.clear();
 }
-let htmlAudioUnlocked=false,unlockAudioElement=null,notificationAudioPreloadStarted=false;
-const audioUnlockNotice=document.getElementById("audioUnlockNotice");
-function setAudioUnlockedUI(){if(audioUnlockNotice){audioUnlockNotice.hidden=true;document.documentElement.dataset.audioUnlocked="true"}}
+let htmlAudioUnlocked=false,unlockAudioElement=null,notificationAudioPreloadStarted=false,notificationSoundEnabled=false;
+const notificationSoundToggle=document.getElementById("notificationSoundToggle");
+function setAudioUnlockedUI(){if(notificationSoundEnabled&&notificationSoundToggle){notificationSoundToggle.textContent="🔊 Suara ON";notificationSoundToggle.setAttribute("aria-pressed","true");document.documentElement.dataset.audioUnlocked="true"}}
+notificationSoundToggle?.addEventListener("click",()=>{
+ if(notificationSoundEnabled){notificationSoundEnabled=false;stopNotificationAudio();notificationSoundToggle.textContent="🔇 Suara OFF";notificationSoundToggle.setAttribute("aria-pressed","false");document.documentElement.dataset.audioUnlocked="false";return}
+ notificationSoundEnabled=true;notificationSoundToggle.textContent="🔊 Suara ON";notificationSoundToggle.setAttribute("aria-pressed","true");unlockNotificationAudio();
+});
 function getNotificationAudioContext(){
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
  if(!AudioContextClass)return null;
@@ -79,7 +83,7 @@ document.addEventListener("pointerdown",unlockNotificationAudio,{passive:true});
 document.addEventListener("keydown",unlockNotificationAudio);
 document.addEventListener("touchstart",unlockNotificationAudio,{passive:true});
 async function playCustomWarningSound(value){
- if(value==="none"||!value)return;
+ if(!notificationSoundEnabled||value==="none"||!value)return;
  const file=/^(pendek[1-9]|panjang[1-6])$/.test(value)?value:null,kind=value==="long"?"long":"short",count=kind==="long"?6:9,index=Math.floor(Math.random()*count)+1,path="/assets/notif/"+(file||((kind==="long"?"panjang":"pendek")+index))+".wav";
  const generation=notificationAudioGeneration;
  try{
