@@ -504,19 +504,28 @@ img,svg,video,canvas{max-width:100%}
   margin-top:0!important;
 }
 
-/* Keep Activity label+dropdown and Time label+input+unit as two cohesive control groups. */
+/* Force Activity and Time groups onto a single compact row. */
 .room-config-columns .room-basic-settings{
-  grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)!important;
+  display:flex!important;
+  flex-wrap:nowrap!important;
   align-items:center!important;
+  gap:clamp(6px,1.2cqw,12px)!important;
+  min-width:0!important;
 }
 .room-config-columns .room-basic-settings>.room-basic-setting-group{
   display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
   align-items:center!important;
   justify-content:flex-start!important;
-  gap:6px!important;
+  gap:5px!important;
   min-width:0!important;
   margin:0!important;
-  white-space:nowrap;
+  white-space:nowrap!important;
+}
+.room-config-columns .room-basic-settings>.activity-group{
+  flex:1 1 0!important;
+  min-width:0!important;
 }
 .room-config-columns .room-basic-settings>.activity-group>span,
 .room-config-columns .room-basic-settings>.time-group>span{
@@ -524,23 +533,27 @@ img,svg,video,canvas{max-width:100%}
   white-space:nowrap!important;
 }
 .room-config-columns .room-basic-settings>.activity-group select{
-  flex:1 1 auto!important;
-  width:auto!important;
+  flex:1 1 0!important;
+  width:0!important;
   min-width:0!important;
+}
+.room-config-columns .room-basic-settings>.time-group{
+  flex:0 0 auto!important;
 }
 .room-config-columns .room-basic-settings>.time-group .time-value-group{
   display:inline-flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
   align-items:center!important;
-  justify-content:flex-start!important;
   gap:4px!important;
   min-width:0!important;
   width:auto!important;
   flex:0 0 auto!important;
 }
 .room-config-columns .room-basic-settings>.time-group input[type=number]{
-  flex:0 0 54px!important;
-  width:54px!important;
-  min-width:54px!important;
+  flex:0 0 48px!important;
+  width:48px!important;
+  min-width:48px!important;
 }
 .room-config-columns .room-basic-settings>.time-group small{
   flex:0 0 auto!important;
