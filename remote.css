@@ -1029,3 +1029,15 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .control-card .connection-copy small{font-size:clamp(7px,1.05dvh,8px)!important}
  .remote-shell .control-card .connection-badge{font-size:clamp(8px,1.2dvh,9px)!important}
 }
+
+/* LANDSCAPE — fit controls to their allotted zone; prevent action buttons from overlapping. */
+@media (orientation:landscape){
+ .remote-shell .control-card .adjust-grid{min-height:0!important;grid-auto-rows:minmax(0,1fr)!important;gap:clamp(3px,.45vw,5px)!important}
+ .remote-shell .control-card .adjust-grid button{min-height:clamp(30px,5.2dvh,42px)!important;padding:clamp(3px,.5dvh,5px) clamp(4px,.5vw,7px)!important;font-size:clamp(9px,1.35dvh,12px)!important;line-height:1.12!important}
+ .remote-shell .control-card .control-actions{min-height:0!important;gap:clamp(4px,.45vw,6px)!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(30px,5.2dvh,42px)!important;padding:clamp(3px,.5dvh,5px) clamp(4px,.5vw,7px)!important;font-size:clamp(9px,1.35dvh,12px)!important;line-height:1.12!important}
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .control-card .adjust-grid button{min-height:clamp(26px,5dvh,32px)!important;font-size:clamp(8px,1.3dvh,9px)!important}
+ .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(26px,5dvh,32px)!important;font-size:clamp(8px,1.3dvh,9px)!important}
+}
