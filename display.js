@@ -52,9 +52,12 @@ function checkWarnings(left){
  // Satu evaluasi ambang untuk warna preset dan suara notifikasi.
  const active=warnings.filter(w=>w.enabled).sort((a,b)=>b.seconds-a.seconds);
  const reached=active.filter(w=>left<=w.seconds&&left>0);
+ const previousLeft=checkWarnings.previousLeft;
  reached.forEach(w=>{
+  const crossed=previousLeft!==null&&previousLeft!==undefined&&previousLeft>w.seconds&&left<=w.seconds;
+  const startsAtThreshold=(previousLeft===null||previousLeft===undefined)&&left===w.seconds;
   const thresholdKey=w.i+":"+w.seconds;
-  if(!checkWarnings.playedThresholds.has(thresholdKey)){
+  if((crossed||startsAtThreshold)&&!checkWarnings.playedThresholds.has(thresholdKey)){
    checkWarnings.playedThresholds.add(thresholdKey);
    playCustomWarningSound(w.sound);
   }
