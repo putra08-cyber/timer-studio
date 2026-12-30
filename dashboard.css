@@ -402,3 +402,8 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-start-countdown-seconds,
 .room-config-columns .room-overtime-toggle{display:inline-flex;align-items:center;gap:3px;margin:0}
 .room-config-columns .room-start-countdown-seconds input[type=number]{width:54px;min-width:54px}
+
+
+/* Align Countdown and Akhiran groups closely to the left edge of their frame */
+.room-config-columns .room-start-countdown-settings{justify-content:flex-start!important;gap:5px!important}
+.room-config-columns .room-countdown-control-group,.room-config-columns .room-overtime-control-group{margin:0!important}
