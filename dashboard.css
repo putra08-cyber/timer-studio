@@ -372,4 +372,4 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-warning-sound select{flex:1 1 auto;width:100%;min-width:0;max-width:none;padding-left:7px;padding-right:5px}
 
 /* Add a little breathing room between 'detik' and the speaker icon */
-.room-config-columns .room-warning-seconds{margin-right:6px}
+.room-config-columns .room-warning-seconds{margin-right:11px}
