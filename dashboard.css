@@ -364,7 +364,7 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-warning-sound{gap:4px}
 
 /* Bring notification number fields closer to labels and give sound dropdown more width */
-.room-config-columns .room-warning-row{grid-template-columns:16px 38px minmax(0,.78fr) minmax(0,1.22fr);column-gap:2px}
+.room-config-columns .room-warning-row{grid-template-columns:16px 34px minmax(0,.78fr) minmax(0,1.22fr);column-gap:1px}
 .room-config-columns .room-warning-seconds{gap:3px;min-width:0}
 .room-config-columns .room-warning-seconds .warning-stepper{flex:0 0 50px;min-width:50px}
 .room-config-columns .room-warning-seconds input[type=number]{width:50px;min-width:50px;box-sizing:border-box}
