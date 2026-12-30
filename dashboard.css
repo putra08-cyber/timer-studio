@@ -314,3 +314,9 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-start-countdown-settings label>span{font-size:11px}
 .room-config-columns .room-start-countdown-settings input[type=number]{width:64px;min-width:64px;padding:7px 8px;font-size:11px}
 .room-config-columns .room-start-countdown-settings small{font-size:8px}
+
+/* Frame around Display, Remote, QR and logo actions — match Countdown row frame */
+.room-config-columns .room-settings-zone>.room-actions{padding:11px;border:1px solid #293746;border-radius:12px;background:#0f1720}
+@media (orientation:landscape) and (max-width:760px){
+ .room-config-columns .room-settings-zone>.room-actions{padding:7px}
+}
