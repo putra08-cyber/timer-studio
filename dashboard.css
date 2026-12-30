@@ -241,3 +241,10 @@ img,svg,video,canvas{max-width:100%}
  .room-preview-zone{width:100%;display:flex;min-width:0}
  .room-preview-zone>.room-preset-area{width:100%;margin:0;min-width:0}
 }
+
+
+/* Room timer header: clock and duration left-aligned with clear spacing */
+.room-top-time{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0}
+.room-top-clock{display:flex;align-items:baseline;justify-content:flex-start;gap:10px;text-align:left;white-space:nowrap}
+.room-top-clock .clock,.room-top-clock strong{margin:0;text-align:left}
+.room-top-clock>span{display:inline-block;text-align:left;white-space:nowrap}
