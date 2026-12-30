@@ -969,7 +969,7 @@ body{min-height:100vh;min-height:100dvh}
 
 /* Half-screen laptop: portrait-fullscreen inspired single-column presentation.
    Scope to the laptop desktop-page profile in a split/narrow desktop window only. */
-@media (min-width:601px) and (max-width:1200px) and (min-height:600px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
  html.desktop-page body{overflow:auto}
  html.desktop-page .remote-shell{width:min(calc(100% - 28px),760px);height:auto;min-height:100dvh;max-height:none}
  html.desktop-page header{height:clamp(48px,7dvh,64px);grid-template-columns:1fr auto 1fr;gap:8px}
@@ -1005,7 +1005,7 @@ body{min-height:100vh;min-height:100dvh}
 /* TIMER STUDIO portrait-phone fullscreen profile.
    Strictly scoped: fullscreen + portrait + small/coarse-pointer device only.
    Laptop fullscreen and phone-landscape styles are intentionally unaffected. */
-@media (min-width:601px) and (max-width:1200px) and (min-height:600px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
  :is(:fullscreen,.desktop-page){background:#031326!important}
  :is(:fullscreen,.desktop-page) body{overflow:hidden!important;background:radial-gradient(ellipse at 50% 0%,#073c65 0%,#031a32 48%,#020b18 100%)!important;color:#f4faff!important}
  :is(:fullscreen,.desktop-page) .remote-shell{
@@ -1099,14 +1099,14 @@ body{min-height:100vh;min-height:100dvh}
 }
 
 
-@media (min-width:601px) and (max-width:1200px) and (min-height:600px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
  html.desktop-page .timer-orbit{container-type:inline-size}
  html.desktop-page .timer-orbit .clock{width:100%!important;max-width:100%!important;white-space:nowrap!important;font-size:clamp(20px,22cqi,110px)!important;letter-spacing:clamp(-3px,-.55cqi,-.5px)!important;line-height:1!important}
 }
 
 
 /* Portrait desktop viewport: reduce timer orbit only, keeping its circular shape. */
-@media (min-width:601px) and (max-width:1200px) and (min-height:600px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
  html.desktop-page .timer-orbit{
   width:min(100%,clamp(190px,28dvh,270px))!important;
   height:auto!important;aspect-ratio:1/1!important;
@@ -1117,7 +1117,7 @@ body{min-height:100vh;min-height:100dvh}
 
 
 /* Desktop portrait viewport AutoFit: keep both timer and control panels within Chrome's visible height. */
-@media (min-width:601px) and (max-width:1200px) and (min-height:600px) and (max-aspect-ratio:1/1) and (pointer:fine){
+@media (min-height:500px) and (max-aspect-ratio:1/1) and (pointer:fine){
  html.desktop-page body{overflow:hidden!important}
  html.desktop-page .remote-shell{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
  html.desktop-page header{flex:0 0 clamp(42px,6dvh,58px)!important;height:auto!important;min-height:0!important;padding:0 10px!important}
