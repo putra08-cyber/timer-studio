@@ -953,3 +953,15 @@ body{min-height:100vh;min-height:100dvh}
   line-height:1!important;
  }
 }
+
+
+/* Cross-profile clock AutoFit: size digits to the actual circular timer area.
+   Covers desktop fullscreen, desktop-page, phone portrait and phone landscape. */
+.timer-orbit{container-type:inline-size}
+.timer-orbit .clock{
+ width:100%!important;max-width:100%!important;white-space:nowrap!important;
+ overflow:visible!important;text-overflow:clip!important;
+ font-size:clamp(20px,22cqi,110px)!important;
+ letter-spacing:clamp(-3px,-.55cqi,-.5px)!important;
+ line-height:1!important;
+}
