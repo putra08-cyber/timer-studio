@@ -31,6 +31,8 @@ function stopNotificationAudio(){
  activeNotificationAudios.clear();
 }
 let htmlAudioUnlocked=false,unlockAudioElement=null,notificationAudioPreloadStarted=false;
+const audioUnlockNotice=document.getElementById("audioUnlockNotice");
+function setAudioUnlockedUI(){if(audioUnlockNotice){audioUnlockNotice.hidden=true;document.documentElement.dataset.audioUnlocked="true"}}
 function getNotificationAudioContext(){
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
  if(!AudioContextClass)return null;
@@ -62,7 +64,7 @@ function preloadNotificationSounds(){
 function unlockNotificationAudio(){
  try{
   const ctx=getNotificationAudioContext();
-  if(ctx&&ctx.state==="suspended")ctx.resume().catch(e=>console.warn("AudioContext resume blocked",e));
+  if(ctx&&ctx.state==="suspended")ctx.resume().then(()=>{if(ctx.state==="running")setAudioUnlockedUI()}).catch(e=>console.warn("AudioContext resume blocked",e));else if(ctx&&ctx.state==="running")setAudioUnlockedUI();
   if(ctx)preloadNotificationSounds();
  }catch(e){console.warn("Notification audio unlock unavailable",e)}
  if(htmlAudioUnlocked)return;
@@ -70,7 +72,7 @@ function unlockNotificationAudio(){
   unlockAudioElement=unlockAudioElement||new Audio("/assets/notif/pendek1.wav");
   unlockAudioElement.preload="auto";unlockAudioElement.volume=0;
   const p=unlockAudioElement.play();
-  if(p&&p.then)p.then(()=>{htmlAudioUnlocked=true;unlockAudioElement.pause();try{unlockAudioElement.currentTime=0}catch(e){}unlockAudioElement.volume=1}).catch(e=>console.warn("HTML audio unlock blocked; retrying on interaction",e));
+  if(p&&p.then)p.then(()=>{htmlAudioUnlocked=true;setAudioUnlockedUI();unlockAudioElement.pause();try{unlockAudioElement.currentTime=0}catch(e){}unlockAudioElement.volume=1}).catch(e=>console.warn("HTML audio unlock blocked; retrying on interaction",e));
  }catch(e){console.warn("HTML audio unlock unavailable",e)}
 }
 document.addEventListener("pointerdown",unlockNotificationAudio,{passive:true});
