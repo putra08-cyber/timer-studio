@@ -86,11 +86,20 @@ function checkWarnings(left){
   stopNotificationAudio();
   checkWarnings.previousLeft=null;
   checkWarnings.playedThresholds=new Set();
+  checkWarnings.test50Played=false;
   return;
+ }
+ const previousLeft=checkWarnings.previousLeft;
+ const test50Crossed=previousLeft!==null&&previousLeft!==undefined&&previousLeft>50&&left<=50;
+ const test50StartsAtTarget=(previousLeft===null||previousLeft===undefined)&&left===50;
+ if((test50Crossed||test50StartsAtTarget)&&!checkWarnings.test50Played){
+  checkWarnings.test50Played=true;
+  playCustomWarningSound("pendek1");
  }
  const custom=room.displayConfig?.warnings;
  if(!Array.isArray(custom)){
   document.querySelector(".stage").dataset.warning="";
+  checkWarnings.previousLeft=left;
   return;
  }
  const defaults=[300,60,10];
@@ -110,7 +119,6 @@ function checkWarnings(left){
  // Satu evaluasi ambang untuk warna preset dan suara notifikasi.
  const active=warnings.filter(w=>w.enabled).sort((a,b)=>b.seconds-a.seconds);
  const reached=active.filter(w=>left<=w.seconds&&left>0);
- const previousLeft=checkWarnings.previousLeft;
  reached.forEach(w=>{
   const crossed=previousLeft!==null&&previousLeft!==undefined&&previousLeft>w.seconds&&left<=w.seconds;
   const startsAtThreshold=(previousLeft===null||previousLeft===undefined)&&left===w.seconds;
