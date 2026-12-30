@@ -955,3 +955,31 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .control-card .adjust-grid button{min-height:clamp(38px,6.5dvh,44px)!important}
  .remote-shell .control-card .connection-card{min-height:clamp(46px,8dvh,52px)!important;padding:6px 7px!important}
 }
+
+/* LANDSCAPE — enlarge typography inside the Synchronized Controls zone,
+   scaling text to the available zone while preserving compact fit-to-screen. */
+@media (orientation:landscape){
+ .remote-shell .control-card .connection-copy strong{
+  font-size:clamp(12px,1.8dvh,17px)!important;
+  line-height:1.15!important;font-weight:800!important;
+ }
+ .remote-shell .control-card .connection-copy span{
+  font-size:clamp(10px,1.45dvh,13px)!important;
+  line-height:1.2!important;
+ }
+ .remote-shell .control-card .connection-copy small{
+  font-size:clamp(9px,1.2dvh,11px)!important;
+  line-height:1.15!important;
+ }
+ .remote-shell .control-card .connection-badge{
+  font-size:clamp(10px,1.35dvh,12px)!important;
+  line-height:1.15!important;padding:clamp(3px,.45dvh,5px) clamp(5px,.55vw,7px)!important;
+ }
+ .remote-shell .control-card .connection-copy{gap:clamp(2px,.35dvh,4px)!important}
+}
+@media (orientation:landscape) and (max-height:600px){
+ .remote-shell .control-card .connection-copy strong{font-size:clamp(11px,1.8dvh,13px)!important}
+ .remote-shell .control-card .connection-copy span{font-size:clamp(9px,1.4dvh,10px)!important}
+ .remote-shell .control-card .connection-copy small{font-size:clamp(8px,1.15dvh,9px)!important}
+ .remote-shell .control-card .connection-badge{font-size:clamp(9px,1.3dvh,10px)!important}
+}
