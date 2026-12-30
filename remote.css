@@ -1103,3 +1103,14 @@ body{min-height:100vh;min-height:100dvh}
  html.desktop-page .timer-orbit{container-type:inline-size}
  html.desktop-page .timer-orbit .clock{width:100%!important;max-width:100%!important;white-space:nowrap!important;font-size:clamp(20px,22cqi,110px)!important;letter-spacing:clamp(-3px,-.55cqi,-.5px)!important;line-height:1!important}
 }
+
+
+/* Portrait desktop viewport: reduce timer orbit only, keeping its circular shape. */
+@media (min-width:601px) and (max-width:1200px) and (min-height:600px) and (max-aspect-ratio:1/1) and (pointer:fine){
+ html.desktop-page .timer-orbit{
+  width:min(100%,clamp(190px,28dvh,270px))!important;
+  height:auto!important;aspect-ratio:1/1!important;
+  max-height:none!important;flex:0 0 auto!important;
+  margin:clamp(5px,1dvh,10px) auto!important;
+ }
+}
