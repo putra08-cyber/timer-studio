@@ -789,3 +789,32 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
 @media (orientation:landscape) and (max-height:600px){
  .remote-shell .timer-card .timer-orbit{width:min(100%,min(40dvh,28vw,270px))!important;max-width:min(100%,min(40dvh,28vw,270px))!important}
 }
+
+
+/* LANDSCAPE — compact, consistent rhythm across ALL button groups.
+   Portrait layout and Remote countdown/sync logic remain untouched. */
+@media (orientation:landscape){
+ .remote-shell button{
+  min-height:clamp(30px,4.8dvh,38px);
+  padding:clamp(4px,.6dvh,6px) clamp(5px,.7vw,8px);
+  line-height:1.1;
+ }
+ #fullscreen{min-height:clamp(30px,4.8dvh,38px);padding-inline:clamp(6px,.8vw,10px)}
+ .remote-shell .timer-card .primary-controls,
+ .remote-shell .control-card .adjust-grid,
+ .remote-shell .control-card .control-actions,
+ .reset-dialog-actions{gap:clamp(4px,.55vw,6px)!important}
+ .remote-shell .timer-card .primary-controls button{
+  min-height:clamp(30px,4.8dvh,38px)!important;
+  padding:clamp(4px,.6dvh,6px) clamp(5px,.7vw,8px)!important;
+ }
+ .remote-shell .control-card .adjust-grid{grid-template-rows:repeat(3,minmax(0,1fr))!important}
+ .remote-shell .control-card .adjust-grid button{
+  min-height:0!important;height:100%!important;padding:clamp(3px,.5dvh,5px)!important;
+ }
+ .remote-shell .control-card .undo-control,
+ .remote-shell .control-card .lock-control{
+  min-height:clamp(30px,4.8dvh,38px)!important;padding:clamp(4px,.6dvh,6px)!important;
+ }
+ .reset-dialog-actions button{min-height:clamp(30px,4.8dvh,38px)}
+}
