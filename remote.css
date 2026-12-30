@@ -720,3 +720,34 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .control-card .control-actions{gap:9px!important}
  .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{min-height:clamp(36px,6dvh,44px)!important;padding:7px!important}
 }
+
+
+/* PORTRAIT TIMER DIAL ENLARGEMENT — scale the circle and its contents together, portrait only. */
+@media (max-width:800px) and (orientation:portrait){
+ .timer-card .timer-orbit{
+  width:min(100%,clamp(220px,28dvh,300px))!important;
+  gap:clamp(4px,.8dvh,8px)!important;
+  border-width:clamp(4px,.8vw,6px)!important;
+ }
+ .timer-card .clock{
+  font-size:clamp(42px,10vw,70px)!important;
+  letter-spacing:-.07em!important;
+ }
+ .timer-card .timer-symbol{
+  font-size:clamp(16px,3.2dvh,24px)!important;
+ }
+ .timer-card .timer-state-pill{
+  font-size:clamp(8px,2vw,11px)!important;
+  padding:3px 9px!important;
+ }
+ .timer-card .critical-indicator{
+  font-size:clamp(8px,1.9vw,10px)!important;
+ }
+ .timer-card .realtime-label{
+  font-size:clamp(9px,2vw,11px)!important;
+ }
+}
+@media (max-width:800px) and (orientation:portrait) and (max-height:700px){
+ .timer-card .timer-orbit{width:min(100%,clamp(190px,27dvh,250px))!important}
+ .timer-card .clock{font-size:clamp(38px,9.5vw,62px)!important}
+}
