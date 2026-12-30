@@ -248,3 +248,9 @@ img,svg,video,canvas{max-width:100%}
 .room-top-clock{display:flex;align-items:baseline;justify-content:flex-start;gap:10px;text-align:left;white-space:nowrap}
 .room-top-clock .clock,.room-top-clock strong{margin:0;text-align:left}
 .room-top-clock>span{display:inline-block;text-align:left;white-space:nowrap}
+
+
+/* Bring the timer readout closer to its clock icon */
+.room-top{justify-content:flex-start;gap:10px}
+.room-top-time{flex:1;margin-left:0}
+.room-menu{margin-left:auto}
