@@ -890,34 +890,3 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  }
  .remote-shell .timer-card .primary-controls button{min-height:clamp(42px,5.8dvh,50px)!important}
 }
-
-
-/* PORTRAIT VERTICAL BALANCE — reclaim unused lower-panel space and give timer controls more breathing room. Scoped to portrait phones only. */
-@media (max-width:800px) and (orientation:portrait){
- .remote-shell .panel{
-  grid-template-rows:minmax(0,1.04fr) minmax(0,.96fr)!important;
-  gap:clamp(8px,1dvh,12px)!important;
- }
- .remote-shell .timer-card{
-  padding:clamp(10px,2.2vw,15px)!important;
-  gap:clamp(5px,.8dvh,9px)!important;
- }
- .remote-shell .timer-card .timer-orbit{
-  margin-block:clamp(3px,.5dvh,7px)!important;
- }
- .remote-shell .timer-card .primary-controls{
-  margin-bottom:clamp(5px,.8dvh,9px)!important;
- }
- .remote-shell .control-card{
-  gap:clamp(5px,.65dvh,8px)!important;
-  padding:clamp(7px,1.7vw,12px)!important;
- }
- .remote-shell .control-card .connection-card{
-  margin-top:clamp(7px,.8dvh,11px)!important;
- }
-}
-@media (max-width:800px) and (orientation:portrait) and (max-height:700px){
- .remote-shell .panel{grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important}
- .remote-shell .timer-card .primary-controls{margin-bottom:4px!important}
- .remote-shell .control-card .connection-card{margin-top:5px!important}
-}
