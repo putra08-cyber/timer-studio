@@ -1,5 +1,5 @@
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:radial-gradient(ellipse at 50% 30%,#20283a,#10131a 70%);color:#f4f6fa;font-family:Manrope,sans-serif;min-height:0}.stage{width:100%;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;padding:30px 5vw;overflow:hidden}header{display:flex;justify-content:space-between;align-items:center}header a{color:#8cf0cf;text-decoration:none;font-size:13px;font-weight:700}.live{font:10px "DM Mono",monospace;letter-spacing:1.5px;color:#aab3c1}.live i{display:inline-block;width:6px;height:6px;background:#8cf0cf;border-radius:50%;margin-right:8px}.timer{width:min(900px,100%);margin:auto;text-align:center;background:#171c26bd;border:1px solid #ffffff18;border-radius:24px;padding:clamp(28px,6vw,75px);box-shadow:0 30px 100px #0004}.caption{font:11px "DM Mono",monospace;letter-spacing:3px;color:#8cf0cf}h1{font-size:clamp(20px,4vw,40px);margin:24px 0 15px;letter-spacing:-1px}#clock{font:clamp(80px,18vw,190px) "DM Mono",monospace;letter-spacing:-.08em;line-height:1.15;margin:12px 0 30px}.track{height:5px;background:#343b49;border-radius:99px;overflow:hidden}.track span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#8cf0cf,#9db9ff);transition:width .25s}.bottom{display:flex;justify-content:space-between;gap:10px;margin-top:15px;color:#8d98a8;font:10px "DM Mono",monospace;letter-spacing:.7px}footer{text-align:center;color:#667283;font:10px "DM Mono",monospace;letter-spacing:2px;padding:20px}
-.display-tools{display:flex;align-items:center;gap:18px}.display-tools button{background:#202735;border:1px solid #ffffff20;color:#dce4ed;border-radius:8px;padding:9px 12px;font-size:11px;cursor:pointer}.theme-panel{position:absolute;top:78px;right:5vw;z-index:5;width:min(280px,90vw);background:#171c26;border:1px solid #ffffff20;border-radius:14px;padding:18px;box-shadow:0 20px 60px #0008;display:grid;gap:13px}.theme-panel[hidden]{display:none}.theme-panel strong{font-size:13px}.theme-panel label{display:grid;gap:7px;font-size:10px;color:#aab3c1}.theme-panel select{background:#10141c;border:1px solid #343b49;color:#edf1f6;border-radius:7px;padding:9px}.theme-panel label:has(input){display:flex;align-items:center}.theme-panel button{background:#8cf0cf;border:0;color:#121a18;border-radius:7px;padding:10px;font-weight:800;cursor:pointer}.stage[data-theme="ocean"]{background:radial-gradient(ellipse at 50% 30%,#123d56,#07131e 70%)}.stage[data-theme="forest"]{background:radial-gradient(ellipse at 50% 30%,#214337,#0c1713 70%)}.stage[data-theme="light"]{background:radial-gradient(ellipse at 50% 30%,#f3f6fb,#dce4ef 70%);color:#17202c}.stage[data-theme="light"] .timer{background:#ffffffc9;border-color:#15203320;box-shadow:0 30px 100px #17203320}.stage[data-theme="light"] .caption,.stage[data-theme="light"] header a{color:#16785b}.stage[data-theme="light"] .bottom,.stage[data-theme="light"] footer,.stage[data-theme="light"] .live{color:#657285}.stage[data-theme="light"] .track{background:#d2dbe7}.stage[data-theme="ocean"] .caption,.stage[data-theme="ocean"] header a{color:#7bd9ff}.stage[data-theme="forest"] .caption,.stage[data-theme="forest"] header a{color:#9be6a8}.stage[data-size="large"] #clock{font-size:clamp(100px,22vw,230px)}.stage[data-size="huge"] #clock{font-size:clamp(115px,26vw,280px)}.stage[data-progress="off"] .track{display:none}@media(max-width:600px){.display-tools{gap:8px}.display-tools .live{font-size:8px}.theme-panel{right:5vw;top:70px}}
+.display-tools{display:flex;align-items:center;gap:18px}.display-tools button{background:#202735;border:1px solid #ffffff20;color:#dce4ed;border-radius:8px;padding:9px 12px;font-size:11px;cursor:pointer}.theme-panel{position:absolute;top:78px;right:5vw;z-index:5;width:min(280px,90vw);background:#171c26;border:1px solid #ffffff20;border-radius:14px;padding:18px;box-shadow:0 20px 60px #0008;display:grid;gap:13px}.theme-panel[hidden]{display:none}.theme-panel strong{font-size:13px}.theme-panel label{display:grid;gap:7px;font-size:10px;color:#aab3c1}.theme-panel select{background:#10141c;border:1px solid #343b49;color:#edf1f6;border-radius:7px;padding:9px}.theme-panel label:has(input){display:flex;align-items:center}.theme-panel button{background:#8cf0cf;border:0;color:#121a18;border-radius:7px;padding:10px;font-weight:800;cursor:pointer}.stage[data-theme="ocean"]{background:radial-gradient(ellipse at 50% 30%,#123d56,#07131e 70%)}.stage[data-theme="forest"]{background:radial-gradient(ellipse at 50% 30%,#214337,#0c1713 70%)}.stage[data-theme="light"]{background:radial-gradient(ellipse at 50% 30%,#f3f6fb,#dce4ef 70%);color:#17202c}.stage[data-theme="light"] .timer{background:#ffffffc9;border-color:#15203320;box-shadow:0 30px 100px #17203320}.stage[data-theme="light"] .caption,.stage[data-theme="light"] header a{color:#16785b}.stage[data-theme="light"] .bottom,.stage[data-theme="light"] footer,.stage[data-theme="light"] .live{color:#657285}.stage[data-theme="light"] .track{background:#d2dbe7}.stage[data-theme="ocean"] .caption,.stage[data-theme="ocean"] header a{color:#7bd9ff}.stage[data-theme="forest"] .caption,.stage[data-theme="forest"] header a{color:#9be6a8}.stage[data-size="large"] #clock{font-size:clamp(100px,22vw,230px)}.stage[data-size="huge"] #clock{font-size:clamp(115px,26vw,280px)}.stage[data-progress="off"] .track{display:none}
 .theme-panel .settings-subtitle{font-size:11px;color:#8cf0cf;border-top:1px solid #ffffff15;padding-top:10px}
 .theme-panel label.warning-check{display:flex;align-items:center;gap:8px;font-size:11px}
 .theme-panel input[type=checkbox]{accent-color:#8cf0cf}
@@ -17,7 +17,7 @@
 .stage:fullscreen footer{flex:0 0 auto;padding:clamp(8px,1.5vh,18px);font-size:clamp(9px,.9vw,12px)}
 .stage:fullscreen[data-size="large"] #clock{font-size:clamp(160px,38vw,54dvh)}
 .stage:fullscreen[data-size="huge"] #clock{font-size:clamp(180px,44vw,60dvh)}
-@media(max-width:700px){.stage:fullscreen{padding:10px}.stage:fullscreen .timer{padding:16px 12px}.stage:fullscreen #clock{font-size:clamp(100px,30vw,42dvh);letter-spacing:-.07em}.stage:fullscreen[data-size="large"] #clock{font-size:clamp(120px,34vw,46dvh)}.stage:fullscreen[data-size="huge"] #clock{font-size:clamp(140px,38vw,50dvh)}}
+
 
 /* Optional logo from the room's public image URL */
 .room-logo{display:block;max-width:min(28vw,220px);max-height:18vh;object-fit:contain;margin:0 auto 1.25rem}.room-logo[hidden]{display:none}
@@ -52,18 +52,14 @@
 .stage:fullscreen h1{flex:0 0 auto;margin:clamp(4px,.8vh,10px) 0}
 .stage:fullscreen #clock{flex:0 0 auto;font-size:clamp(110px,26vw,40dvh);margin:clamp(4px,.8vh,12px) 0 clamp(8px,1.5vh,20px)}
 .stage:fullscreen .track{flex:0 0 auto}
-@media(max-width:700px){
- .stage:fullscreen .timer #roomLogo{max-width:24vw;max-height:9dvh}
- .stage:fullscreen #clock{font-size:clamp(90px,24vw,34dvh);margin:4px 0 10px}
- .stage:fullscreen h1{font-size:clamp(22px,3.5vw,40px)}
-}
+
 
 /* Display hierarchy: activity is the headline; room name is a supporting label. */
 .timer .caption{display:block;font:700 clamp(26px,4.4vw,64px) Manrope,sans-serif;letter-spacing:-.035em;line-height:1.12;color:#f4f6fa;margin:clamp(10px,2vh,24px) 0 clamp(8px,1.4vh,16px)}
 .timer h1{font:500 clamp(15px,1.7vw,26px) Manrope,sans-serif;letter-spacing:.04em;line-height:1.25;color:#aab3c1;margin:0 0 clamp(12px,2vh,24px)}
 .stage:fullscreen .timer .caption{font-size:clamp(30px,5vw,76px);margin:clamp(8px,1.4vh,18px) 0 clamp(6px,1vh,12px)}
 .stage:fullscreen .timer h1{font-size:clamp(16px,1.8vw,28px);margin:0 0 clamp(8px,1.5vh,18px)}
-@media(max-width:700px){.timer .caption{font-size:clamp(24px,5.5vw,42px)}.timer h1{font-size:clamp(14px,2.8vw,20px)}}
+
 
 /* Fullscreen header follows the Remote control header pattern; display settings stay Dashboard-controlled. */
 .display-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:0 0 18px}
@@ -76,7 +72,7 @@
 .brand-lockup em{font-style:normal;color:#8cf0cf}
 .display-tools{gap:18px}
 #themeToggle,.theme-panel{display:none!important}
-@media(max-width:600px){.display-header{align-items:flex-start}.display-brand{gap:10px}.brand-lockup{font-size:12px}.display-tools{gap:9px}.display-tools .live{font-size:8px;letter-spacing:1px}}
+
 
 /* Preset-dependent progress bar: defaults remain subtle; Minimalis Cyan uses its configured thicker neon bar. */
 .stage{--progress-height:5px;--progress-fill:linear-gradient(90deg,#8cf0cf,#9db9ff)}
@@ -105,7 +101,7 @@
 
 /* Optical centering adjustment: nudge the fullscreen numeric line slightly left. */
 .stage:fullscreen:not([data-timer-style="circle"]) .timer #clock{transform:translateX(clamp(-48px,-2.5vw,-24px));}
-@media(max-width:700px){.stage:fullscreen:not([data-timer-style="circle"]) .timer #clock{transform:translateX(clamp(-16px,-2vw,-8px));}}
+
 
 /* Pairing entry screen for a Display device opened directly at /display. */
 .pairing-screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#10131a;color:#f4f6fa;font-family:Manrope,sans-serif}.pairing-screen[hidden],.stage[hidden]{display:none!important}.pairing-card{width:min(100%,440px);padding:clamp(24px,5vw,38px);border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#1a2230,#111720);box-shadow:0 24px 70px #0005}.pairing-eyebrow{font:700 10px "DM Mono",monospace;letter-spacing:2px;color:#8cf0cf;text-align:center}.pairing-card h1{font-size:clamp(23px,5vw,30px);letter-spacing:-.8px;text-align:center;margin:16px 0 10px}.pairing-card>p{font-size:13px;line-height:1.65;color:#aab3c1;text-align:center;margin:0 0 24px}.pairing-card form{display:grid;gap:10px}.pairing-card label{font:700 11px "DM Mono",monospace;letter-spacing:1px;color:#8cf0cf}.pairing-card input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #ffffff20;border-radius:10px;background:#0b111a;color:#fff;font:700 30px "DM Mono",monospace;letter-spacing:10px;text-align:center;outline:none}.pairing-card input:focus{border-color:#8cf0cf80}.pairing-card button{padding:13px;border:1px solid #8cf0cf40;border-radius:10px;background:#263746;color:#e8fff8;font-weight:800;cursor:pointer}.pairing-card button:disabled{opacity:.6;cursor:wait}#pairingMessage{margin-top:16px;font-size:11px;line-height:1.6;color:#9aa8bb;text-align:center}
@@ -221,4 +217,4 @@
 
 /* Shared Timer Studio logo lockup */
 .brand-lockup .brand-logo-img{display:block;width:clamp(140px,16vw,190px);height:auto;max-height:38px;object-fit:contain}
-@media(max-width:600px){.brand-lockup .brand-logo-img{width:clamp(125px,40vw,165px);max-height:32px}}
+
