@@ -85,6 +85,6 @@
 
   $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth();});
   $("mobileSignup").addEventListener("click",async()=>{$("mobileNav").classList.remove("open");const {data}=await supabaseClient.auth.getSession();if(data.session)await supabaseClient.auth.signOut();else openAuth();});
-  window.addEventListener("timerstudio:languagechange", render);
+  window.addEventListener("timerstudio:languagechange", () => { render(); if (supabaseClient) supabaseClient.auth.getSession().then(({data}) => { const signedIn=Boolean(data?.session?.user); $("loginBtn").textContent=signedIn?window.TSI18n.t("home.auth.accountActive"):window.TSI18n.t("home.login"); $("signupBtn").innerHTML=(signedIn?window.TSI18n.t("home.auth.logout"):window.TSI18n.t("home.cta.button"))+" <span>↗</span>"; }); });
   render();
 })();
