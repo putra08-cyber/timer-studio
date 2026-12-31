@@ -32,3 +32,15 @@ Open `index.html` in a browser. No build step is required.
 4. Themes, audio cues, and advanced timer customization
 
 This repository is independent from the FLS3N-Wonotirto website.
+
+
+## Prinsip Layout Responsif
+
+TIMER STUDIO hanya memiliki dua mode layout utama: **Portrait** dan **Landscape**.
+
+- Setiap orientasi menggunakan satu desain yang konsisten pada seluruh perangkat dengan orientasi yang sama.
+- Struktur, urutan elemen, posisi relatif, dan karakter visual tidak boleh berubah hanya karena perbedaan lebar atau tinggi layar.
+- Perbedaan viewport hanya boleh ditangani melalui penyesuaian skala dan dimensi, seperti ukuran font, padding, gap, serta ukuran komponen, untuk menjaga proporsi, keterbacaan, dan mencegah overflow.
+- Media query berdasarkan ukuran layar tidak boleh menciptakan mode layout ketiga atau variasi struktur baru. Gunakan orientasi sebagai dasar pemilihan layout.
+- Pengecualian hanya untuk perlindungan teknis seperti overflow, tabrakan elemen, area sentuh minimum, dan aksesibilitas; pengecualian tidak boleh mengubah desain utama.
+- Perubahan CSS wajib mempertahankan perilaku JavaScript dan fitur yang telah disetujui. Sinkronisasi dan countdown lokal Remote adalah fitur inti dan tidak boleh diubah saat pekerjaan layout.
