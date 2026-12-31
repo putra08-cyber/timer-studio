@@ -84,7 +84,7 @@ footer{text-align:center;padding:8px 0;color:#527b92;font:9px var(--mono);letter
 .reset-dialog-cancel{border:1px solid #286d90;background:#123b59;color:#dff7ff}.reset-dialog-confirm{border:1px solid #a64e67;background:#812d43;color:#fff}
 
 /* Reflow only at genuine space constraints; no device-specific selectors. */
-@media(max-width:800px){
+@media(orientation:portrait){
  .remote-shell{width:min(100% - 20px,680px)}
  header{min-height:56px;grid-template-columns:minmax(0,1fr) auto;gap:8px}
  .brand-lockup{grid-column:1;grid-row:1;justify-content:flex-start}
