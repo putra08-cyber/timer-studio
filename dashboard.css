@@ -923,3 +923,16 @@ html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-ico
   color:color-mix(in srgb,var(--mint) 96%,#172331)!important;
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 10%,transparent),0 2px 8px color-mix(in srgb,var(--mint) 18%,transparent)!important;
 }
+
+/* Room grid: fit two complete timer cards when the available Landscape width allows it; otherwise use one. Portrait remains single-column. */
+@media (orientation: landscape) {
+  .room-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr));
+    gap: 15px;
+  }
+}
+@media (orientation: portrait) {
+  .room-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
