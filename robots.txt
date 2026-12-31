@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Halaman workspace dan akses timer bersifat operasional, bukan halaman pencarian.
+Disallow: /dashboard.html
+Disallow: /settings.html
+Disallow: /display.html
+Disallow: /remote.html
+Disallow: /bantuan.html
+Disallow: /tentang.html
+
+Sitemap: https://timerstudio.pages.dev/sitemap.xml
