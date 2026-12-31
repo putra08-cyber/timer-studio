@@ -737,3 +737,11 @@ img,svg,video,canvas{max-width:100%}
 .shell.sidebar-collapsed .sidebar nav a.active .nav-icon{border-color:#28594e;background:linear-gradient(145deg,#1b3b34,#152a29);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(67,217,181,.08)}
 .shell.sidebar-collapsed .sidebar nav a:hover .nav-icon{border-color:#3b8d79;color:#75e8ce}
 .shell.sidebar-collapsed .sidebar nav a .nav-count{right:0;top:0;z-index:1}
+
+/* Unified brand logo for expanded/collapsed sidebar */
+.brand-logo-full{display:block;width:154px;height:auto;max-height:36px;object-fit:contain;object-position:left center}
+.brand-logo-icon{display:none;width:34px;height:34px;object-fit:contain}
+.shell.sidebar-collapsed .brand-logo-full{display:none!important}
+.shell.sidebar-collapsed .brand-logo-icon{display:block!important}
+.sidebar .brand{display:flex;align-items:center;justify-content:flex-start;min-height:36px}
+.shell.sidebar-collapsed .sidebar .brand{justify-content:center}
