@@ -15,17 +15,17 @@
   };
   function render() {
     clock.textContent = format(remaining);
-    durationLabel.textContent = "DURASI " + format(total);
+    durationLabel.textContent = window.TSI18n.t("home.duration.total") + " " + format(total);
     progressBar.style.width = (total ? Math.max(0, remaining / total * 100) : 0) + "%";
-    statusText.textContent = running ? "SEDANG BERJALAN" : remaining === 0 ? "WAKTU HABIS" : remaining < total ? "DIJEDA" : "SIAP DIMULAI";
+    statusText.textContent = running ? window.TSI18n.t("home.status.running") : remaining === 0 ? window.TSI18n.t("home.status.finished") : remaining < total ? window.TSI18n.t("home.status.paused") : window.TSI18n.t("home.status.ready");
     statusDot.classList.toggle("running", running);
-    startPause.textContent = running ? "Ⅱ Jeda" : remaining === 0 ? "↻ Mulai ulang" : remaining < total ? "▶ Lanjutkan" : "▶ Mulai";
+    startPause.textContent = running ? window.TSI18n.t("home.timer.pause") : remaining === 0 ? window.TSI18n.t("home.timer.restart") : remaining < total ? window.TSI18n.t("home.timer.resume") : window.TSI18n.t("home.timer.start");
     document.title = (running ? format(remaining) + " · " : "") + "Timer Studio";
   }
   function stopInterval() { if (interval) clearInterval(interval); interval = null; }
   function tick() {
     remaining = Math.max(0, remaining - 1);
-    if (remaining <= 0) { running = false; stopInterval(); showToast("Waktu habis!"); }
+    if (remaining <= 0) { running = false; stopInterval(); showToast(window.TSI18n.t("home.toast.finished")); }
     render();
   }
   function play() {
@@ -55,7 +55,7 @@
   $("fullscreenBtn").addEventListener("click", async () => {
     const target = $("demo");
     try { if (!document.fullscreenElement) await target.requestFullscreen(); else await document.exitFullscreen(); }
-    catch { showToast("Mode layar penuh tidak didukung browser ini."); }
+    catch { showToast(window.TSI18n.t("home.toast.fullscreenUnsupported")); }
   });
   $("tryBtn").addEventListener("click", () => $("demo").scrollIntoView({behavior:"smooth"}));
   $("learnBtn").addEventListener("click", () => $("features").scrollIntoView({behavior:"smooth"}));
@@ -70,17 +70,17 @@
   $("authClose").addEventListener("click",closeAuth);
   authOverlay.addEventListener("click",e=>{if(e.target===authOverlay)closeAuth()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();$("mobileNav").classList.remove("open")}});
-  $("googleBtn").addEventListener("click",async()=>{try{if(!supabaseClient)throw new Error("Koneksi Supabase belum tersedia.");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});if(error)throw error}catch(error){showToast(error.message||"Google login belum dapat digunakan.")}});
+  $("googleBtn").addEventListener("click",async()=>{try{if(!supabaseClient)throw new Error(window.TSI18n.t("home.toast.supabaseUnavailable"));const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});if(error)throw error}catch(error){showToast(error.message||window.TSI18n.t("home.toast.googleUnavailable"))}});
   if (supabaseClient) supabaseClient.auth.onAuthStateChange((event, session) => {
     const signedIn = Boolean(session?.user);
-    $("loginBtn").textContent = signedIn ? "Akun aktif" : "Masuk";
-    $("signupBtn").innerHTML = signedIn ? "Keluar <span>↗</span>" : "Mulai gratis <span>↗</span>";
+    $("loginBtn").textContent = signedIn ? window.TSI18n.t("home.auth.accountActive") : window.TSI18n.t("home.login");
+    $("signupBtn").innerHTML = signedIn ? window.TSI18n.t("home.auth.logout") + " <span>↗</span>" : window.TSI18n.t("home.cta.button") + " <span>↗</span>;
     if (event === "SIGNED_IN") {
       closeAuth();
-      showToast("Login berhasil. Membuka dashboard…");
+      showToast(window.TSI18n.t("home.toast.loginSuccess"));
       window.location.href = "dashboard.html";
     }
-    if (event === "SIGNED_OUT") showToast("Anda telah keluar.");
+    if (event === "SIGNED_OUT") showToast(window.TSI18n.t("home.toast.logout"));
   });
 
   $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth();});
