@@ -277,6 +277,7 @@ window.TS_LOCALES.id = Object.freeze({
   "home.preview.live": "LANGSUNG",
   "home.preview.duration": "DURASI",
   "home.visual.caption": "WAKTU ANDA. PANGGUNG ANDA.",
+  "home.footer.copyright": "© 2026 Timer Studio",
   "sidebar.workspace": "WORKSPACE",
   "sidebar.personalWorkspace": "Workspace pribadi",
   "sidebar.preferences": "PREFERENSI",
