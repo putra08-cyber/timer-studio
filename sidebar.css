@@ -404,3 +404,22 @@ html[data-theme="light"] .sidebar{background:#e5ebef;border-color:#d5dfe3}html[d
     line-height: 1.2;
   }
 }
+
+/* Portrait: keep the complete navigation header visible while page content scrolls. */
+@media (orientation: portrait) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    align-self: start;
+    background: #e5ebef;
+    border-bottom: 1px solid #d5dfe3;
+    box-shadow: 0 5px 16px rgba(28, 43, 56, .08);
+  }
+  html:not([data-theme="light"]) .sidebar {
+    background: #0e151e;
+    border-bottom-color: #202c38;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .22);
+  }
+}
