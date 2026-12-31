@@ -588,30 +588,3 @@ img,svg,video,canvas{max-width:100%}
 .room-card:has(>.room-header-group)>.room-config-columns{margin-top:0!important}
 .room-card:has(>.room-header-group)>.room-header-group{gap:0!important}
 .room-card:has(>.room-header-group)>.room-header-group>.room-name{margin-top:2px!important}
-
-
-/* Short landscape viewports: size editor zones to their content, not the viewport height. */
-@media (orientation:landscape) and (max-height:700px){
-  .room-config-columns{
-    align-items:start!important;
-    grid-auto-rows:auto!important;
-  }
-  .room-config-columns>.room-settings-zone,
-  .room-config-columns>.room-preview-zone{
-    height:auto!important;
-    min-height:0!important;
-    align-self:start!important;
-  }
-  .room-config-columns>.room-settings-zone{
-    justify-content:flex-start!important;
-  }
-  .room-config-columns>.room-preview-zone>.room-preset-area{
-    flex:0 0 auto!important;
-    height:auto!important;
-    min-height:0!important;
-  }
-  .room-config-columns .room-preset-preview{
-    flex:0 0 auto!important;
-    min-height:95px!important;
-  }
-}
