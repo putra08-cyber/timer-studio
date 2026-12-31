@@ -858,3 +858,13 @@ html[data-theme="light"] body .room-preset-thumb:not(.active){
   border-color:#d7e0e5!important;
   box-shadow:0 1px 3px #26374608!important;
 }
+
+/* LIGHT THEME TYPOGRAPHY CONTRAST — clearer text while retaining soft surfaces */
+html[data-theme="light"] body{--text:#1f2d3a;--muted:#5d6d7b;color:var(--text)!important}
+html[data-theme="light"] body .crumb{color:#647585}html[data-theme="light"] body .crumb b{color:#526477}html[data-theme="light"] body .crumb strong{color:#243342}
+html[data-theme="light"] body .eyebrow,html[data-theme="light"] body .stat-label{color:#596c7d!important}
+html[data-theme="light"] body .welcome h1,html[data-theme="light"] body .section-head h2,html[data-theme="light"] body .room-name,html[data-theme="light"] body .activity-row strong,html[data-theme="light"] body .room-time strong,html[data-theme="light"] body .clock{color:#1f2d3a!important}
+html[data-theme="light"] body .welcome p,html[data-theme="light"] body .section-head p,html[data-theme="light"] body .stats small,html[data-theme="light"] body .room-desc,html[data-theme="light"] body .room-meta,html[data-theme="light"] body .room-preset-head small,html[data-theme="light"] body .room-preset-area-head small,html[data-theme="light"] body .editor-heading span,html[data-theme="light"] body .room-warning-settings small,html[data-theme="light"] body .room-start-countdown-settings small,html[data-theme="light"] body .room-overtime-settings small,html[data-theme="light"] body .activity-row p{color:#5d6d7b!important}
+html[data-theme="light"] body .activity-chip,html[data-theme="light"] body .filter-btn,html[data-theme="light"] body .room-warning-settings label,html[data-theme="light"] body .room-start-countdown-settings label,html[data-theme="light"] body .room-overtime-settings label{color:#344554!important}
+html[data-theme="light"] body .activity-chip .count,html[data-theme="light"] body .room-time span,html[data-theme="light"] body .search span{color:#607181!important}
+html[data-theme="light"] body .room-status{color:#344554!important}
