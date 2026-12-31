@@ -74,7 +74,7 @@
   if (supabaseClient) supabaseClient.auth.onAuthStateChange((event, session) => {
     const signedIn = Boolean(session?.user);
     $("loginBtn").textContent = signedIn ? window.TSI18n.t("home.auth.accountActive") : window.TSI18n.t("home.login");
-    $("signupBtn").innerHTML = signedIn ? window.TSI18n.t("home.auth.logout") + " <span>↗</span>" : window.TSI18n.t("home.cta.button") + " <span>↗</span>;
+    $("signupBtn").innerHTML = signedIn ? window.TSI18n.t("home.auth.logout") + " <span>↗</span>" : window.TSI18n.t("home.cta.button") + " <span>↗</span>";
     if (event === "SIGNED_IN") {
       closeAuth();
       showToast(window.TSI18n.t("home.toast.loginSuccess"));
