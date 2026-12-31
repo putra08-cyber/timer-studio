@@ -659,4 +659,6 @@ window.TS_LOCALES.id = Object.freeze({
   "remote.fullscreen.exit": "⤢ Keluar Fullscreen",
   "remote.fullscreen.unsupported": "Fullscreen browser tidak didukung perangkat ini. Layout tetap responsif.",
   "remote.fullscreen.denied": "Fullscreen ditolak browser. Coba melalui menu browser atau gunakan mode layar biasa.",
+  "remote.eyebrow": "TIMER STUDIO · REMOTE",
+  "remote.realtime": "⚡ Realtime",
 });
