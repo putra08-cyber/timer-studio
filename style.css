@@ -9,3 +9,7 @@
 }
 .btn-primary::before{content:"✦";font-size:1.05em}
 .control-main::before{content:"▶";font-size:1.05em;margin-right:6px}
+
+/* Unified Timer Studio wordmark asset */
+.brand-logo-img{display:block;width:clamp(142px,15vw,190px);height:auto;max-height:38px;object-fit:contain;object-position:left center}
+.brand{display:flex;align-items:center;min-width:0}
