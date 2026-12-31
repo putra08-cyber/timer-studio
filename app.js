@@ -61,76 +61,16 @@
   $("learnBtn").addEventListener("click", () => $("features").scrollIntoView({behavior:"smooth"}));
   $("menuBtn").addEventListener("click", () => $("mobileNav").classList.toggle("open"));
   $("mobileNav").querySelectorAll("a").forEach(a => a.addEventListener("click",() => $("mobileNav").classList.remove("open")));
-  $("loginBtn").addEventListener("click",() => openAuth("login"));
-  $("signupBtn").addEventListener("click", async () => {
-    const { data } = await supabaseClient.auth.getSession();
-    if (data.session) await supabaseClient.auth.signOut();
-    else openAuth("signup");
-  });
-  $("ctaSignup").addEventListener("click", () => openAuth("signup"));
-  const authOverlay = $("authOverlay"), authLoginTab = $("authLoginTab"), authSignupTab = $("authSignupTab");
-  let authMode = "login";
-  function openAuth(mode) { authMode=mode; updateAuth(); authOverlay.classList.add("open"); authOverlay.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
-  function closeAuth() { authOverlay.classList.remove("open"); authOverlay.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
-  function updateAuth() {
-    const signup=authMode==="signup"; authLoginTab.classList.toggle("active",!signup); authSignupTab.classList.toggle("active",signup);
-    $("authTitle").textContent=signup?"Mulai perjalanan Anda.":"Selamat datang.";
-    $("authSubtitle").textContent=signup?"Buat akun untuk menyiapkan ruang timer.":"Masuk untuk mengelola ruang timer Anda.";
-    $("authName").hidden=!signup; $("authName").required=signup; $("authNameLabel").hidden=!signup;
-    $("authPassword").autocomplete=signup?"new-password":"current-password";
-    $("authSubmit").innerHTML=signup?"Buat akun <span>→</span>":"Masuk <span>→</span>";
-    $("authFoot").innerHTML=signup?'Sudah punya akun? <button id="authSwitch">Masuk</button>':'Belum punya akun? <button id="authSwitch">Daftar gratis</button>';
-    $("authSwitch").addEventListener("click",()=>openAuth(signup?"login":"signup"));
-  }
-  authLoginTab.addEventListener("click",()=>{authMode="login";updateAuth();});
-  authSignupTab.addEventListener("click",()=>{authMode="signup";updateAuth();});
+  $("loginBtn").addEventListener("click",() => openAuth());
+  $("signupBtn").addEventListener("click",async()=>{const {data}=await supabaseClient.auth.getSession();if(data.session)await supabaseClient.auth.signOut();else openAuth()});
+  $("ctaSignup").addEventListener("click",() => openAuth());
+  const authOverlay=$("authOverlay");
+  function openAuth(){authOverlay.classList.add("open");authOverlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+  function closeAuth(){authOverlay.classList.remove("open");authOverlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
   $("authClose").addEventListener("click",closeAuth);
-  authOverlay.addEventListener("click",e=>{if(e.target===authOverlay)closeAuth();});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();$("mobileNav").classList.remove("open");}});
-  $("togglePassword").addEventListener("click",()=>{const field=$("authPassword");field.type=field.type==="password"?"text":"password";});
-  $("authForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const email = $("authEmail").value.trim();
-    const password = $("authPassword").value;
-    const fullName = $("authName").value.trim();
-    const submitButton = $("authSubmit");
-    submitButton.disabled = true;
-    submitButton.textContent = authMode === "signup" ? "Membuat akun..." : "Memproses...";
-    try {
-      if (authMode === "signup") {
-        const { data, error } = await supabaseClient.auth.signUp({
-          email, password, options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin }
-        });
-        if (error) throw error;
-        if (data.session) {
-          closeAuth();
-          showToast("Akun berhasil dibuat. Selamat datang di Timer Studio!");
-        } else {
-          showToast("Pendaftaran berhasil. Silakan cek email untuk konfirmasi akun.");
-        }
-      } else {
-        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        closeAuth();
-        showToast("Berhasil masuk ke Timer Studio.");
-      }
-    } catch (error) {
-      showToast(error.message || "Autentikasi gagal. Silakan coba lagi.");
-    } finally {
-      submitButton.disabled = false;
-      updateAuth();
-    }
-  });
-  $("googleBtn").addEventListener("click", async () => {
-    try {
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: "google", options: { redirectTo: window.location.origin }
-      });
-      if (error) throw error;
-    } catch (error) {
-      showToast(error.message || "Google login belum dapat digunakan.");
-    }
-  });
+  authOverlay.addEventListener("click",e=>{if(e.target===authOverlay)closeAuth()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();$("mobileNav").classList.remove("open")}});
+  $("googleBtn").addEventListener("click",async()=>{try{if(!supabaseClient)throw new Error("Koneksi Supabase belum tersedia.");const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});if(error)throw error}catch(error){showToast(error.message||"Google login belum dapat digunakan.")}});
   if (supabaseClient) supabaseClient.auth.onAuthStateChange((event, session) => {
     const signedIn = Boolean(session?.user);
     $("loginBtn").textContent = signedIn ? "Akun aktif" : "Masuk";
@@ -143,7 +83,7 @@
     if (event === "SIGNED_OUT") showToast("Anda telah keluar.");
   });
 
-  $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("login");});
-  $("mobileSignup").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth("signup");});
+  $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth();});
+  $("mobileSignup").addEventListener("click",async()=>{$("mobileNav").classList.remove("open");const {data}=await supabaseClient.auth.getSession();if(data.session)await supabaseClient.auth.signOut();else openAuth();});
   render();
 })();
