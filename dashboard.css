@@ -560,3 +560,27 @@ img,svg,video,canvas{max-width:100%}
   flex:0 0 auto!important;
   white-space:nowrap!important;
 }
+
+/* Keep the left settings zone and right preview zone equal-height on Landscape devices. */
+@media (orientation:landscape){
+  .room-config-columns{
+    align-items:stretch!important;
+    grid-auto-rows:minmax(0,1fr)!important;
+  }
+  .room-config-columns>.room-settings-zone,
+  .room-config-columns>.room-preview-zone{
+    height:100%!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    align-self:stretch!important;
+  }
+  .room-config-columns>.room-settings-zone{
+    justify-content:space-between!important;
+  }
+  .room-config-columns>.room-preview-zone>.room-preset-area{
+    flex:1 1 auto!important;
+    height:100%!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+  }
+}
