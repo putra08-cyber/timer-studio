@@ -349,7 +349,7 @@ img,svg,video,canvas{max-width:100%}
 .room-card:has(>.room-config-columns)>.room-config-save{border-radius:11px}
 
 /* Preview heading anchored at the upper-left of the preview zone */
-.room-config-columns .room-preview-zone>.room-preset-area .room-preset-head{display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;width:100%;margin:0 0 8px;}
+.room-config-columns .room-preview-zone>.room-preset-area .room-preset-head{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;text-align:left;width:100%;margin:0 0 8px;}
 .room-config-columns .room-preview-zone>.room-preset-area .room-preset-head>span{display:block;text-align:left;margin:0}
 
 /* Eye icon at the top-left corner inside the timer preview card */
