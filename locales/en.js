@@ -668,4 +668,5 @@ window.TS_LOCALES.en = Object.freeze({
   "settings.sound.short3": "Short 3",
   "settings.sound.long1": "Long 1",
   "display.progress.label": "Show progress",
+  "settings.workspace.name.placeholder": "My workspace",
 });
