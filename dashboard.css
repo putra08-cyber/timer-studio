@@ -584,3 +584,7 @@ img,svg,video,canvas{max-width:100%}
     box-sizing:border-box!important;
   }
 }
+/* Compact the grouped identity header so the Activity controls sit closer. */
+.room-card:has(>.room-header-group)>.room-config-columns{margin-top:0!important}
+.room-card:has(>.room-header-group)>.room-header-group{gap:0!important}
+.room-card:has(>.room-header-group)>.room-header-group>.room-name{margin-top:2px!important}
