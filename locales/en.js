@@ -659,4 +659,6 @@ window.TS_LOCALES.en = Object.freeze({
   "remote.fullscreen.exit": "⤢ Exit fullscreen",
   "remote.fullscreen.unsupported": "Fullscreen is not supported by this browser on this device. The layout remains responsive.",
   "remote.fullscreen.denied": "Fullscreen was blocked by the browser. Try using the browser menu or continue in normal screen mode.",
+  "remote.eyebrow": "TIMER STUDIO · REMOTE",
+  "remote.realtime": "⚡ Realtime",
 });
