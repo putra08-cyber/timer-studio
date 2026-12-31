@@ -584,3 +584,39 @@ img,svg,video,canvas{max-width:100%}
     box-sizing:border-box!important;
   }
 }
+
+/* Bound each expanded timer-room editor to the device viewport.
+   Keep the room heading and Save action accessible; scroll only the settings content if needed. */
+.room-card:has(>.room-config-columns){
+  max-height:calc(100dvh - 16px)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.room-card:has(>.room-config-columns)>.room-config-columns{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+.room-card:has(>.room-config-columns)>.room-config-save{
+  flex:0 0 auto!important;
+  position:relative!important;
+  z-index:1;
+}
+@media (orientation:landscape){
+  .room-card:has(>.room-config-columns)>.room-config-columns{
+    align-items:stretch!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone,
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone{
+    min-height:0!important;
+  }
+}
+@media (orientation:portrait){
+  .room-card:has(>.room-config-columns){
+    max-height:calc(100dvh - 12px)!important;
+  }
+}
