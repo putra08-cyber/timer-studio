@@ -216,7 +216,46 @@ applyTheme(readTheme());
 const fullBtn=$("fullscreenToggle");
 function syncFullscreen(){fullBtn.textContent=document.fullscreenElement?"⤢ Keluar layar penuh":"⛶ Layar penuh"}
 fullBtn.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector(".stage").requestFullscreen()}catch(e){console.warn("Fullscreen unavailable",e)}});
+
 document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
+
+/* Keep the Display screen awake where the browser supports Screen Wake Lock.
+   Isolated from timer countdown and room synchronization logic. */
+let displayWakeLock=null, wakeLockUnsupportedNotified=false;
+function showWakeLockNotice(message){
+ let notice=document.getElementById("displayWakeLockNotice");
+ if(!notice){
+  notice=document.createElement("div");notice.id="displayWakeLockNotice";
+  notice.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,560px);padding:10px 14px;border-radius:12px;background:rgba(20,30,45,.92);color:#f4f6fa;font:500 13px/1.45 system-ui,sans-serif;text-align:center;box-shadow:0 6px 24px #0005;";
+  document.body.appendChild(notice);
+ }
+ notice.textContent=message;notice.hidden=false;
+}
+function hideWakeLockNotice(){const notice=document.getElementById("displayWakeLockNotice");if(notice)notice.hidden=true}
+async function requestDisplayWakeLock(){
+ if(document.visibilityState!=="visible")return;
+ if(!("wakeLock" in navigator)){
+  if(!wakeLockUnsupportedNotified){
+   wakeLockUnsupportedNotified=true;
+   showWakeLockNotice("Perangkat/browser belum mendukung layar tetap menyala. Atur Screen timeout HP agar lebih lama saat menggunakan Display.");
+  }
+  return;
+ }
+ try{
+  if(displayWakeLock&&!displayWakeLock.released)return;
+  displayWakeLock=await navigator.wakeLock.request("screen");
+  displayWakeLock.addEventListener("release",()=>{displayWakeLock=null});
+  hideWakeLockNotice();
+ }catch(error){
+  console.warn("Screen Wake Lock tidak dapat diaktifkan:",error);
+  showWakeLockNotice("Layar tetap menyala tidak dapat diaktifkan. Periksa mode hemat baterai atau pengaturan sleep perangkat.");
+ }
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")requestDisplayWakeLock()});
+window.addEventListener("pageshow",requestDisplayWakeLock);
+window.addEventListener("focus",requestDisplayWakeLock);
+requestDisplayWakeLock();
+
 document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="f"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=="INPUT"&&e.target.tagName!=="SELECT"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();fullBtn.click()}});
 $("themeToggle").addEventListener("click",()=>{$("themePanel").hidden=!$("themePanel").hidden});
 $("saveTheme").addEventListener("click",()=>{const t={theme:$("themeSelect").value,size:$("sizeSelect").value,progress:$("progressToggle").checked};localStorage.setItem(themeKey,JSON.stringify(t));applyTheme(t);warned.clear();$("themePanel").hidden=true});
