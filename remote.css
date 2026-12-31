@@ -1211,3 +1211,6 @@ header::after{height:2px;filter:drop-shadow(0 0 5px var(--neon-cyan))}
  .remote-shell .control-card .adjust-grid button{font-size:clamp(12px,2dvh,15px)!important;}
  .remote-shell .control-card .undo-control,.remote-shell .control-card .lock-control{font-size:clamp(11px,1.8dvh,14px)!important;}
 }
+
+/* Shared Timer Studio logo lockup */
+.brand-lockup .brand-logo-img{display:block;width:clamp(150px,17vw,205px);height:auto;max-height:42px;object-fit:contain}
