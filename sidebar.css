@@ -166,3 +166,87 @@ html[data-theme="light"] .sidebar{background:#e5ebef;border-color:#d5dfe3}html[d
     display: none !important;
   }
 }
+
+
+/* Portrait navigation: one unified horizontal scroller for every menu item.
+   The shared wrapper prevents the Workspace and Preferences groups from
+   competing for separate grid columns on narrow viewports. */
+@media (orientation: portrait) {
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    row-gap: 10px;
+    overflow: hidden;
+  }
+  .sidebar .brand { grid-column: 1; grid-row: 1; }
+  .sidebar .sidebar-toggle,
+  .shell.sidebar-collapsed .sidebar .sidebar-toggle { display: none !important; }
+
+  .sidebar .sidebar-nav-scroll {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1px 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidebar .sidebar-nav-scroll::-webkit-scrollbar { display: none; }
+  .sidebar .sidebar-nav-scroll .nav-caption { display: none !important; }
+  .sidebar .sidebar-nav-scroll nav,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav {
+    display: contents;
+    width: auto;
+    overflow: visible;
+  }
+  .sidebar .sidebar-nav-scroll nav a,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: max-content;
+    min-height: 38px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    white-space: nowrap;
+    font-size: 11px;
+    border-radius: 11px;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-label,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-label {
+    display: inline !important;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-icon,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-count,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-count {
+    position: static;
+    margin-left: 2px;
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    gap: 5px;
+  }
+}
