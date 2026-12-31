@@ -46,7 +46,7 @@ body[data-theme="light"] #appearanceForm .toggle-row{background:linear-gradient(
 @keyframes profileSaveSpin{to{transform:rotate(360deg)}}
 #profileForm .notice{min-height:22px;margin-top:12px;padding:10px 13px;border-radius:11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:9px;opacity:0;transform:translateY(-4px);transition:opacity .22s,transform .22s;background:transparent;border:1px solid transparent}
 #profileForm .notice.show{opacity:1;transform:translateY(0)}
-#profileForm .notice.success{background:color-mix(in srgb,#35d6ad 9%,var(--panel2));border-color:color-mix(in srgb,#35d6ad 22%,var(--line));color:#45dcb8}
+#profileForm .notice.success{background:color-mix(in srgb,var(--mint) 9%,var(--panel2));border-color:color-mix(in srgb,var(--mint) 22%,var(--line));color:var(--mint)}
 #profileForm .notice.error{background:color-mix(in srgb,#ef6478 9%,var(--panel2));border-color:color-mix(in srgb,#ef6478 25%,var(--line));color:#ff9caa}
 #profileForm .notice svg{width:16px;height:16px;flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){#profileForm .primary,#profileForm .notice{transition:none!important}#profileForm .primary.is-saving .save-icon{animation:none!important}}
@@ -54,7 +54,7 @@ body[data-theme="light"] #appearanceForm .toggle-row{background:linear-gradient(
 #appearanceForm .primary:disabled,#timerForm .primary:disabled,#workspaceForm .primary:disabled{cursor:default;opacity:.58;box-shadow:none;filter:none;transform:none}
 #appearanceForm .primary:disabled:hover,#timerForm .primary:disabled:hover,#workspaceForm .primary:disabled:hover{cursor:default;transform:none;border-color:var(--mint);box-shadow:none;filter:none}
 #appearanceForm .notice,#timerForm .notice,#workspaceForm .notice{min-height:22px;margin-top:12px;padding:10px 13px;border-radius:11px;font-size:12px;font-weight:600}
-#appearanceForm .notice.success,#timerForm .notice.success,#workspaceForm .notice.success{background:color-mix(in srgb,#35d6ad 9%,var(--panel2));border:1px solid color-mix(in srgb,#35d6ad 22%,var(--line));color:#45dcb8}
+#appearanceForm .notice.success,#timerForm .notice.success,#workspaceForm .notice.success{background:color-mix(in srgb,var(--mint) 9%,var(--panel2));border:1px solid color-mix(in srgb,var(--mint) 22%,var(--line));color:var(--mint)}
 #appearanceForm .notice.error,#timerForm .notice.error,#workspaceForm .notice.error{background:color-mix(in srgb,#ef6478 9%,var(--panel2));border:1px solid color-mix(in srgb,#ef6478 25%,var(--line));color:#ff9caa}
 /* Premium refinement: Profil pengguna, Preferensi timer, dan Workspace & akun */
 #profileForm .fields,#timerForm .fields,#workspaceForm .fields{gap:14px}
