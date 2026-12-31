@@ -595,3 +595,6 @@ img,svg,video,canvas{max-width:100%}
   min-width:48px!important;
 }
 .room-config-columns .room-basic-settings>.time-group small{white-space:nowrap!important;flex:0 0 auto!important;}
+
+/* The explicit display:block on preview logo overrides the browser hidden attribute. */
+.room-config-columns .room-preset-preview .room-preview-logo[hidden]{display:none!important;}
