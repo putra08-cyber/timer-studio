@@ -85,5 +85,6 @@
 
   $("mobileLogin").addEventListener("click",()=>{$("mobileNav").classList.remove("open");openAuth();});
   $("mobileSignup").addEventListener("click",async()=>{$("mobileNav").classList.remove("open");const {data}=await supabaseClient.auth.getSession();if(data.session)await supabaseClient.auth.signOut();else openAuth();});
+  window.addEventListener("timerstudio:languagechange", render);
   render();
 })();
