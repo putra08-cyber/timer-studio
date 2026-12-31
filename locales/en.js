@@ -277,6 +277,7 @@ window.TS_LOCALES.en = Object.freeze({
   "home.preview.live": "LIVE",
   "home.preview.duration": "DURATION",
   "home.visual.caption": "YOUR TIME. YOUR STAGE.",
+  "home.footer.copyright": "© 2026 Timer Studio",
   "sidebar.workspace": "WORKSPACE",
   "sidebar.personalWorkspace": "Personal workspace",
   "sidebar.preferences": "PREFERENCES",
