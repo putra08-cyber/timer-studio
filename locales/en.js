@@ -658,4 +658,7 @@ window.TS_LOCALES.en = Object.freeze({
   "settings.page.title": "Settings — Timer Studio",
   "settings.msg.profileSaveFailed": "Failed to save profile: {message}",
   "settings.msg.workspaceSaveFailed": "Failed to save workspace name: {message}",
+  "dash.unit.minutes": "minutes",
+  "dash.room.sample1.name": "Main Presentation",
+  "dash.room.sample2.name": "Q&A Session",
 });
