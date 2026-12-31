@@ -691,9 +691,9 @@ img,svg,video,canvas{max-width:100%}
 
 /* Dashboard activity selector: chips provide the visible, direct interaction. */
 .activity-tools #activityFilter{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.activity-chip[aria-pressed="true"]{border-color:var(--mint,#43d9b5);background:#19352f;color:#83f0d5;box-shadow:0 0 0 1px rgba(67,217,181,.12)}
+.activity-chip[aria-pressed="true"]{border-color:var(--mint,#43d9b5);background:color-mix(in srgb,var(--mint,#43d9b5) 16%,transparent);color:var(--mint,#43d9b5);box-shadow:0 0 0 1px color-mix(in srgb,var(--mint,#43d9b5) 12%,transparent)}
 .activity-chip{cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.activity-chip:hover{border-color:#3b8d79;background:#192b2c}
+.activity-chip:hover{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent)}
 .room-tools .filter-btn{min-width:132px;max-width:190px;padding:9px 28px 9px 11px;border:1px solid #2a3949;border-radius:10px;background:#141e29;color:#b9c7d4;cursor:pointer;font-size:11px}
 .room-tools .filter-btn:focus-visible,.activity-chip:focus-visible{outline:2px solid var(--mint,#43d9b5);outline-offset:2px}
 @media(max-width:600px){.room-tools{flex-wrap:wrap}.room-tools .search{flex:1;min-width:0}.room-tools .search input{width:100%;min-width:0}.room-tools .filter-btn{min-width:115px;max-width:100%}.activity-chips{gap:6px}.activity-chip{padding:6px 9px}}
@@ -735,8 +735,8 @@ img,svg,video,canvas{max-width:100%}
 .sidebar nav a.active .nav-icon svg{stroke-width:2}
 .shell.sidebar-collapsed .sidebar nav a{border-radius:12px}
 .shell.sidebar-collapsed .sidebar nav a .nav-icon{display:flex;align-items:center;justify-content:center;width:38px!important;height:38px;flex:0 0 38px!important;border:1px solid #243645;border-radius:11px;background:#111b26;color:#8ca3b5}
-.shell.sidebar-collapsed .sidebar nav a.active .nav-icon{border-color:#28594e;background:linear-gradient(145deg,#1b3b34,#152a29);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(67,217,181,.08)}
-.shell.sidebar-collapsed .sidebar nav a:hover .nav-icon{border-color:#3b8d79;color:#75e8ce}
+.shell.sidebar-collapsed .sidebar nav a.active .nav-icon{border-color:color-mix(in srgb,var(--mint) 55%,#243645);background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 20%,#111b26),color-mix(in srgb,var(--mint) 9%,#152a29));color:var(--mint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 8%,transparent)}
+.shell.sidebar-collapsed .sidebar nav a:hover .nav-icon{border-color:var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,#111b26)}
 .shell.sidebar-collapsed .sidebar nav a .nav-count{right:0;top:0;z-index:1}
 
 /* Unified brand logo for expanded/collapsed sidebar */
