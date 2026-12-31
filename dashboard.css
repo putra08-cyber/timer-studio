@@ -621,78 +621,59 @@ img,svg,video,canvas{max-width:100%}
   }
 }
 
-/* Fit the entire expanded room editor inside the device viewport WITHOUT internal scrolling.
-   Compact the controls progressively for shorter screens. */
-.room-card:has(>.room-config-columns){
-  max-height:100dvh!important;
-  min-height:0!important;
-  overflow:hidden!important;
-}
-.room-card:has(>.room-config-columns)>.room-config-columns{
-  flex:1 1 auto!important;
-  min-height:0!important;
-  overflow:hidden!important;
-}
-.room-card:has(>.room-config-columns)>.room-config-save{
-  flex:0 0 auto!important;
-}
-.room-card:has(>.room-config-columns) .room-settings-zone{
-  min-height:0!important;
-  gap:clamp(3px,1dvh,8px)!important;
-}
-.room-card:has(>.room-config-columns) .room-basic-settings,
-.room-card:has(>.room-config-columns) .room-warning-settings,
-.room-card:has(>.room-config-columns) .room-start-countdown-settings,
-.room-card:has(>.room-config-columns) .room-preset-area{
-  padding:clamp(4px,0.9dvh,9px)!important;
-}
-.room-card:has(>.room-config-columns) .room-warning-row{
-  margin:clamp(1px,0.45dvh,4px) 0!important;
-}
-.room-card:has(>.room-config-columns) .room-preset-area{
-  min-height:0!important;
-  height:100%!important;
-  gap:clamp(2px,0.7dvh,7px)!important;
-}
-.room-card:has(>.room-config-columns) .room-preset-preview{
-  min-height:0!important;
-  flex:1 1 0!important;
-  margin:0!important;
-}
-.room-card:has(>.room-config-columns)>.room-config-save{
-  margin-top:clamp(3px,0.6dvh,8px)!important;
-  padding:clamp(5px,0.9dvh,10px)!important;
-}
-@media (orientation:landscape) and (max-height:760px){
-  .room-card:has(>.room-config-columns){padding:clamp(5px,1dvh,10px)!important;gap:clamp(3px,0.7dvh,7px)!important}
-  .room-card:has(>.room-config-columns) .room-name{margin-top:clamp(1px,0.4dvh,5px)!important}
-  .room-card:has(>.room-config-columns) .room-warning-heading{margin-bottom:2px!important}
-  .room-card:has(>.room-config-columns) .room-actions .icon-action{flex-basis:clamp(26px,4.8dvh,36px)!important;width:clamp(26px,4.8dvh,36px)!important;height:clamp(26px,4.8dvh,36px)!important;min-width:clamp(26px,4.8dvh,36px)!important;min-height:clamp(26px,4.8dvh,36px)!important}
-  .room-card:has(>.room-config-columns) .room-actions .icon-action img{width:clamp(17px,3.3dvh,23px)!important;height:clamp(17px,3.3dvh,23px)!important}
-  .room-card:has(>.room-config-columns) .room-preset-strip{padding:2px 0!important}
-  .room-card:has(>.room-config-columns) .room-preset-thumb{min-height:clamp(22px,5dvh,35px)!important}
-}
-@media (orientation:portrait){
+
+/* Corrected compact fit for expanded timer cards on short landscape screens.
+   Constrain the whole card to space below the dashboard page heading; no inner scroll. */
+@media (orientation:landscape) and (max-width:900px){
   .room-card:has(>.room-config-columns){
-    max-height:100dvh!important;
-    padding:clamp(4px,0.8dvh,8px)!important;
-    gap:clamp(2px,0.5dvh,5px)!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto!important;
+    max-height:calc(100dvh - 125px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    padding:clamp(5px,1.1dvh,9px)!important;
+    gap:clamp(3px,0.7dvh,6px)!important;
+    align-items:stretch!important;
+    box-sizing:border-box!important;
   }
+  .room-card:has(>.room-config-columns)>.room-top{grid-row:1!important;min-height:0!important}
+  .room-card:has(>.room-config-columns)>.room-name{grid-row:2!important;margin:clamp(1px,0.3dvh,3px) 0!important;font-size:clamp(11px,2.1dvh,14px)!important}
   .room-card:has(>.room-config-columns)>.room-config-columns{
-    display:flex!important;
-    flex-direction:column!important;
-    gap:clamp(2px,0.5dvh,5px)!important;
+    grid-row:3!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:clamp(4px,0.8vw,8px)!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+    margin:0!important;
   }
-  .room-card:has(>.room-config-columns) .room-settings-zone{
-    gap:clamp(2px,0.4dvh,4px)!important;
+  .room-card:has(>.room-config-columns) .room-settings-zone,
+  .room-card:has(>.room-config-columns) .room-preview-zone{
+    min-height:0!important;
+    height:100%!important;
+    overflow:hidden!important;
+    gap:clamp(3px,0.6dvh,6px)!important;
   }
+  .room-card:has(>.room-config-columns) .room-basic-settings,
+  .room-card:has(>.room-config-columns) .room-warning-settings,
+  .room-card:has(>.room-config-columns) .room-start-countdown-settings,
   .room-card:has(>.room-config-columns) .room-preset-area{
-    flex:1 1 0!important;
+    padding:clamp(3px,0.65dvh,6px)!important;
+    min-height:0!important;
   }
-}
-@media (max-height:560px){
-  .room-card:has(>.room-config-columns) .room-desc{display:none!important}
-  .room-card:has(>.room-config-columns) .room-top>.room-icon{width:clamp(24px,4dvh,34px)!important;height:clamp(24px,4dvh,34px)!important;flex-basis:clamp(24px,4dvh,34px)!important;font-size:clamp(14px,2.8dvh,20px)!important}
-  .room-card:has(>.room-config-columns) .room-top-clock .clock{font-size:clamp(13px,2.8dvh,20px)!important}
-  .room-card:has(>.room-config-columns) .room-config-save span{font-size:clamp(8px,1.7dvh,11px)!important}
+  .room-card:has(>.room-config-columns) .room-warning-row{margin:clamp(1px,0.25dvh,2px) 0!important;gap:3px!important}
+  .room-card:has(>.room-config-columns) .room-preset-area{height:100%!important;gap:clamp(2px,0.4dvh,4px)!important}
+  .room-card:has(>.room-config-columns) .room-preset-preview{min-height:0!important;flex:1 1 0!important;margin:0!important}
+  .room-card:has(>.room-config-columns)>.room-config-save{
+    grid-row:4!important;
+    width:100%!important;
+    margin:0!important;
+    padding:clamp(4px,0.7dvh,7px)!important;
+    min-height:0!important;
+  }
 }
