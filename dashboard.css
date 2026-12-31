@@ -834,3 +834,19 @@ body[data-theme="light"] .shell.sidebar-collapsed .sidebar-toggle{background:#f4
 body[data-theme="light"] .shell.sidebar-collapsed .sidebar-toggle:hover{background:color-mix(in srgb,var(--mint) 9%,#f4f8fa)!important;border-color:color-mix(in srgb,var(--mint) 45%,#d3e0e6)!important;color:var(--mint)!important}
 body[data-theme="light"] .shell.sidebar-collapsed .profile{border-color:#d5e0e5!important}
 body[data-theme="light"] .shell.sidebar-collapsed .avatar{background:#e6edf2!important;border:1px solid #d2dee5;color:#536a7c!important}
+
+/* LIGHT THEME — selected timer preset must clearly use the chosen accent */
+body[data-theme="light"] .room-preset-thumb.active{
+  border:2px solid var(--mint)!important;
+  background:color-mix(in srgb,var(--mint) 10%,#f9fbfc)!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--mint) 34%,transparent),
+             0 0 0 3px color-mix(in srgb,var(--mint) 13%,transparent),
+             0 2px 7px #26374612!important;
+}
+body[data-theme="light"] .room-preset-thumb.active>span{
+  color:color-mix(in srgb,var(--mint) 78%,#263746);
+}
+body[data-theme="light"] .room-preset-thumb:not(.active){
+  border-color:#d7e0e5!important;
+  box-shadow:0 1px 3px #26374608!important;
+}
