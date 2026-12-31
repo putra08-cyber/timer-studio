@@ -748,15 +748,15 @@ img,svg,video,canvas{max-width:100%}
 .shell.sidebar-collapsed .sidebar .brand{justify-content:center}
 
 /* Account appearance settings: theme and accent are applied from saved user preferences. */
-body[data-theme="light"]{color-scheme:light;--bg:#f2f5f8;--panel:#ffffff;--panel2:#f8fafc;--line:#d9e1e9;--text:#172331;--muted:#667789}
-body[data-theme="light"] .sidebar{background:#eaf0f5;border-color:#d9e1e9}
-body[data-theme="light"] .workspace,body[data-theme="light"] .room-card,body[data-theme="light"] .stat-card,body[data-theme="light"] .stats article,body[data-theme="light"] .activity-card{background:#fff;border-color:#d9e1e9}
+body[data-theme="light"]{color-scheme:light;--bg:#edf1f3;--panel:#f7f9f9;--panel2:#f0f3f4;--line:#d5dfe3;--text:#293541;--muted:#73818c}
+body[data-theme="light"] .sidebar{background:#e5ebef;border-color:#d5dfe3}
+body[data-theme="light"] .workspace,body[data-theme="light"] .room-card,body[data-theme="light"] .stat-card,body[data-theme="light"] .stats article,body[data-theme="light"] .activity-card{background:#f7f9f9;border-color:#d5dfe3}
 body[data-theme="light"] .main,body[data-theme="light"] .shell{background:var(--bg);color:var(--text)}
-body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea{background:#f7f9fb;border-color:#d2dce6;color:#172331}
-body[data-theme="light"] button:not(.primary):not(.danger){background:#f7f9fb;color:#253443;border-color:#d2dce6}
+body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea{background:#f1f4f5;border-color:#d1dce0;color:#293541}
+body[data-theme="light"] button:not(.primary):not(.danger){background:#f1f4f5;color:#35424d;border-color:#d1dce0}
 body[data-theme="light"] .sidebar nav a{color:#526477}
-body[data-theme="light"] .sidebar nav a.active{background:#d9f5ed;color:#087e63}
-body[data-theme="light"] .room-config-columns>*,body[data-theme="light"] .room-settings-group,body[data-theme="light"] .room-preview-zone{background:#f8fafc;border-color:#d9e1e9}
+body[data-theme="light"] .sidebar nav a.active{background:color-mix(in srgb,var(--mint) 12%,#edf1f3);color:color-mix(in srgb,var(--mint) 78%,#35424d)}
+body[data-theme="light"] .room-config-columns>*,body[data-theme="light"] .room-settings-group,body[data-theme="light"] .room-preview-zone{background:#f1f4f5;border-color:#d5dfe3}
 body.no-motion *,body.no-motion *::before,body.no-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 
 /* Accent consistency pass for collapsed Dashboard sidebar */
