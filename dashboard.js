@@ -93,4 +93,5 @@ channel=sb.channel("timer-rooms-"+uid).on("postgres_changes",{event:"*",schema:"
 sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_OUT"||!s)location.replace("index.html")});
 document.querySelector(".profile-menu").addEventListener("click",async()=>{const{error}=await sb.auth.signOut();if(error)toast(error.message);else location.replace("index.html")});
 window.addEventListener("storage",e=>{if(uid&&e.key===key()&&e.newValue){rooms=JSON.parse(e.newValue);render()}});
+window.addEventListener("timerstudio:languagechange",()=>{render();});
 })();
