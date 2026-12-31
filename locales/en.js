@@ -662,4 +662,10 @@ window.TS_LOCALES.en = Object.freeze({
   "dash.room.sample1.name": "Main Presentation",
   "dash.room.sample2.name": "Q&A Session",
   "help.hero.eyebrow": "TIMER STUDIO · HELP CENTER",
+  "dash.sample.minutes": "minutes",
+  "settings.sound.short1": "Short 1",
+  "settings.sound.short2": "Short 2",
+  "settings.sound.short3": "Short 3",
+  "settings.sound.long1": "Long 1",
+  "display.progress.label": "Show progress",
 });
