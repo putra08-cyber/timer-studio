@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131a">
+<title>Pusat Bantuan — Timer Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{const p=JSON.parse(localStorage.getItem("timerStudioAppearanceCache")||"null");if(p){const theme=p.theme==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):(p.theme||"dark");document.documentElement.dataset.theme=theme;const colors=theme==="light"?({mint:"#008a70",blue:"#2563eb",purple:"#7c3aed",amber:"#b45309"}):({mint:"#45e0bd",blue:"#60a5fa",purple:"#b7a0ff",amber:"#f2c879"});document.documentElement.style.setProperty("--mint",colors[p.accent]||colors.mint)}}catch{}</script>
+<link rel="stylesheet" href="dashboard.css?v=light-text-contrast-20261231">
+<link rel="stylesheet" href="sidebar.css?v=portrait-icon-label-stack-20261231">
+<link rel="stylesheet" href="bantuan.css?v=1">
+<link rel="icon" type="image/svg+xml" href="assets/logo-timerstudio-icon.svg">
+</head>
+<body>
+<div class="shell" id="helpShell"><script>try{if(localStorage.getItem("timerStudioDashboardSidebarCollapsed")==="1")document.currentScript.parentElement.classList.add("sidebar-collapsed")}catch{}</script>
+<script src="sidebar.js?v=help-menu-20261231"></script>
+<main class="main help-main">
+<header class="topbar"><div class="crumb"><span>Workspace saya</span><b>/</b><strong>Pusat Bantuan</strong></div></header>
+<section class="help-hero">
+<div class="help-hero-copy"><div class="eyebrow">TIMER STUDIO · HELP CENTER</div><h1>Pusat bantuan<span class="mint">.</span></h1><p>Panduan ringkas untuk menyiapkan timer, menghubungkan Display, dan mengendalikan sesi melalui Remote.</p>
+<div class="help-search"><span aria-hidden="true">⌕</span><input id="helpSearch" type="search" placeholder="Cari panduan atau pertanyaan…" aria-label="Cari panduan bantuan"><button id="clearSearch" type="button" hidden>×</button></div>
+<div class="help-search-hint" id="searchHint">Ketik kata kunci, misalnya “Display”, “suara”, atau “sinkron”.</div></div>
+<div class="help-hero-art" aria-hidden="true"><div class="help-orbit orbit-one"></div><div class="help-orbit orbit-two"></div><div class="help-clock"><span>SESSION TIMER</span><strong>15:00</strong><i>● READY</i></div><div class="help-bubble bubble-top">↗ Display</div><div class="help-bubble bubble-bottom">⚡ Realtime</div></div>
+</section>
+<section class="help-section" id="quickstart"><div class="help-section-head"><div><div class="eyebrow">MULAI DI SINI</div><h2>Mulai menggunakan Timer Studio</h2><p>Ikuti alur dasar untuk menyiapkan sesi timer.</p></div><span class="help-section-icon">✦</span></div>
+<div class="help-steps">
+<article class="help-step"><span class="step-number">01</span><div class="step-icon">▦</div><h3>Buat ruang timer</h3><p>Buka Dashboard, pilih <b>Buat ruang timer</b>, lalu tentukan nama sesi dan durasi awal.</p></article>
+<article class="help-step"><span class="step-number">02</span><div class="step-icon">◷</div><h3>Siapkan sesi</h3><p>Kelola ruang timer dan aktivitas. Periksa nama serta durasi agar sesuai dengan agenda.</p></article>
+<article class="help-step"><span class="step-number">03</span><div class="step-icon">▣</div><h3>Tampilkan Display</h3><p>Gunakan halaman Display pada layar audiens. Hubungkan dengan kode pairing dari Dashboard jika diminta.</p></article>
+<article class="help-step"><span class="step-number">04</span><div class="step-icon">⌁</div><h3>Kendalikan melalui Remote</h3><p>Buka Remote pada perangkat pengendali untuk memulai, menjeda, reset, atau menyesuaikan waktu.</p></article>
+</div></section>
+<section class="help-section help-grid-section"><div class="help-section-head"><div><div class="eyebrow">FITUR UTAMA</div><h2>Panduan fitur</h2><p>Kenali fungsi utama di setiap bagian workspace.</p></div></div>
+<div class="help-topic-grid">
+<article class="help-topic" data-search="dashboard ruang timer buat tambah edit nama durasi hapus"><div class="topic-icon mint-topic">▦</div><div><h3>Dashboard & ruang timer</h3><p>Dashboard menjadi tempat mengelola ruang timer, melihat ringkasan, mencari ruang, dan mengelompokkan sesi berdasarkan aktivitas.</p><ul><li>Gunakan nama yang mudah dikenali untuk tiap sesi.</li><li>Periksa durasi awal sebelum sesi digunakan.</li><li>Gunakan filter atau pencarian untuk menemukan ruang.</li></ul></div></article>
+<article class="help-topic" data-search="aktivitas kelompok kategori agenda"><div class="topic-icon purple-topic">⟳</div><div><h3>Aktivitas</h3><p>Aktivitas membantu mengelompokkan ruang timer berdasarkan agenda atau jenis kegiatan.</p><ul><li>Buat aktivitas sesuai acara atau sesi.</li><li>Pilih aktivitas saat mengatur ruang jika tersedia.</li><li>Filter daftar ruang berdasarkan aktivitas.</li></ul></div></article>
+<article class="help-topic" data-search="display layar audiens pairing kode fullscreen tema tampilan"><div class="topic-icon blue-topic">▣</div><div><h3>Timer Display</h3><p>Display adalah layar timer yang ditujukan untuk audiens atau proyektor.</p><ul><li>Masukkan kode pairing jika layar meminta penghubungan.</li><li>Gunakan tombol layar penuh untuk tampilan proyektor.</li><li>Personalisasi tema dan ukuran angka melalui opsi tampilan yang tersedia.</li></ul></div></article>
+<article class="help-topic" data-search="remote kontrol mulai jeda reset tambah kurang waktu lock fullscreen"><div class="topic-icon amber-topic">⌁</div><div><h3>Remote Control</h3><p>Remote digunakan untuk mengendalikan timer dari perangkat lain.</p><ul><li>Mulai atau jeda timer, dan reset ke durasi awal.</li><li>Gunakan penyesuaian waktu untuk menambah atau mengurangi durasi.</li><li>Kunci kontrol untuk mencegah sentuhan yang tidak disengaja.</li></ul></div></article>
+<article class="help-topic" data-search="sinkron realtime display remote koneksi"><div class="topic-icon mint-topic">⚡</div><div><h3>Sinkronisasi Display & Remote</h3><p>Ketika perangkat terhubung pada ruang yang sama, perubahan kontrol Remote diteruskan ke Display secara realtime.</p><ul><li>Pastikan kedua perangkat memiliki koneksi internet.</li><li>Pastikan Display dan Remote terhubung ke ruang yang sama.</li><li>Periksa indikator koneksi pada halaman Remote.</li></ul></div></article>
+<article class="help-topic" data-search="pengaturan tema terang gelap aksen preferensi sidebar"><div class="topic-icon purple-topic">⚙</div><div><h3>Pengaturan & tampilan</h3><p>Halaman Pengaturan berisi preferensi workspace dan tampilan yang tersedia pada akun.</p><ul><li>Pilih tema yang nyaman digunakan.</li><li>Atur warna aksen bila opsi tersebut tersedia.</li><li>Perubahan preferensi tampilan dapat memengaruhi halaman yang mendukungnya.</li></ul></div></article>
+</div></section>
+<section class="help-section faq-section" id="faq"><div class="help-section-head"><div><div class="eyebrow">TROUBLESHOOTING</div><h2>Pertanyaan umum</h2><p>Pilih pertanyaan untuk membaca jawabannya.</p></div><span class="help-section-icon">?</span></div>
+<div class="faq-list">
+<details class="faq-item" data-search="display tidak terhubung pairing kode"><summary>Display tidak terhubung. Apa yang harus saya periksa?</summary><div class="faq-answer"><p>Pastikan kode pairing dimasukkan dengan benar dan belum kedaluwarsa. Periksa koneksi internet pada perangkat Display dan Dashboard, lalu coba hubungkan kembali menggunakan kode baru.</p></div></details>
+<details class="faq-item" data-search="remote sinkron koneksi ruang sama"><summary>Remote tidak menyinkron dengan Display.</summary><div class="faq-answer"><p>Periksa indikator koneksi pada Remote, pastikan kedua perangkat terhubung ke ruang timer yang sama, dan pastikan koneksi internet stabil. Muat ulang halaman jika koneksi belum pulih.</p></div></details>
+<details class="faq-item" data-search="suara notifikasi display suara off tidak muncul"><summary>Suara notifikasi Display tidak terdengar.</summary><div class="faq-answer"><p>Periksa tombol suara pada Display (pastikan statusnya aktif), volume perangkat, serta izin audio browser. Pada beberapa browser, audio baru dapat diputar setelah pengguna melakukan interaksi langsung dengan halaman. Coba aktifkan suara kembali melalui tombol Display dan uji pada sesi timer.</p></div></details>
+<details class="faq-item" data-search="timer berhenti angka countdown"><summary>Angka timer tidak bergerak.</summary><div class="faq-answer"><p>Pastikan timer sudah dimulai, bukan dalam keadaan siap atau dijeda. Jika timer dikendalikan melalui Remote, periksa status koneksi dan coba buka ulang halaman setelah memastikan sesi yang dipilih benar.</p></div></details>
+<details class="faq-item" data-search="layar penuh fullscreen proyektor"><summary>Bagaimana menampilkan timer di layar penuh?</summary><div class="faq-answer"><p>Buka halaman Display lalu tekan tombol <b>Layar penuh</b>. Jika browser menolak, lakukan klik langsung pada tombol dan pastikan browser tidak sedang memblokir mode fullscreen.</p></div></details>
+<details class="faq-item" data-search="pencarian bantuan tidak ada hasil"><summary>Hasil pencarian bantuan tidak ditemukan.</summary><div class="faq-answer"><p>Coba gunakan kata yang lebih singkat, misalnya “Remote”, “suara”, “Display”, atau “timer”. Tombol hapus pencarian akan mengembalikan semua panduan.</p></div></details>
+</div><div class="help-contact"><div class="contact-icon">✉</div><div><strong>Belum menemukan jawaban?</strong><p>Catat halaman yang digunakan, langkah yang dilakukan, dan pesan yang muncul agar kendala lebih mudah ditelusuri.</p></div></div></section>
+<footer class="help-footer"><span>© 2026 Timer Studio · Pusat Bantuan</span><span>Create. Customize. Control.</span></footer>
+</main></div>
+<script src="bantuan.js?v=1"></script>
+</body></html>
