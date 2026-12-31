@@ -658,4 +658,7 @@ window.TS_LOCALES.id = Object.freeze({
   "settings.page.title": "Pengaturan — Timer Studio",
   "settings.msg.profileSaveFailed": "Profil gagal disimpan: {message}",
   "settings.msg.workspaceSaveFailed": "Gagal menyimpan nama workspace: {message}",
+  "dash.unit.minutes": "menit",
+  "dash.room.sample1.name": "Presentasi Utama",
+  "dash.room.sample2.name": "Sesi Tanya Jawab",
 });
