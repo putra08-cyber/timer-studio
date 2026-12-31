@@ -553,6 +553,10 @@ img,svg,video,canvas{max-width:100%}
 body[data-theme="light"] .room-config-save:not(:disabled){background:var(--mint)!important;border-color:var(--mint)!important;color:#071522!important;box-shadow:0 5px 16px color-mix(in srgb,var(--mint) 18%,transparent)!important;}
 body[data-theme="light"] .room-config-save:not(:disabled):hover{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 96%,white 4%),color-mix(in srgb,var(--mint) 82%,black 18%))!important;border-color:var(--mint)!important;color:#071522!important;}
 
+/* LIGHT MODE — disabled/unchanged save button remains subtly tinted by the selected accent. */
+body[data-theme="light"] .room-config-save:disabled{opacity:1!important;background:color-mix(in srgb,var(--mint) 17%,#f7f9f9)!important;border-color:color-mix(in srgb,var(--mint) 38%,#d5dfe3)!important;color:color-mix(in srgb,var(--mint) 48%,#73818c)!important;box-shadow:none!important;filter:none!important;cursor:not-allowed!important;}
+body[data-theme="light"] .room-config-save:disabled:hover{background:color-mix(in srgb,var(--mint) 17%,#f7f9f9)!important;border-color:color-mix(in srgb,var(--mint) 38%,#d5dfe3)!important;color:color-mix(in srgb,var(--mint) 48%,#73818c)!important;transform:none!important;opacity:1!important;}
+
 /* Keep the Save Changes hover state aligned with the user's selected accent (--mint). */
 .room-config-save:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 96%,white 4%),color-mix(in srgb,var(--mint) 82%,black 18%))!important;border-color:var(--mint)!important;color:#071522!important;}
 .room-config-save:not(:disabled):hover{filter:brightness(1.04)!important;box-shadow:0 9px 24px color-mix(in srgb,var(--mint) 22%,transparent)!important;}
