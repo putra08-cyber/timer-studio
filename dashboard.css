@@ -758,3 +758,9 @@ body[data-theme="light"] .sidebar nav a{color:#526477}
 body[data-theme="light"] .sidebar nav a.active{background:#d9f5ed;color:#087e63}
 body[data-theme="light"] .room-config-columns>*,body[data-theme="light"] .room-settings-group,body[data-theme="light"] .room-preview-zone{background:#f8fafc;border-color:#d9e1e9}
 body.no-motion *,body.no-motion *::before,body.no-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+
+/* Accent consistency pass for collapsed Dashboard sidebar */
+.shell.sidebar-collapsed .sidebar nav a.active .nav-icon{border-color:color-mix(in srgb,var(--mint) 55%,#243645);background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 20%,#111b26),color-mix(in srgb,var(--mint) 9%,#111b26));color:var(--mint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 8%,transparent)}
+.shell.sidebar-collapsed .sidebar nav a:hover .nav-icon{border-color:color-mix(in srgb,var(--mint) 55%,#243645);background:color-mix(in srgb,var(--mint) 10%,#111b26);color:var(--mint)}
+.workspace-icon{background:color-mix(in srgb,var(--mint) 18%,#111b26);color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 24%,#243645)}
+.sidebar nav a.active{background:color-mix(in srgb,var(--mint) 14%,#111923);color:var(--mint)}
