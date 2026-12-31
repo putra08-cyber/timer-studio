@@ -16,4 +16,18 @@ window.TS_LOCALES.en = Object.freeze({
   "language.english": "English",
   "language.saved": "Language preference saved.",
   "language.fallback": "Translation unavailable; Indonesian is displayed."
+  "sidebar.workspace": "WORKSPACE",
+  "sidebar.personalWorkspace": "Personal workspace",
+  "sidebar.preferences": "PREFERENCES",
+  "sidebar.dashboard": "Dashboard",
+  "sidebar.timerRooms": "Timer rooms",
+  "sidebar.activities": "Activities",
+  "sidebar.settings": "Settings",
+  "sidebar.help": "Help",
+  "sidebar.about": "About",
+  "sidebar.collapse": "Collapse sidebar",
+  "sidebar.expand": "Expand sidebar",
+  "sidebar.logout": "Sign out",
+  "sidebar.profileMenu": "Profile menu",
+  "sidebar.authUnavailable": "Account authentication is not connected.",
 });
