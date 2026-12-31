@@ -586,46 +586,35 @@ img,svg,video,canvas{max-width:100%}
 }
 
 
-/* Group-based viewport autofit: header, content group, footer. */
+/* Corrected grouped autofit: flex parent allocates definite remaining height. */
 @media (orientation:landscape) and (max-width:900px){
   .room-card:has(>.room-config-columns){
-    display:grid!important;
-    grid-template-rows:auto auto minmax(0,1fr) auto!important;
-    height:calc(100dvh - 125px)!important;
-    max-height:calc(100dvh - 125px)!important;
-    min-height:0!important;
-    overflow:hidden!important;
-    box-sizing:border-box!important;
-    padding:clamp(4px,.8dvh,8px)!important;
-    gap:clamp(2px,.4dvh,4px)!important;
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+    height:calc(100dvh - 125px)!important;max-height:calc(100dvh - 125px)!important;
+    min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;
+    padding:clamp(4px,.8dvh,8px)!important;gap:clamp(2px,.4dvh,4px)!important;
   }
   .room-card:has(>.room-config-columns)>.room-top,
   .room-card:has(>.room-config-columns)>.room-name,
   .room-card:has(>.room-config-columns)>.room-config-save{
-    min-height:0!important;margin:0!important;
+    flex:0 0 auto!important;min-height:0!important;margin:0!important;
   }
-  /* Main content group owns all remaining height and splits into two equal zones. */
   .room-card:has(>.room-config-columns)>.room-config-columns{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
     grid-template-rows:minmax(0,1fr)!important;
-    min-width:0!important;min-height:0!important;
-    width:100%!important;height:100%!important;max-height:100%!important;
+    flex:1 1 0!important;min-width:0!important;min-height:0!important;
+    width:100%!important;height:auto!important;max-height:none!important;
     margin:0!important;overflow:hidden!important;align-items:stretch!important;
   }
   .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone{
-    display:grid!important;
-    grid-template-rows:auto minmax(0,1fr) auto auto!important;
-    align-content:stretch!important;
-    min-width:0!important;min-height:0!important;
-    height:100%!important;overflow:hidden!important;
-    gap:clamp(2px,.35dvh,4px)!important;
+    display:grid!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;
+    min-width:0!important;min-height:0!important;width:100%!important;height:auto!important;
+    overflow:hidden!important;gap:clamp(2px,.35dvh,4px)!important;
   }
   .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone{
     display:flex!important;flex-direction:column!important;
-    min-width:0!important;min-height:0!important;
-    height:100%!important;overflow:hidden!important;
-    gap:clamp(2px,.35dvh,4px)!important;
+    min-width:0!important;min-height:0!important;width:100%!important;height:auto!important;
+    overflow:hidden!important;gap:clamp(2px,.35dvh,4px)!important;
   }
   .room-card:has(>.room-config-columns) .room-basic-settings,
   .room-card:has(>.room-config-columns) .room-start-countdown-settings,
@@ -634,9 +623,8 @@ img,svg,video,canvas{max-width:100%}
   }
   .room-card:has(>.room-config-columns) .room-warning-settings{
     display:flex!important;flex-direction:column!important;
-    min-width:0!important;min-height:0!important;height:100%!important;
-    overflow:hidden!important;margin:0!important;
-    gap:clamp(1px,.25dvh,3px)!important;
+    min-width:0!important;min-height:0!important;height:auto!important;
+    overflow:hidden!important;margin:0!important;gap:clamp(1px,.25dvh,3px)!important;
   }
   .room-card:has(>.room-config-columns) .room-warning-heading{flex:0 0 auto!important}
   .room-card:has(>.room-config-columns) .room-warning-row{
@@ -644,17 +632,14 @@ img,svg,video,canvas{max-width:100%}
   }
   .room-card:has(>.room-config-columns) .room-warning-row>*{min-width:0!important}
   .room-card:has(>.room-config-columns) .room-preset-area{
-    display:flex!important;flex-direction:column!important;
-    flex:1 1 0!important;width:100%!important;height:0!important;
-    min-width:0!important;min-height:0!important;overflow:hidden!important;
-    margin:0!important;padding:clamp(3px,.4dvh,5px)!important;
+    display:flex!important;flex-direction:column!important;flex:1 1 0!important;
+    width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;
+    overflow:hidden!important;margin:0!important;padding:clamp(3px,.4dvh,5px)!important;
   }
-  .room-card:has(>.room-config-columns) .room-preset-strip{
-    flex:0 0 auto!important;overflow:hidden!important;padding:2px 0!important;
-  }
+  .room-card:has(>.room-config-columns) .room-preset-strip{flex:0 0 auto!important;overflow:hidden!important;padding:2px 0!important}
   .room-card:has(>.room-config-columns) .room-preset-preview{
-    flex:1 1 0!important;width:100%!important;height:0!important;
-    min-height:0!important;margin:1px 0!important;overflow:hidden!important;
+    flex:1 1 0!important;width:100%!important;height:auto!important;min-height:0!important;
+    margin:1px 0!important;overflow:hidden!important;
   }
   .room-card:has(>.room-config-columns) .room-logo-field{flex:0 0 auto!important;min-height:0!important}
   .room-card:has(>.room-config-columns)>.room-config-save{
@@ -666,7 +651,5 @@ img,svg,video,canvas{max-width:100%}
   .room-card:has(>.room-config-columns),
   .room-card:has(>.room-config-columns)>.room-config-columns,
   .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone,
-  .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone{
-    overflow:hidden!important;
-  }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone{overflow:hidden!important}
 }
