@@ -609,22 +609,22 @@ img,svg,video,canvas{max-width:100%}
 .room-actions .icon-action img{object-fit:contain;image-rendering:auto;}
 
 
-/* Equalize the left settings and right preview zone heights on landscape devices. */
+/* Equal-height editor zones on landscape: stretch the left stack and distribute its free space. */
 @media (orientation:landscape){
   .room-card:has(>.room-config-columns)>.room-config-columns{
-    grid-auto-rows:minmax(0,1fr)!important;
     align-items:stretch!important;
   }
   .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone,
   .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone{
-    height:100%!important;
     min-height:0!important;
     align-self:stretch!important;
     box-sizing:border-box!important;
   }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone{
+    justify-content:space-between!important;
+  }
   .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone>.room-preset-area{
     flex:1 1 auto!important;
     min-height:0!important;
-    height:100%!important;
   }
 }
