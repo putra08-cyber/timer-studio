@@ -653,4 +653,10 @@ window.TS_LOCALES.en = Object.freeze({
   "remote.unlock.notice": "Controls are unlocked.",
   "remote.token.missing": "Remote token not found",
   "remote.token.help": "Use the Remote link created from the owner's dashboard.",
+  "remote.countdown.go": "GO",
+  "remote.reset": "Reset",
+  "remote.fullscreen.enter": "⛶ Fullscreen",
+  "remote.fullscreen.exit": "⤢ Exit fullscreen",
+  "remote.fullscreen.unsupported": "Fullscreen is not supported by this browser on this device. The layout remains responsive.",
+  "remote.fullscreen.denied": "Fullscreen was blocked by the browser. Try using the browser menu or continue in normal screen mode.",
 });
