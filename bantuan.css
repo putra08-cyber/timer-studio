@@ -22,5 +22,5 @@ html[data-theme="light"] .help-hero{background:linear-gradient(120deg,#f8fbfc,co
 .help-usecase h3{margin:1px 0 7px;font-size:13px}
 .help-usecase p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
 .help-usecase[hidden]{display:none!important}
-@media(max-width:760px){.help-usecase-grid{grid-template-columns:1fr}}
+@media(orientation:portrait){.help-usecase-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.help-usecase{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px}.usecase-icon{width:34px;height:34px;font-size:17px}}
