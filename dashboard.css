@@ -222,8 +222,11 @@ img,svg,video,canvas{max-width:100%}
 
 
 /* Explicit card zones introduced in dashboard.js: settings left, preview right in Landscape; stacked in Portrait */
-@media (orientation:landscape) and (max-width:1200px){
- .room-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:stretch}
+@media (orientation:landscape){
+ .room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .room-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:stretch}
+ .room-warning-row{grid-template-columns:16px 38px minmax(0,1fr) minmax(0,1fr)}
+ .room-warning-seconds,.room-warning-sound{grid-column:auto;grid-row:auto}
  .room-top{grid-column:1/-1;grid-row:1}
  .room-name{grid-column:1/-1;grid-row:2}
  .room-settings-zone{grid-column:1;grid-row:3;min-width:0;display:flex;flex-direction:column;gap:8px}
