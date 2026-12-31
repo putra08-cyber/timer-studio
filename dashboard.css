@@ -552,3 +552,46 @@ img,svg,video,canvas{max-width:100%}
 .room-config-save:hover{background:linear-gradient(135deg,#45e0bd,#29bda2)!important;border-color:#45e0bd!important;color:#06221c!important;}
 .room-config-save:not(:disabled):hover{filter:brightness(1.04)!important;box-shadow:0 9px 24px #45e0bd35!important;}
 .room-config-save:disabled:hover{filter:none!important;transform:none!important;opacity:.45!important;}
+
+
+/* Force Activity and Time controls to remain on one horizontal line in the settings frame. */
+.room-config-columns .room-basic-settings{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:clamp(5px,1.2vw,10px)!important;
+}
+.room-config-columns .room-basic-settings>.activity-group{
+  display:flex!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  align-items:center!important;
+  gap:5px!important;
+}
+.room-config-columns .room-basic-settings>.activity-group select{
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+}
+.room-config-columns .room-basic-settings>.time-group{
+  display:flex!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  align-items:center!important;
+  gap:5px!important;
+}
+.room-config-columns .room-basic-settings>.time-group .time-value-group{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  align-items:center!important;
+  gap:4px!important;
+}
+.room-config-columns .room-basic-settings>.time-group input[type=number]{
+  flex:0 0 48px!important;
+  width:48px!important;
+  min-width:48px!important;
+}
+.room-config-columns .room-basic-settings>.time-group small{white-space:nowrap!important;flex:0 0 auto!important;}
