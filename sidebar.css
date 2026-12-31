@@ -157,3 +157,12 @@ html[data-theme="light"] .sidebar{background:#e5ebef;border-color:#d5dfe3}html[d
     font-size: 10px;
   }
 }
+
+
+/* Hide the sidebar collapse control in portrait; keep it available in landscape. */
+@media (orientation: portrait) {
+  .sidebar .sidebar-toggle,
+  .shell.sidebar-collapsed .sidebar .sidebar-toggle {
+    display: none !important;
+  }
+}
