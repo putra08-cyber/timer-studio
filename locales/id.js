@@ -16,4 +16,18 @@ window.TS_LOCALES.id = Object.freeze({
   "language.english": "English",
   "language.saved": "Preferensi bahasa tersimpan.",
   "language.fallback": "Terjemahan belum tersedia; Bahasa Indonesia ditampilkan."
+  "sidebar.workspace": "WORKSPACE",
+  "sidebar.personalWorkspace": "Workspace pribadi",
+  "sidebar.preferences": "PREFERENSI",
+  "sidebar.dashboard": "Dashboard",
+  "sidebar.timerRooms": "Ruang timer",
+  "sidebar.activities": "Aktivitas",
+  "sidebar.settings": "Pengaturan",
+  "sidebar.help": "Bantuan",
+  "sidebar.about": "Tentang Aplikasi",
+  "sidebar.collapse": "Ciutkan sidebar",
+  "sidebar.expand": "Perluas sidebar",
+  "sidebar.logout": "Keluar dari akun",
+  "sidebar.profileMenu": "Menu profil",
+  "sidebar.authUnavailable": "Autentikasi akun belum tersambung.",
 });
