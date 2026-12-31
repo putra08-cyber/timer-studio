@@ -662,4 +662,10 @@ window.TS_LOCALES.id = Object.freeze({
   "dash.room.sample1.name": "Presentasi Utama",
   "dash.room.sample2.name": "Sesi Tanya Jawab",
   "help.hero.eyebrow": "TIMER STUDIO · PUSAT BANTUAN",
+  "dash.sample.minutes": "menit",
+  "settings.sound.short1": "Pendek 1",
+  "settings.sound.short2": "Pendek 2",
+  "settings.sound.short3": "Pendek 3",
+  "settings.sound.long1": "Panjang 1",
+  "display.progress.label": "Tampilkan progress",
 });
