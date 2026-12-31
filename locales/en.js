@@ -575,4 +575,7 @@ window.TS_LOCALES.en = Object.freeze({
   "sidebar.logout": "Sign out",
   "sidebar.profileMenu": "Profile menu",
   "sidebar.authUnavailable": "Account authentication is not connected.",
+  "help.breadcrumb.title": "Help Center",
+  "help.hero.display": "↗ Display",
+  "about.breadcrumb.title": "About",
 });
