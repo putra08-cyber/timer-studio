@@ -250,3 +250,70 @@ html[data-theme="light"] .sidebar{background:#e5ebef;border-color:#d5dfe3}html[d
     gap: 5px;
   }
 }
+
+
+/* Robust portrait nav flow: keep each nav group as a flex row inside the
+   single overflow container. Avoid display:contents, which can collapse
+   flex sizing and cause label/icon collisions on mobile browsers. */
+@media (orientation: portrait) {
+  .sidebar .sidebar-nav-scroll {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    touch-action: pan-x;
+  }
+  .sidebar .sidebar-nav-scroll nav,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav {
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    width: max-content !important;
+    min-width: max-content;
+    max-width: none;
+    overflow: visible !important;
+  }
+  .sidebar .sidebar-nav-scroll nav a,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    width: max-content !important;
+    min-width: max-content;
+    max-width: none;
+    font-size: 11px !important;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: visible;
+    gap: 7px;
+    padding: 8px 11px;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-label,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-label {
+    display: inline-block !important;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: max-content;
+    white-space: nowrap;
+    font-size: 11px !important;
+    line-height: 1.2;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-icon,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-icon {
+    display: inline-flex;
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+  }
+}
