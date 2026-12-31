@@ -668,4 +668,5 @@ window.TS_LOCALES.id = Object.freeze({
   "settings.sound.short3": "Pendek 3",
   "settings.sound.long1": "Panjang 1",
   "display.progress.label": "Tampilkan progress",
+  "settings.workspace.name.placeholder": "Workspace saya",
 });
