@@ -13,3 +13,14 @@ html[data-theme="light"] .help-hero{background:linear-gradient(120deg,#f8fbfc,co
 @media(max-width:1100px){.help-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.help-hero{grid-template-columns:minmax(0,1fr) 220px}}
 @media(max-width:760px){.help-hero{grid-template-columns:minmax(0,1fr);padding:23px;margin-top:14px}.help-hero-art{min-height:175px}.help-hero h1{font-size:32px}.help-topic-grid{grid-template-columns:1fr}.help-steps{gap:9px}.help-step{padding:15px}.help-footer{flex-direction:column}.help-section{margin-bottom:30px}}
 @media(max-width:420px){.help-steps{grid-template-columns:1fr}.help-topic{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px}.topic-icon{width:34px;height:34px;font-size:17px}.help-section-head h2{font-size:20px}}
+
+/* Use-case guidance cards */
+.help-usecase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.help-usecase{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;min-width:0;padding:19px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:border-color .18s,transform .18s}
+.help-usecase:hover{border-color:color-mix(in srgb,var(--mint) 45%,var(--line));transform:translateY(-2px)}
+.usecase-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;font-size:19px}
+.help-usecase h3{margin:1px 0 7px;font-size:13px}
+.help-usecase p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.help-usecase[hidden]{display:none!important}
+@media(max-width:760px){.help-usecase-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.help-usecase{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px}.usecase-icon{width:34px;height:34px;font-size:17px}}
