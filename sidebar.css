@@ -317,3 +317,90 @@ html[data-theme="light"] .sidebar{background:#e5ebef;border-color:#d5dfe3}html[d
     height: 17px;
   }
 }
+
+
+/* Portrait menu design: icon above label, both centered in each menu tile. */
+@media (orientation: portrait) {
+  .sidebar .sidebar-nav-scroll {
+    display: flex !important;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 2px 0 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .sidebar .sidebar-nav-scroll nav,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav {
+    display: flex !important;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    width: max-content !important;
+    min-width: max-content;
+    flex: 0 0 auto;
+    overflow: visible !important;
+  }
+  .sidebar .sidebar-nav-scroll nav a,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a {
+    position: relative;
+    display: flex !important;
+    flex: 0 0 78px;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 78px !important;
+    min-width: 78px !important;
+    max-width: 78px !important;
+    min-height: 58px;
+    height: auto;
+    padding: 8px 4px !important;
+    text-align: center;
+    white-space: normal !important;
+    overflow: visible !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+    border-radius: 12px;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-icon,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+    margin: 0 !important;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-icon svg,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-label,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-label {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+  .sidebar .sidebar-nav-scroll nav a .nav-count,
+  .shell.sidebar-collapsed .sidebar .sidebar-nav-scroll nav a .nav-count {
+    position: absolute !important;
+    top: 5px;
+    right: 5px;
+    margin: 0 !important;
+    padding: 1px 5px !important;
+    font-size: 9px !important;
+    line-height: 1.2;
+  }
+}
