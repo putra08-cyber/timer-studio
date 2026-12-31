@@ -868,3 +868,55 @@ html[data-theme="light"] body .welcome p,html[data-theme="light"] body .section-
 html[data-theme="light"] body .activity-chip,html[data-theme="light"] body .filter-btn,html[data-theme="light"] body .room-warning-settings label,html[data-theme="light"] body .room-start-countdown-settings label,html[data-theme="light"] body .room-overtime-settings label{color:#344554!important}
 html[data-theme="light"] body .activity-chip .count,html[data-theme="light"] body .room-time span,html[data-theme="light"] body .search span{color:#607181!important}
 html[data-theme="light"] body .room-status{color:#344554!important}
+
+
+/* Light theme sidebar icon surfaces use the selected accent consistently. */
+html[data-theme="light"] .sidebar nav a .nav-icon{
+  color:color-mix(in srgb,var(--mint) 82%,#243342)!important;
+  background:color-mix(in srgb,var(--mint) 9%,#f5f8fa);
+  border:1px solid color-mix(in srgb,var(--mint) 30%,#d6e0e6);
+  border-radius:9px;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+html[data-theme="light"] .sidebar nav a{
+  color:color-mix(in srgb,var(--mint) 48%,#425365);
+  border:1px solid transparent;
+}
+html[data-theme="light"] .sidebar nav a:hover:not(.active){
+  color:color-mix(in srgb,var(--mint) 88%,#172331);
+  background:color-mix(in srgb,var(--mint) 7%,#f5f8fa);
+  border-color:color-mix(in srgb,var(--mint) 24%,#d6e0e6);
+}
+html[data-theme="light"] .sidebar nav a:hover:not(.active) .nav-icon{
+  background:color-mix(in srgb,var(--mint) 15%,#f5f8fa);
+  border-color:color-mix(in srgb,var(--mint) 48%,#d6e0e6);
+  color:color-mix(in srgb,var(--mint) 92%,#172331)!important;
+}
+html[data-theme="light"] .sidebar nav a.active{
+  background:color-mix(in srgb,var(--mint) 17%,#edf2f5)!important;
+  border-color:color-mix(in srgb,var(--mint) 58%,#d5dfe3)!important;
+  color:color-mix(in srgb,var(--mint) 92%,#172331)!important;
+  box-shadow:0 2px 8px color-mix(in srgb,var(--mint) 13%,transparent);
+}
+html[data-theme="light"] .sidebar nav a.active .nav-icon{
+  background:color-mix(in srgb,var(--mint) 23%,#f3f7f9)!important;
+  border-color:color-mix(in srgb,var(--mint) 68%,#d5dfe3)!important;
+  color:color-mix(in srgb,var(--mint) 95%,#172331)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 10%,transparent),0 2px 7px color-mix(in srgb,var(--mint) 17%,transparent);
+}
+html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a .nav-icon{
+  background:color-mix(in srgb,var(--mint) 8%,#f5f8fa)!important;
+  border-color:color-mix(in srgb,var(--mint) 30%,#d6e0e6)!important;
+  color:color-mix(in srgb,var(--mint) 82%,#243342)!important;
+}
+html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a:hover .nav-icon{
+  background:color-mix(in srgb,var(--mint) 17%,#f5f8fa)!important;
+  border-color:color-mix(in srgb,var(--mint) 52%,#d6e0e6)!important;
+  color:color-mix(in srgb,var(--mint) 94%,#172331)!important;
+}
+html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-icon{
+  background:color-mix(in srgb,var(--mint) 24%,#f3f7f9)!important;
+  border-color:color-mix(in srgb,var(--mint) 72%,#d5dfe3)!important;
+  color:color-mix(in srgb,var(--mint) 96%,#172331)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 10%,transparent),0 2px 8px color-mix(in srgb,var(--mint) 18%,transparent)!important;
+}
