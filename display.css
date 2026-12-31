@@ -76,7 +76,7 @@
 .brand-lockup em{font-style:normal;color:#8cf0cf}
 .display-tools{gap:18px}
 #themeToggle,.theme-panel{display:none!important}
-@media(max-width:600px){.display-header{align-items:flex-start;flex-wrap:wrap}.display-brand{gap:10px}.brand-lockup{font-size:12px}.display-tools{gap:9px}.display-tools .live{font-size:8px;letter-spacing:1px}}
+@media(max-width:600px){.display-header{align-items:flex-start}.display-brand{gap:10px}.brand-lockup{font-size:12px}.display-tools{gap:9px}.display-tools .live{font-size:8px;letter-spacing:1px}}
 
 /* Preset-dependent progress bar: defaults remain subtle; Minimalis Cyan uses its configured thicker neon bar. */
 .stage{--progress-height:5px;--progress-fill:linear-gradient(90deg,#8cf0cf,#9db9ff)}
