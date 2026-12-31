@@ -615,3 +615,23 @@ img,svg,video,canvas{max-width:100%}
     min-height:95px!important;
   }
 }
+
+
+/* Further compress vertical spacing on short landscape viewports while keeping controls visible. */
+@media (orientation:landscape) and (max-height:700px){
+  .room-card{padding:clamp(8px,1.8vh,13px)!important;}
+  .room-header-group{gap:0!important;}
+  .room-config-columns{gap:clamp(5px,1vw,9px)!important;}
+  .room-config-columns>.room-settings-zone,
+  .room-config-columns>.room-preview-zone{gap:clamp(5px,1.2vh,8px)!important;}
+  .room-config-columns .room-basic-settings,
+  .room-config-columns .room-warning-settings,
+  .room-config-columns .room-start-countdown-settings,
+  .room-config-columns .room-preset-area{padding:clamp(6px,1.5vh,9px)!important;}
+  .room-config-columns .room-warning-row{margin:clamp(3px,.7vh,5px) 0!important;gap:5px!important;}
+  .room-config-columns .room-preset-strip{padding:clamp(3px,.8vh,5px) 0!important;}
+  .room-config-columns .room-preset-thumb{min-height:clamp(32px,6vh,42px)!important;}
+  .room-config-columns .room-preset-preview{height:clamp(100px,22vh,150px)!important;min-height:0!important;margin:clamp(3px,.7vh,5px) 0!important;padding:clamp(5px,1vh,8px)!important;}
+  .room-config-columns .room-preset-preview .preview-clock{font-size:clamp(18px,8cqw,56px)!important;}
+  .room-config-save{margin-top:clamp(5px,1vh,8px)!important;padding:clamp(7px,1.4vh,10px)!important;}
+}
