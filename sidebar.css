@@ -9,3 +9,151 @@
 html[data-theme="light"] .sidebar{background:#e5ebef;border-color:#d5dfe3}html[data-theme="light"] .sidebar nav a{color:#526477}html[data-theme="light"] .sidebar nav a.active{background:color-mix(in srgb,var(--mint) 14%,#edf1f3);color:color-mix(in srgb,var(--mint) 88%,#35424d)}html[data-theme="light"] .sidebar nav a:hover{background:color-mix(in srgb,var(--mint) 16%,#edf1f3);color:color-mix(in srgb,var(--mint) 92%,#35424d)}html[data-theme="light"] .sidebar .workspace-icon{background:color-mix(in srgb,var(--mint) 14%,#edf1f3);border-color:color-mix(in srgb,var(--mint) 34%,#d5dfe3)}html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a .nav-icon{background:linear-gradient(145deg,#f8fbfc,#e7eef2);border-color:#d3e0e6;color:#60798c}html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-icon{background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 17%,#f8fbfc),color-mix(in srgb,var(--mint) 8%,#e7eef2));border-color:color-mix(in srgb,var(--mint) 52%,#d3e0e6);color:var(--mint)}
 @media(orientation:landscape) and (max-width:1200px){.shell{grid-template-columns:clamp(150px,19vw,205px) minmax(0,1fr)}.sidebar{padding:14px 10px;gap:12px}.sidebar .workspace{padding:8px;gap:7px}.sidebar .workspace-icon{width:29px;height:29px}.sidebar nav{gap:3px}.sidebar nav a{padding:8px 9px;gap:7px;font-size:11px}.sidebar .nav-caption{font-size:9px;letter-spacing:1.1px;padding-inline:7px}}@media(orientation:landscape) and (max-width:1200px){.shell.sidebar-collapsed{grid-template-columns:68px minmax(0,1fr)}.shell.sidebar-collapsed .sidebar{padding-inline:7px}}
 @media(orientation:portrait),(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;min-height:0;flex-direction:row;align-items:center;gap:12px;padding:10px 12px;overflow:visible;border-right:0;border-bottom:1px solid #d5dfe3}.sidebar .brand{width:auto}.sidebar .workspace,.sidebar .nav-caption{display:none}.sidebar nav{display:flex;flex-wrap:wrap;gap:4px}.sidebar nav a{padding:8px 10px;gap:8px}.sidebar .sidebar-bottom{display:none}.sidebar-toggle{align-self:center;margin-left:auto}.shell.sidebar-collapsed{display:block}.shell.sidebar-collapsed .sidebar{height:auto;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:10px 12px;overflow:visible}.shell.sidebar-collapsed .sidebar .brand{width:auto}.shell.sidebar-collapsed .sidebar-toggle{align-self:center;margin-left:auto}.shell.sidebar-collapsed .sidebar nav a{min-height:0;padding:8px 10px;gap:8px;width:auto;justify-content:flex-start}.shell.sidebar-collapsed .sidebar nav a .nav-icon{width:18px;height:18px;flex-basis:18px;border:0;background:transparent;box-shadow:none}.shell.sidebar-collapsed .sidebar nav a .nav-label{display:none}.shell.sidebar-collapsed .sidebar nav a .nav-count{position:static;margin-left:auto}.shell.sidebar-collapsed .sidebar-bottom{display:none}}
+
+
+/* Portrait navigation refinement: compact brand row + single horizontal menu row.
+   Orientation-driven; applies equally to phones, tablets and desktop portrait. */
+@media (orientation: portrait) {
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 12px 14px 10px;
+    overflow: hidden;
+  }
+  .sidebar .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 32px;
+  }
+  .sidebar .brand img.brand-logo-full {
+    width: clamp(112px, 34vw, 154px);
+    max-height: 32px;
+  }
+  .sidebar .sidebar-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--purple) 7%, #f5f8fa);
+    border-color: #d4dfe5;
+    color: #536779;
+  }
+  .sidebar nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 1px 0 3px;
+  }
+  .sidebar nav::-webkit-scrollbar { display: none; }
+  .sidebar nav[aria-label="Navigasi workspace"] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .sidebar nav[aria-label="Preferensi"] {
+    grid-column: 2;
+    grid-row: 2;
+    width: auto;
+    max-width: 100%;
+  }
+  .sidebar nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 38px;
+    padding: 8px 10px;
+    gap: 7px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 11px;
+  }
+  .sidebar nav a .nav-icon,
+  .sidebar nav a .nav-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .sidebar nav a.active {
+    border-color: color-mix(in srgb, var(--purple) 17%, #dce3e8);
+    background: color-mix(in srgb, var(--purple) 12%, #f7f9fb);
+    color: var(--purple);
+    box-shadow: 0 1px 2px rgba(25, 39, 52, .04);
+  }
+  .shell.sidebar-collapsed .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    justify-content: initial;
+    height: auto;
+    min-height: 0;
+    flex-direction: initial;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 12px 14px 10px;
+    overflow: hidden;
+  }
+  .shell.sidebar-collapsed .sidebar .brand {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    justify-content: flex-start;
+  }
+  .shell.sidebar-collapsed .sidebar .brand-logo-full { display: block !important; }
+  .shell.sidebar-collapsed .sidebar .brand-logo-icon { display: none !important; }
+  .shell.sidebar-collapsed .sidebar-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin-left: 0;
+  }
+  .shell.sidebar-collapsed .sidebar nav[aria-label="Navigasi workspace"] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .shell.sidebar-collapsed .sidebar nav[aria-label="Preferensi"] {
+    grid-column: 2;
+    grid-row: 2;
+    width: auto;
+  }
+  .shell.sidebar-collapsed .sidebar nav {
+    width: 100%;
+    gap: 5px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .shell.sidebar-collapsed .sidebar nav a {
+    width: auto;
+    min-height: 38px;
+    justify-content: flex-start;
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  .shell.sidebar-collapsed .sidebar nav a .nav-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .shell.sidebar-collapsed .sidebar nav a .nav-label { display: inline; }
+  .shell.sidebar-collapsed .sidebar nav a .nav-count {
+    position: static;
+    margin-left: 2px;
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+}
