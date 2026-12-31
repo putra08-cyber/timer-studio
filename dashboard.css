@@ -549,6 +549,10 @@ img,svg,video,canvas{max-width:100%}
 }
 
 
+/* LIGHT MODE — keep the changed/enabled Save Changes button visibly filled with the selected accent, overriding generic light button surfaces. */
+body[data-theme="light"] .room-config-save:not(:disabled){background:var(--mint)!important;border-color:var(--mint)!important;color:#071522!important;box-shadow:0 5px 16px color-mix(in srgb,var(--mint) 18%,transparent)!important;}
+body[data-theme="light"] .room-config-save:not(:disabled):hover{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 96%,white 4%),color-mix(in srgb,var(--mint) 82%,black 18%))!important;border-color:var(--mint)!important;color:#071522!important;}
+
 /* Keep the Save Changes hover state aligned with the user's selected accent (--mint). */
 .room-config-save:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 96%,white 4%),color-mix(in srgb,var(--mint) 82%,black 18%))!important;border-color:var(--mint)!important;color:#071522!important;}
 .room-config-save:not(:disabled):hover{filter:brightness(1.04)!important;box-shadow:0 9px 24px color-mix(in srgb,var(--mint) 22%,transparent)!important;}
