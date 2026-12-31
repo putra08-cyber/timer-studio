@@ -2,7 +2,13 @@
 
 **Create. Customize. Control.**
 
-Timer Studio is a minimalist real-time timer platform for events, presentations, seminars, and stage sessions.
+Timer Studio is a free-to-use minimalist real-time timer platform for events, presentations, seminars, and stage sessions. The product has no paid tiers, subscription plans, or feature locks.
+
+## Free product model
+
+- All core timer features are intended to be available at no cost.
+- No Premium/Pro tier, subscription billing, or payment flow.
+- The browser demo remains available without an account; account registration is free for workspace features.
 
 ## Frontend preview
 
@@ -12,7 +18,7 @@ The first frontend milestone includes:
 - Duration presets and custom duration input
 - Fullscreen mode for the demo
 - Feature overview and product flow sections
-- Login and registration entry points as UI placeholders
+- Supabase login and free registration entry points
 
 ## Run locally
 
