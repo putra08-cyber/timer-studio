@@ -1,6 +1,6 @@
 /* TIMER STUDIO shared sidebar component */
 (function(){
-const settings=/settings\.html$/i.test(location.pathname), active=settings?"settings":"dashboard";
+const settings=/settings\.html$/i.test(location.pathname), help=/bantuan\.html$/i.test(location.pathname), active=settings?"settings":help?"help":"dashboard";
 const html=`<aside class="sidebar" id="sharedSidebar">
 <a class="brand" href="index.html" aria-label="Timer Studio"><img class="brand-logo-full" src="assets/logo-timerstudio.svg" alt="Timer Studio"><img class="brand-logo-icon" src="assets/logo-timerstudio-icon.svg" alt=""></a>
 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" title="Ciutkan sidebar"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
