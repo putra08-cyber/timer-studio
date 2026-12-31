@@ -661,4 +661,5 @@ window.TS_LOCALES.en = Object.freeze({
   "dash.unit.minutes": "minutes",
   "dash.room.sample1.name": "Main Presentation",
   "dash.room.sample2.name": "Q&A Session",
+  "help.hero.eyebrow": "TIMER STUDIO · HELP CENTER",
 });
