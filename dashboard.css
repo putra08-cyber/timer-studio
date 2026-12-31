@@ -598,3 +598,12 @@ img,svg,video,canvas{max-width:100%}
 
 /* The explicit display:block on preview logo overrides the browser hidden attribute. */
 .room-config-columns .room-preset-preview .room-preview-logo[hidden]{display:none!important;}
+
+
+/* SVG icon system: vector artwork stays crisp and consistent across browsers/devices. */
+.sidebar nav a .nav-icon{display:inline-flex;align-items:center;justify-content:center;width:18px!important;height:18px;flex:0 0 18px;text-align:initial!important;color:currentColor;}
+.sidebar nav a .nav-icon svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.sidebar nav a .nav-icon svg rect{fill:currentColor;fill-opacity:.12;}
+.room-icon svg{display:block;width:70%;height:70%;}
+.room-config-columns .room-warning-sound-icon svg{display:block;width:16px;height:16px;}
+.room-actions .icon-action img{object-fit:contain;image-rendering:auto;}
