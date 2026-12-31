@@ -272,7 +272,7 @@ img,svg,video,canvas{max-width:100%}
 .room-config-columns .room-logo-field{display:grid;gap:5px;min-width:0;font-size:11px}
 .room-config-columns .room-logo-field input{width:100%;min-width:0}
 .room-config-columns .room-actions{margin:0;justify-content:flex-start;flex-wrap:wrap}
-.room-config-save{display:block;width:100%;margin-top:12px;padding:12px 16px;font-weight:800;font-size:12px;border-radius:12px;background:linear-gradient(135deg,#45e0bd,#29bda2);border-color:#45e0bd;color:#06221c;box-shadow:0 7px 20px #45e0bd20}
+.room-config-save{display:block;width:100%;margin-top:12px;padding:12px 16px;font-weight:800;font-size:12px;border-radius:12px;background:var(--mint);border-color:var(--mint);color:#06221c;box-shadow:0 7px 20px color-mix(in srgb,var(--mint) 13%,transparent)}
 .room-config-save:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 @media (orientation:landscape){
  .room-config-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
