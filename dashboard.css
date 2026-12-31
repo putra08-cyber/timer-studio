@@ -677,3 +677,66 @@ img,svg,video,canvas{max-width:100%}
     min-height:0!important;
   }
 }
+
+/* Revised: use a vertical flex stack for the room card; prevent the config row from being pushed down. */
+@media (orientation:landscape) and (max-width:900px){
+  .room-card:has(>.room-config-columns){
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    max-height:calc(100dvh - 125px)!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-top,
+  .room-card:has(>.room-config-columns)>.room-name,
+  .room-card:has(>.room-config-columns)>.room-config-save{
+    flex:0 0 auto!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-columns{
+    order:3!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    flex:1 1 0!important;
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    margin:0!important;
+    overflow:hidden!important;
+    align-items:stretch!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-save{
+    order:4!important;
+    margin-top:clamp(3px,0.5dvh,5px)!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone,
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone>*{
+    flex:0 0 auto!important;
+    min-height:0!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone>.room-preset-area{
+    display:flex!important;
+    flex-direction:column!important;
+    flex:1 1 0!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  .room-card:has(>.room-config-columns) .room-preset-strip{
+    flex:0 0 auto!important;
+  }
+  .room-card:has(>.room-config-columns) .room-preset-preview{
+    flex:1 1 0!important;
+    min-height:0!important;
+  }
+}
