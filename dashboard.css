@@ -684,3 +684,6 @@ img,svg,video,canvas{max-width:100%}
   box-sizing:border-box!important;
 }
 .room-card:has(>.room-config-columns)>.room-config-columns{margin-top:8px!important;}
+
+/* Ensure activity/search filters hide cards despite author display:flex/grid rules. */
+.room-card[hidden]{display:none!important}
