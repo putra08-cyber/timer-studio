@@ -575,4 +575,7 @@ window.TS_LOCALES.id = Object.freeze({
   "sidebar.logout": "Keluar dari akun",
   "sidebar.profileMenu": "Menu profil",
   "sidebar.authUnavailable": "Autentikasi akun belum tersambung.",
+  "help.breadcrumb.title": "Pusat Bantuan",
+  "help.hero.display": "↗ Display",
+  "about.breadcrumb.title": "Tentang Aplikasi",
 });
