@@ -653,4 +653,10 @@ window.TS_LOCALES.id = Object.freeze({
   "remote.unlock.notice": "Kontrol dibuka kembali.",
   "remote.token.missing": "Token Remote tidak ditemukan",
   "remote.token.help": "Gunakan link Remote yang dibuat dari dashboard pemilik.",
+  "remote.countdown.go": "GO",
+  "remote.reset": "Reset",
+  "remote.fullscreen.enter": "⛶ Fullscreen",
+  "remote.fullscreen.exit": "⤢ Keluar Fullscreen",
+  "remote.fullscreen.unsupported": "Fullscreen browser tidak didukung perangkat ini. Layout tetap responsif.",
+  "remote.fullscreen.denied": "Fullscreen ditolak browser. Coba melalui menu browser atau gunakan mode layar biasa.",
 });
