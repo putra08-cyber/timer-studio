@@ -661,4 +661,5 @@ window.TS_LOCALES.id = Object.freeze({
   "dash.unit.minutes": "menit",
   "dash.room.sample1.name": "Presentasi Utama",
   "dash.room.sample2.name": "Sesi Tanya Jawab",
+  "help.hero.eyebrow": "TIMER STUDIO · PUSAT BANTUAN",
 });
