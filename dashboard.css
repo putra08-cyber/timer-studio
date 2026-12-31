@@ -607,3 +607,24 @@ img,svg,video,canvas{max-width:100%}
 .room-icon svg{display:block;width:70%;height:70%;}
 .room-config-columns .room-warning-sound-icon svg{display:block;width:16px;height:16px;}
 .room-actions .icon-action img{object-fit:contain;image-rendering:auto;}
+
+
+/* Equalize the left settings and right preview zone heights on landscape devices. */
+@media (orientation:landscape){
+  .room-card:has(>.room-config-columns)>.room-config-columns{
+    grid-auto-rows:minmax(0,1fr)!important;
+    align-items:stretch!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-settings-zone,
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone{
+    height:100%!important;
+    min-height:0!important;
+    align-self:stretch!important;
+    box-sizing:border-box!important;
+  }
+  .room-card:has(>.room-config-columns)>.room-config-columns>.room-preview-zone>.room-preset-area{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    height:100%!important;
+  }
+}
