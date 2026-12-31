@@ -764,3 +764,58 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{transition:non
 .shell.sidebar-collapsed .sidebar nav a:hover .nav-icon{border-color:color-mix(in srgb,var(--mint) 55%,#243645);background:color-mix(in srgb,var(--mint) 10%,#111b26);color:var(--mint)}
 .workspace-icon{background:color-mix(in srgb,var(--mint) 18%,#111b26);color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 24%,#243645)}
 .sidebar nav a.active{background:color-mix(in srgb,var(--mint) 14%,#111923);color:var(--mint)}
+
+
+/* SOFT LIGHT PREMIUM — Dashboard contrast and surface harmony */
+body[data-theme="light"] .topbar{border-color:#d8e1e5}
+body[data-theme="light"] .room-card{background:linear-gradient(145deg,#f9fbfb,#f1f5f6);border-color:#d7e0e4;box-shadow:0 4px 16px #27374608}
+body[data-theme="light"] .room-basic-settings,
+body[data-theme="light"] .room-preset-area,
+body[data-theme="light"] .room-warning-settings,
+body[data-theme="light"] .room-start-countdown-settings,
+body[data-theme="light"] .room-overtime-settings,
+body[data-theme="light"] .room-config-columns>*,
+body[data-theme="light"] .room-settings-group{
+  background:linear-gradient(145deg,#f8fafb,#edf2f4)!important;
+  border-color:#d6e0e4!important;
+  color:#354451;
+}
+body[data-theme="light"] .room-warning-settings label,
+body[data-theme="light"] .room-start-countdown-settings label,
+body[data-theme="light"] .room-overtime-settings label,
+body[data-theme="light"] .room-basic-settings label{color:#455563}
+body[data-theme="light"] .room-warning-settings small,
+body[data-theme="light"] .room-start-countdown-settings small,
+body[data-theme="light"] .room-overtime-settings small,
+body[data-theme="light"] .room-preset-head small,
+body[data-theme="light"] .room-preset-area-head small{color:#7b8994}
+body[data-theme="light"] .room-config-columns input,
+body[data-theme="light"] .room-config-columns select,
+body[data-theme="light"] .room-basic-settings input,
+body[data-theme="light"] .room-basic-settings select,
+body[data-theme="light"] .room-warning-settings input,
+body[data-theme="light"] .room-warning-settings select,
+body[data-theme="light"] .room-start-countdown-settings input,
+body[data-theme="light"] .room-overtime-settings input{
+  background:#fbfcfc!important;border-color:#d2dde2!important;color:#344451!important;
+}
+body[data-theme="light"] .room-time{border-color:#dce4e8}
+body[data-theme="light"] .room-time strong,body[data-theme="light"] .clock{color:#2d3c49}
+body[data-theme="light"] .room-desc,body[data-theme="light"] .room-meta{color:#778692}
+body[data-theme="light"] .room-status{color:#4c6872}
+body[data-theme="light"] .activity-chip{background:#f5f8f9;border-color:#d6e0e4;color:#566673}
+body[data-theme="light"] .activity-chip.active,body[data-theme="light"] .activity-chip.selected{
+  background:color-mix(in srgb,var(--mint) 13%,#f7f9fa);border-color:color-mix(in srgb,var(--mint) 58%,#d5dfe3);color:color-mix(in srgb,var(--mint) 82%,#263b48)
+}
+body[data-theme="light"] .search{background:#f8fafb;border-color:#d5dfe3}
+body[data-theme="light"] .search input{background:transparent!important;color:#354451!important}
+body[data-theme="light"] .filter-btn{background:#f3f6f7;border-color:#d5dfe3;color:#465663}
+body[data-theme="light"] .activity-list{background:#f7f9f9;border-color:#d5dfe3}
+body[data-theme="light"] .activity-row{border-color:#e0e7ea}
+body[data-theme="light"] .room-actions .display-btn{background:color-mix(in srgb,var(--mint) 14%,#f5f8f9);border-color:color-mix(in srgb,var(--mint) 30%,#d5dfe3);color:color-mix(in srgb,var(--mint) 82%,#293541)}
+body[data-theme="light"] .room-actions .remote-btn,body[data-theme="light"] .room-actions .qr-btn{background:#f2f6f7;border-color:#d5dfe3;color:#435462}
+body[data-theme="light"] .room-actions .icon-action:hover{background:color-mix(in srgb,var(--mint) 10%,#f6f9fa);border-color:color-mix(in srgb,var(--mint) 45%,#d5dfe3)}
+body[data-theme="light"] .room-preset-thumb{box-shadow:0 1px 4px #1c293410}
+body[data-theme="light"] .room-preset-thumb.active{border-color:var(--mint)}
+body[data-theme="light"] .room-preset-area input{background:#fbfcfc!important;color:#344451!important;border-color:#d2dde2!important}
+/* The actual timer preview canvas intentionally retains its selected preset colors. */
