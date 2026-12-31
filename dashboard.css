@@ -819,3 +819,18 @@ body[data-theme="light"] .room-preset-thumb{box-shadow:0 1px 4px #1c293410}
 body[data-theme="light"] .room-preset-thumb.active{border-color:var(--mint)}
 body[data-theme="light"] .room-preset-area input{background:#fbfcfc!important;color:#344451!important;border-color:#d2dde2!important}
 /* The actual timer preview canvas intentionally retains its selected preset colors. */
+
+/* LIGHT MODE DETAIL FIX — room utility buttons + compact sidebar */
+body[data-theme="light"] .room-config-columns .room-settings-zone>.room-actions{background:linear-gradient(135deg,#f4f7f8,#eaf0f2)!important;border-color:#d5e0e5!important;box-shadow:inset 0 1px 0 #ffffffb8}
+body[data-theme="light"] .room-config-columns .room-actions .icon-action,body[data-theme="light"] .room-actions .icon-action{background:linear-gradient(145deg,#fbfcfd,#eaf0f3)!important;border:1px solid #d2dee5!important;color:#526779!important;box-shadow:0 1px 3px #34495a12,inset 0 1px 0 #ffffffb8}
+body[data-theme="light"] .room-config-columns .room-actions .display-btn,body[data-theme="light"] .room-actions .display-btn{background:color-mix(in srgb,var(--mint) 13%,#f7fafb)!important;border-color:color-mix(in srgb,var(--mint) 35%,#d2dee5)!important;color:color-mix(in srgb,var(--mint) 82%,#3b5365)!important}
+body[data-theme="light"] .room-actions .icon-action:hover{background:color-mix(in srgb,var(--mint) 9%,#f8fafb)!important;border-color:color-mix(in srgb,var(--mint) 48%,#d2dee5)!important;color:var(--mint)!important}
+body[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a .nav-icon{background:linear-gradient(145deg,#f8fbfc,#e7eef2)!important;border-color:#d3e0e6!important;color:#60798c!important;box-shadow:0 1px 3px #34495a10,inset 0 1px 0 #ffffffb8}
+body[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-icon{background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 17%,#f8fbfc),color-mix(in srgb,var(--mint) 8%,#e7eef2))!important;border-color:color-mix(in srgb,var(--mint) 52%,#d3e0e6)!important;color:var(--mint)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 10%,transparent),0 1px 3px #34495a10}
+body[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a:hover .nav-icon{background:color-mix(in srgb,var(--mint) 10%,#f8fbfc)!important;border-color:color-mix(in srgb,var(--mint) 44%,#d3e0e6)!important;color:var(--mint)!important}
+body[data-theme="light"] .shell.sidebar-collapsed .workspace{background:transparent!important}
+body[data-theme="light"] .shell.sidebar-collapsed .workspace-icon{background:color-mix(in srgb,var(--mint) 12%,#f7fafb)!important;border:1px solid color-mix(in srgb,var(--mint) 30%,#d3e0e6)!important;color:var(--mint)!important}
+body[data-theme="light"] .shell.sidebar-collapsed .sidebar-toggle{background:#f4f8fa!important;border-color:#d3e0e6!important;color:#60798c!important}
+body[data-theme="light"] .shell.sidebar-collapsed .sidebar-toggle:hover{background:color-mix(in srgb,var(--mint) 9%,#f4f8fa)!important;border-color:color-mix(in srgb,var(--mint) 45%,#d3e0e6)!important;color:var(--mint)!important}
+body[data-theme="light"] .shell.sidebar-collapsed .profile{border-color:#d5e0e5!important}
+body[data-theme="light"] .shell.sidebar-collapsed .avatar{background:#e6edf2!important;border:1px solid #d2dee5;color:#536a7c!important}
