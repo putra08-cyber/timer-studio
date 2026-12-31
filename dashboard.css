@@ -546,3 +546,9 @@ img,svg,video,canvas{max-width:100%}
   flex:0 0 auto!important;
   white-space:nowrap!important;
 }
+
+
+/* Keep the save action's mint styling intact against the generic button:hover rule. */
+.room-config-save:hover{background:linear-gradient(135deg,#45e0bd,#29bda2)!important;border-color:#45e0bd!important;color:#06221c!important;}
+.room-config-save:not(:disabled):hover{filter:brightness(1.04)!important;box-shadow:0 9px 24px #45e0bd35!important;}
+.room-config-save:disabled:hover{filter:none!important;transform:none!important;opacity:.45!important;}
