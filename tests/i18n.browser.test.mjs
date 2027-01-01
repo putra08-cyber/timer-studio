@@ -3,6 +3,7 @@ import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 
 const server = spawn("npx", ["http-server", ".", "-p", "4173", "-c-1"], { stdio: "ignore" });
+await new Promise((resolve) => setTimeout(resolve, 1200));
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage();
