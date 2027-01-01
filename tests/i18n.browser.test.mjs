@@ -80,7 +80,7 @@ try {
   assert.equal(dashboardResponse.status, 200, "Dashboard document should be served successfully");
   const dashboardMarkup = await dashboardResponse.text();
   for (const id of ["roomGrid", "createRoom", "roomForm", "roomName", "roomDuration", "searchRooms", "activityFilter", "createActivity", "qrModal", "createDisplayPairCode"]) {
-    assert.match(dashboardMarkup, new RegExp("\\\\bid=[\\\\\"']" + id + "[\\\\\"']"), "Dashboard should include the " + id + " control");
+    assert.ok(dashboardMarkup.includes('id="' + id + '"') || dashboardMarkup.includes("id=\'" + id + "\'"), "Dashboard should include the " + id + " control");
   }
 
   // Verify that protected Dashboard access redirects unauthenticated visitors.
