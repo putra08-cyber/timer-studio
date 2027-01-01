@@ -194,6 +194,37 @@ try {
   await soundToggle.click();
   assert.equal(await soundToggle.getAttribute("aria-pressed"), "false", "Audio control should disable notification sound");
 
+  // Check Display fit-to-viewport behavior across representative portrait and landscape sizes.
+  for (const viewport of [
+    { name: "phone portrait", width: 390, height: 844 },
+    { name: "phone landscape", width: 844, height: 390 },
+    { name: "tablet portrait", width: 768, height: 1024 },
+    { name: "desktop landscape", width: 1440, height: 900 }
+  ]) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.waitForTimeout(100);
+    const layout = await page.evaluate(() => {
+      const stage = document.querySelector(".stage");
+      const timer = document.querySelector(".stage .timer");
+      const rect = timer.getBoundingClientRect();
+      return {
+        viewportWidth: innerWidth,
+        viewportHeight: innerHeight,
+        documentWidth: document.documentElement.scrollWidth,
+        documentHeight: document.documentElement.scrollHeight,
+        timerLeft: rect.left,
+        timerRight: rect.right,
+        timerTop: rect.top,
+        timerBottom: rect.bottom,
+        stageHeight: stage.getBoundingClientRect().height
+      };
+    });
+    assert.ok(layout.documentWidth <= layout.viewportWidth, viewport.name + " should not scroll horizontally");
+    assert.ok(layout.documentHeight <= layout.viewportHeight, viewport.name + " should not scroll vertically");
+    assert.ok(layout.timerLeft >= -1 && layout.timerRight <= layout.viewportWidth + 1, viewport.name + " timer card should fit horizontally");
+    assert.ok(layout.timerTop >= -1 && layout.timerBottom <= layout.stageHeight + 1, viewport.name + " timer card should fit vertically");
+  }
+
   assert.deepEqual(pageErrors, [], "Browser pages should not emit uncaught JavaScript errors");
   console.log("Browser i18n smoke tests: PASS");
   console.log("Pages visited: " + routes.join(", "));
