@@ -685,9 +685,9 @@ window.TS_LOCALES.id = Object.freeze({
   "display.progress.label": "Tampilkan progress",
   "settings.workspace.name.placeholder": "Workspace saya",
   "help.search.empty": "Belum ada panduan yang cocok. Coba kata kunci lain.",
-  "help.search.results": "{count} hasil panduan ditemukan."
+  "help.search.results": "{count} hasil panduan ditemukan.",
   "home.page.title": "TIMER STUDIO — Timer Online Gratis untuk Presentasi dan Acara",
-  "home.brand.home": "Beranda Timer Studio"
+  "home.brand.home": "Beranda Timer Studio",
   "settings.msg.genericError": "Terjadi kesalahan.",
   "settings.msg.timerSaveFailed": "Gagal menyimpan: {message}",
   "dash.msg.accessTokensMissing": "Database tidak mengembalikan token akses ruang."
