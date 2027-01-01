@@ -468,6 +468,7 @@ window.TS_LOCALES.en = Object.freeze({
   "help.footer": "© 2026 Timer Studio · Help Center",
   "about.crumb": "My workspace",
   "about.title.eyebrow": "ABOUT THE APPLICATION",
+  "about.tagline": "Create. Customize. Control.",
   "about.description": "Timer Studio is a timer management application designed to help sessions run in an organized way, remain easy to control, and display clearly to an audience. Dashboard, Display, and Remote work together as one integrated experience.",
   "about.creator.eyebrow": "THE CREATOR",
   "about.creator.title": "Behind Timer Studio",
