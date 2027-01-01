@@ -95,6 +95,21 @@ try {
   assert.ok(new URL(page.url()).pathname.endsWith("/remote.html"), "Remote without a token should remain on the Remote page");
   assert.notEqual(await page.locator("#roomName").innerText(), "", "Remote should show a missing-token message");
 
+  // Exercise the authentication dialog's local open/close interactions.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => window.TSI18n && document.querySelector("#authOverlay"));
+  const authOverlay = page.locator("#authOverlay");
+  assert.equal(await authOverlay.getAttribute("aria-hidden"), "true", "Authentication dialog should start closed");
+  await page.locator("#loginBtn").click();
+  assert.equal(await authOverlay.getAttribute("aria-hidden"), "false", "Login should open the authentication dialog");
+  assert.ok(await authOverlay.evaluate(el => el.classList.contains("open")), "Authentication dialog should expose its open state");
+  await page.locator("#authClose").click();
+  assert.equal(await authOverlay.getAttribute("aria-hidden"), "true", "Close button should dismiss the authentication dialog");
+  await page.locator("#signupBtn").click();
+  assert.equal(await authOverlay.getAttribute("aria-hidden"), "false", "Signup/login action should open the authentication dialog");
+  await page.keyboard.press("Escape");
+  assert.equal(await authOverlay.getAttribute("aria-hidden"), "true", "Escape should dismiss the authentication dialog");
+
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
