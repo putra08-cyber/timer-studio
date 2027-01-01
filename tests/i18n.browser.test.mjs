@@ -520,6 +520,7 @@ try {
   await dashboardPage.goto(baseUrl + "/dashboard.html", { waitUntil: "domcontentloaded" });
   await dashboardPage.waitForFunction(() => Boolean(window.__dashboardMockStore && document.querySelector("#roomGrid .room-card[data-id]")), { timeout: 12000 });
   await dashboardPage.locator("#createRoom").click();
+  await dashboardPage.waitForFunction(() => document.querySelector("#createModal")?.classList.contains("open"));
   await dashboardPage.locator("#roomName").fill("CI CRUD Room");
   await dashboardPage.locator("#roomDuration").fill("7");
   await dashboardPage.locator("#roomForm button[type=submit]").click();
