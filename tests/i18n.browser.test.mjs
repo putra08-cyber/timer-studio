@@ -216,7 +216,11 @@ try {
         timerRight: rect.right,
         timerTop: rect.top,
         timerBottom: rect.bottom,
-        stageHeight: stage.getBoundingClientRect().height
+        stageHeight: stage.getBoundingClientRect().height,
+        stageTop: stage.getBoundingClientRect().top,
+        timerHeight: rect.height,
+        timerCss: { display: getComputedStyle(timer).display, flex: getComputedStyle(timer).flex, minHeight: getComputedStyle(timer).minHeight, height: getComputedStyle(timer).height, position: getComputedStyle(timer).position },
+        children: Array.from(timer.children).map(el => ({ id: el.id, className: el.className, top: el.getBoundingClientRect().top, bottom: el.getBoundingClientRect().bottom, height: el.getBoundingClientRect().height, display: getComputedStyle(el).display }))
       };
     });
     assert.ok(layout.documentWidth <= layout.viewportWidth, viewport.name + " should not scroll horizontally");
