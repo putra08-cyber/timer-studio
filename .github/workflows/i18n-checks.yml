@@ -37,9 +37,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Cache Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-v1
       - name: Install browser test dependencies
         run: |
           npm install --no-save playwright http-server
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Run browser i18n smoke tests
         run: node tests/i18n.browser.test.mjs
