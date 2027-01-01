@@ -1,6 +1,9 @@
 /* TIMER STUDIO shared sidebar component */
 (function(){
 const settings=/settings\.html$/i.test(location.pathname), help=/bantuan\.html$/i.test(location.pathname), about=/tentang\.html$/i.test(location.pathname), active=settings?"settings":help?"help":about?"about":"dashboard";
+const profileLabel=window.TSI18n?window.TSI18n.t(settings?"sidebar.logout":"sidebar.profileMenu"):(settings?"Keluar dari akun":"Menu profil");
+const authToast=window.TSI18n?window.TSI18n.t("sidebar.authUnavailable"):"Autentikasi akun belum tersambung.";
+const profileAction=settings?"":`data-toast="${authToast}"`;
 const html=`<aside class="sidebar" id="sharedSidebar">
 <a class="brand" href="index.html" aria-label="Timer Studio"><img class="brand-logo-full" src="assets/logo-timerstudio.svg" data-logo-dark="assets/logo-timerstudio.svg" data-logo-light="assets/logo-timerstudio-light.svg" alt="Timer Studio"><img class="brand-logo-icon" src="assets/logo-timerstudio-icon.svg" alt=""></a>
 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="${window.TSI18n?window.TSI18n.t("sidebar.collapse"):"Ciutkan sidebar"}" aria-expanded="true" title="${window.TSI18n?window.TSI18n.t("sidebar.collapse"):"Ciutkan sidebar"}"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
