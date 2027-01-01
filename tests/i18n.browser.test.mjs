@@ -150,6 +150,24 @@ try {
   assert.equal(await page.locator("#demoClock").innerText(), "05:00", "Manual duration should restore a valid selected duration");
 
 
+  // Verify the demo fullscreen control using browser API stubs (no real
+  // fullscreen permission or display device is required in headless CI).
+  await page.evaluate(() => {
+    let active = false;
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      get: () => active ? document.querySelector("#demo") : null
+    });
+    document.querySelector("#demo").requestFullscreen = async () => { active = true; };
+    document.exitFullscreen = async () => { active = false; };
+  });
+  await page.locator("#fullscreenBtn").click();
+  await page.waitForFunction(() => Boolean(document.fullscreenElement));
+  assert.equal(await page.evaluate(() => document.fullscreenElement?.id), "demo", "Fullscreen control should enter demo fullscreen");
+  await page.locator("#fullscreenBtn").click();
+  await page.waitForFunction(() => !document.fullscreenElement);
+  assert.equal(await page.evaluate(() => document.fullscreenElement), null, "Fullscreen control should exit demo fullscreen");
+
   // Exercise the Display live-preview boot and incoming configuration message.
   await page.goto(baseUrl + "/display.html?preview=1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "10:00");
