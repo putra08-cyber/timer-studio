@@ -671,4 +671,6 @@ window.TS_LOCALES.en = Object.freeze({
   "settings.workspace.name.placeholder": "My workspace",
   "help.search.empty": "No matching guides found. Try another keyword.",
   "help.search.results": "{count} guide results found."
+  "home.page.title": "TIMER STUDIO — Free Online Timer for Presentations and Events",
+  "home.brand.home": "Timer Studio home"
 });
