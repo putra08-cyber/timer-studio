@@ -673,4 +673,7 @@ window.TS_LOCALES.en = Object.freeze({
   "help.search.results": "{count} guide results found."
   "home.page.title": "TIMER STUDIO — Free Online Timer for Presentations and Events",
   "home.brand.home": "Timer Studio home"
+  "settings.msg.genericError": "Something went wrong.",
+  "settings.msg.timerSaveFailed": "Failed to save: {message}",
+  "dash.msg.accessTokensMissing": "The database did not return the room access tokens."
 });
