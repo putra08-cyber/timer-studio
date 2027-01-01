@@ -85,6 +85,10 @@ for (const page of pages) {
   assert.ok(html.includes("locales/id.js"), page + " must load Indonesian dictionary");
   assert.ok(html.includes("locales/en.js"), page + " must load English dictionary");
   assert.ok(html.includes("i18n.js"), page + " must load i18n runtime");
+  const idPos = html.indexOf("locales/id.js");
+  const enPos = html.indexOf("locales/en.js");
+  const runtimePos = html.indexOf("i18n.js");
+  assert.ok(idPos < enPos && enPos < runtimePos, page + " must load dictionaries before i18n runtime");
   for (const match of html.matchAll(/data-i18n(?:-placeholder|-title|-aria-label)?=["']([^"']+)["']/g)) translatedRefs.add(match[1]);
 }
 for (const file of ["../app.js", "../dashboard.js", "../settings.js", "../display.js", "../remote.js", "../remote-fullscreen.js", "../sidebar.js", "../bantuan.js"]) {
