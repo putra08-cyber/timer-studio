@@ -75,6 +75,11 @@ try {
     assert.ok(state.title.trim(), route + " should have a non-empty title");
   }
 
+  // Verify that protected Dashboard access redirects unauthenticated visitors.
+  await page.goto(baseUrl + "/dashboard.html", { waitUntil: "domcontentloaded" });
+  await page.waitForURL(url => url.pathname.endsWith("/index.html"), { timeout: 5000 });
+  assert.ok(new URL(page.url()).pathname.endsWith("/index.html"), "Unauthenticated Dashboard access should return to the home page");
+
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
