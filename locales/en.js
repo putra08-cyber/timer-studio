@@ -310,6 +310,8 @@ window.TS_LOCALES.en = Object.freeze({
   "settings.animations": "Interface animations",
   "settings.animations.hint": "Enable subtle transitions across app elements.",
   "settings.language": "Language",
+  "settings.language.indonesian": "Indonesian",
+  "settings.language.english": "English",
   "settings.language.hint": "Your language choice is applied to pages that support translations.",
   "settings.appearance.save": "Save appearance",
   "settings.timer.description": "Default values used when creating a new timer room.",
