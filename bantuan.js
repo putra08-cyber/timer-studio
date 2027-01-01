@@ -12,7 +12,7 @@ let shown=0;
 searchable.forEach(item=>{const hay=(item.innerText+" "+(item.dataset.search||"")).toLocaleLowerCase("id");const match=!q||hay.includes(q);item.hidden=!match;if(match)shown++});
 if(empty)empty.hidden=!q||shown>0;
 if(clear)clear.hidden=!q;
-if(hint)hint.textContent=q?window.TSI18n.t("help.search.results",{count:shown}): "Ketik kata kunci, misalnya “Display”, “suara”, atau “sinkron”.";
+if(hint)hint.textContent=q?window.TSI18n.t("help.search.results",{count:shown} : window.TSI18n.t("help.search.hint");
 if(topics)topics.closest(".help-section").hidden=!!q&& ![...topics.querySelectorAll(".help-topic")].some(x=>!x.hidden);
 if(usecases)usecases.closest(".help-section").hidden=!!q&& ![...usecases.querySelectorAll(".help-usecase")].some(x=>!x.hidden);
 if(faqs)faqs.closest(".help-section").hidden=!!q&& ![...faqs.querySelectorAll(".faq-item")].some(x=>!x.hidden);
