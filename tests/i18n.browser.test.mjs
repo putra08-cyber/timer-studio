@@ -105,7 +105,7 @@ try {
       duration: 2,
       remaining: 120,
       activityName: "Tes Preview",
-      displayConfig: { showActivity: false, showRoomName: false, showProgress: false, digitColor: "#ffcc00" }
+      displayConfig: { showActivity: false, showRoomName: false, showProgress: false, digitColor: "#ffcc00", style: "circle", font: "orbitron" }
     }
   }, location.origin));
   await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "02:00");
@@ -113,6 +113,8 @@ try {
   assert.equal(await page.locator("#activityCaption").isVisible(), false, "Display preview should apply activity visibility");
   assert.equal(await page.locator(".track").isVisible(), false, "Display preview should apply progress visibility");
   assert.equal(await page.locator(".stage").evaluate(el => el.style.getPropertyValue("--digit-color")), "#ffcc00", "Display preview should apply digit color");
+  assert.equal(await page.locator(".stage").getAttribute("data-timer-style"), "circle", "Display preview should apply timer style");
+  assert.equal(await page.locator(".stage").getAttribute("data-timer-font"), "orbitron", "Display preview should apply timer font");
 
   // Exercise real Display initialization with a locally stored room (no Supabase
   // account/token required). This path runs the production theme and audio UI.
