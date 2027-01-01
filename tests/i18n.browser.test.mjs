@@ -172,7 +172,7 @@ try {
 
   // Exercise the real theme form and confirm it persists settings and applies
   // them to the live Display, not merely to a manually dispatched storage event.
-  await page.locator("#themePanel").evaluate(panel => { panel.hidden = false; });
+  await page.locator("#themePanel").evaluate(panel => { panel.hidden = false; panel.style.setProperty("display", "grid", "important"); });
   await page.locator("#themeSelect").selectOption("ocean");
   await page.locator("#sizeSelect").selectOption("huge");
   await page.locator("#progressToggle").uncheck();
