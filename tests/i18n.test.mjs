@@ -82,14 +82,14 @@ const pages = ["index.html", "dashboard.html", "settings.html", "display.html", 
 const translatedRefs = new Set();
 for (const page of pages) {
   const html = read("../" + page);
-  assert.match(html, /locales\\/id\\.js/, page + " must load Indonesian dictionary");
-  assert.match(html, /locales\\/en\\.js/, page + " must load English dictionary");
-  assert.match(html, /i18n\\.js/, page + " must load i18n runtime");
+  assert.ok(html.includes("locales/id.js"), page + " must load Indonesian dictionary");
+  assert.ok(html.includes("locales/en.js"), page + " must load English dictionary");
+  assert.ok(html.includes("i18n.js"), page + " must load i18n runtime");
   for (const match of html.matchAll(/data-i18n(?:-placeholder|-title|-aria-label)?=["']([^"']+)["']/g)) translatedRefs.add(match[1]);
 }
 for (const file of ["../app.js", "../dashboard.js", "../settings.js", "../display.js", "../remote.js", "../remote-fullscreen.js", "../sidebar.js", "../bantuan.js"]) {
   const source = read(file);
-  for (const match of source.matchAll(/TSI18n\\.t\\(["']([^"']+)["']/g)) translatedRefs.add(match[1]);
+  for (const match of source.matchAll(/TSI18n\.t\(["']([^"']+)["']/g)) translatedRefs.add(match[1]);
 }
 for (const key of translatedRefs) {
   assert.ok(Object.hasOwn(id, key), "Missing Indonesian translation: " + key);
