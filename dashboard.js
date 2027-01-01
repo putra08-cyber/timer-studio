@@ -19,7 +19,7 @@ async function stableTokens(roomId){
   const {data,error}=await sb.rpc("get_or_create_timer_room_access_tokens",{p_room_id:roomId});
   if(error)throw error;
   const tokens={displayToken:data?.[0]?.display_token,remoteToken:data?.[0]?.remote_token};
-  if(!tokens.displayToken||!tokens.remoteToken)throw new Error("Database tidak mengembalikan token akses ruang.");
+  if(!tokens.displayToken||!tokens.remoteToken)throw new Error(window.TSI18n.t("dash.msg.accessTokensMissing"));
   try{localStorage.setItem(accessKey(roomId),JSON.stringify(tokens))}catch{}
   return tokens;
 }
