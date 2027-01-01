@@ -1,0 +1,29 @@
+name: TIMER STUDIO i18n checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JavaScript syntax
+        run: |
+          for file in app.js dashboard.js settings.js display.js remote.js remote-fullscreen.js sidebar.js bantuan.js i18n.js locales/id.js locales/en.js; do
+            node --check "$file"
+          done
+      - name: Run i18n behavior tests
+        run: node tests/i18n.test.mjs
