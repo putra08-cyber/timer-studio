@@ -222,7 +222,7 @@ try {
     assert.ok(layout.documentWidth <= layout.viewportWidth, viewport.name + " should not scroll horizontally");
     assert.ok(layout.documentHeight <= layout.viewportHeight, viewport.name + " should not scroll vertically");
     assert.ok(layout.timerLeft >= -1 && layout.timerRight <= layout.viewportWidth + 1, viewport.name + " timer card should fit horizontally");
-    assert.ok(layout.timerTop >= -1 && layout.timerBottom <= layout.stageHeight + 1, viewport.name + " timer card should fit vertically");
+    assert.ok(layout.timerTop >= -1 && layout.timerBottom <= layout.stageHeight + 1, viewport.name + " timer card should fit vertically: " + JSON.stringify(layout));
   }
 
   assert.deepEqual(pageErrors, [], "Browser pages should not emit uncaught JavaScript errors");
