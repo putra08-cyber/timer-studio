@@ -669,4 +669,6 @@ window.TS_LOCALES.en = Object.freeze({
   "settings.sound.long1": "Long 1",
   "display.progress.label": "Show progress",
   "settings.workspace.name.placeholder": "My workspace",
+  "help.search.empty": "No matching guides found. Try another keyword.",
+  "help.search.results": "{count} guide results found."
 });
