@@ -397,8 +397,10 @@ try {
   assert.match(await page.locator("#state").innerText(), /active|paused|aktif|dijeda/i, "Paused Display should show a non-running active state");
 
   // Verify a finished Display room remains at zero and reports the finished state.
-  await page.goto(baseUrl + "/display.html?room=browser-finished-room", { waitUntil: "domcontentloaded" });
-  await page.evaluate(() => {
+  // Use an isolated browser context so earlier init scripts/storage fixtures cannot leak into this case.
+  const finishedContext = await browser.newContext();
+  const finishedPage = await finishedContext.newPage();
+  await finishedPage.addInitScript(() => {
     localStorage.setItem("timerstudio.rooms.browser-finished-room", JSON.stringify([{
       id: "browser-finished-room",
       name: "Finished Countdown Test",
@@ -409,11 +411,13 @@ try {
       displayConfig: {}
     }]));
   });
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:00");
-  assert.match(await page.locator("#state").innerText(), /finished|selesai/i, "Finished Display should report the finished state");
-  await page.waitForTimeout(1400);
-  assert.equal(await page.locator("#clock").innerText(), "00:00", "Finished Display should remain at zero");
+  await finishedPage.goto(baseUrl + "/display.html?room=browser-finished-room", { waitUntil: "domcontentloaded" });
+  await finishedPage.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:00");
+  assert.equal(await finishedPage.locator("#name").innerText(), "Finished Countdown Test", "Display should load the locally stored finished room");
+  assert.match(await finishedPage.locator("#state").innerText(), /finished|selesai/i, "Finished Display should report the finished state");
+  await finishedPage.waitForTimeout(1400);
+  assert.equal(await finishedPage.locator("#clock").innerText(), "00:00", "Finished Display should remain at zero");
+  await finishedContext.close();
 
   // Check Display fit-to-viewport behavior across representative portrait and landscape sizes.
   for (const viewport of [
