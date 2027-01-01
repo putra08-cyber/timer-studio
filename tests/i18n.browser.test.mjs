@@ -146,6 +146,12 @@ try {
   assert.equal(displayThemeState.progress, "off", "Display should restore the saved progress setting");
   assert.equal(displayThemeState.trackDisplay, "none", "Disabled progress should be hidden by the real Display CSS");
 
+  // The local-room fixture has no pairing token, so production correctly keeps
+  // the Display stage behind the pairing screen. Reveal it to simulate pairing.
+  const displayStage = page.locator(".stage");
+  assert.equal(await displayStage.evaluate(stage => stage.hidden), true, "Unpaired Display should remain behind the pairing screen");
+  await displayStage.evaluate(stage => { stage.hidden = false; });
+
   // Verify that a cross-tab settings update is applied by the production storage listener.
   await page.evaluate(() => {
     const key = "timerstudio.display.theme.browser-test-room";
@@ -164,12 +170,19 @@ try {
   assert.equal(updatedDisplayState.progress, "on", "Display should restore enabled progress");
   assert.notEqual(updatedDisplayState.trackDisplay, "none", "Enabled progress should be visible");
 
-  // The local-room fixture has no pairing token, so production correctly keeps
-  // the Display stage behind the pairing screen. Reveal the stage to simulate a
-  // successfully paired device before testing its audio control.
-  const displayStage = page.locator(".stage");
-  assert.equal(await displayStage.evaluate(stage => stage.hidden), true, "Unpaired Display should remain behind the pairing screen");
-  await displayStage.evaluate(stage => { stage.hidden = false; });
+  // Exercise the real theme form and confirm it persists settings and applies
+  // them to the live Display, not merely to a manually dispatched storage event.
+  await page.locator("#themePanel").evaluate(panel => { panel.hidden = false; });
+  await page.locator("#themeSelect").selectOption("ocean");
+  await page.locator("#sizeSelect").selectOption("huge");
+  await page.locator("#progressToggle").uncheck();
+  await page.locator("#saveTheme").click();
+  const savedTheme = await page.evaluate(() => JSON.parse(localStorage.getItem("timerstudio.display.theme.browser-test-room")));
+  assert.deepEqual(savedTheme, { theme: "ocean", size: "huge", progress: false }, "Theme form should persist selected settings");
+  assert.equal(await displayStage.getAttribute("data-theme"), "ocean");
+  assert.equal(await displayStage.getAttribute("data-size"), "huge");
+  assert.equal(await page.locator(".track").isVisible(), false, "Saved progress OFF should hide the progress bar");
+
   const soundToggle = page.locator("#notificationSoundToggle");
   assert.equal(await soundToggle.isVisible(), true, "Paired Display should expose the audio control");
 
