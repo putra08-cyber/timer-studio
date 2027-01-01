@@ -164,9 +164,17 @@ try {
   assert.equal(updatedDisplayState.progress, "on", "Display should restore enabled progress");
   assert.notEqual(updatedDisplayState.trackDisplay, "none", "Enabled progress should be visible");
 
+  // The local-room fixture has no pairing token, so production correctly keeps
+  // the Display stage behind the pairing screen. Reveal the stage to simulate a
+  // successfully paired device before testing its audio control.
+  const displayStage = page.locator(".stage");
+  assert.equal(await displayStage.evaluate(stage => stage.hidden), true, "Unpaired Display should remain behind the pairing screen");
+  await displayStage.evaluate(stage => { stage.hidden = false; });
+  const soundToggle = page.locator("#notificationSoundToggle");
+  assert.equal(await soundToggle.isVisible(), true, "Paired Display should expose the audio control");
+
   // Audio control state is testable in headless Chromium; actual audible output
   // still requires a real audio device and is intentionally not claimed here.
-  const soundToggle = page.locator("#notificationSoundToggle");
   assert.equal(await soundToggle.getAttribute("aria-pressed"), "false");
   await soundToggle.click();
   assert.equal(await soundToggle.getAttribute("aria-pressed"), "true", "Audio control should enable notification sound");
