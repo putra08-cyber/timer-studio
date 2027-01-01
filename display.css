@@ -218,3 +218,6 @@
 /* Shared Timer Studio logo lockup */
 .brand-lockup .brand-logo-img{display:block;width:clamp(140px,16vw,190px);height:auto;max-height:38px;object-fit:contain}
 
+
+/* Respect explicit visibility settings even when responsive caption styles use !important. */
+.stage .timer #activityCaption[hidden]{display:none!important}
