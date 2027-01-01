@@ -85,10 +85,15 @@ try {
   await page.waitForURL(url => url.pathname.endsWith("/index.html"), { timeout: 5000 });
   assert.ok(new URL(page.url()).pathname.endsWith("/index.html"), "Unauthenticated Settings access should return to the home page");
 
-  // Verify that protected Remote access redirects unauthenticated visitors.
+  // Remote is token-gated rather than session-gated. Without a room token,
+  // production should stay on the page and explain that the link is incomplete.
   await page.goto(baseUrl + "/remote.html", { waitUntil: "domcontentloaded" });
-  await page.waitForURL(url => url.pathname.endsWith("/index.html"), { timeout: 5000 });
-  assert.ok(new URL(page.url()).pathname.endsWith("/index.html"), "Unauthenticated Remote access should return to the home page");
+  await page.waitForFunction(() => {
+    const roomName = document.querySelector("#roomName");
+    return roomName && roomName.textContent.trim().length > 0;
+  });
+  assert.ok(new URL(page.url()).pathname.endsWith("/remote.html"), "Remote without a token should remain on the Remote page");
+  assert.notEqual(await page.locator("#roomName").innerText(), "", "Remote should show a missing-token message");
 
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
