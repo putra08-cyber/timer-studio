@@ -97,7 +97,7 @@ try {
   // Exercise the Display live-preview boot and incoming configuration message.
   await page.goto(baseUrl + "/display.html?preview=1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "10:00");
-  assert.equal(await page.locator("#name").innerText(), "Timer Studio");
+  assert.equal(await page.locator("#name").innerText(), "Timer room name", "Display preview should use the translated default room name");
   await page.evaluate(() => window.postMessage({
     type: "TIMER_STUDIO_LIVE_PREVIEW",
     config: {
