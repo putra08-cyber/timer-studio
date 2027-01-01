@@ -310,6 +310,8 @@ window.TS_LOCALES.id = Object.freeze({
   "settings.animations": "Animasi antarmuka",
   "settings.animations.hint": "Aktifkan transisi ringan pada elemen aplikasi.",
   "settings.language": "Bahasa",
+  "settings.language.indonesian": "Indonesia",
+  "settings.language.english": "Inggris",
   "settings.language.hint": "Pilihan bahasa diterapkan pada halaman yang sudah mendukung terjemahan.",
   "settings.appearance.save": "Simpan tampilan",
   "settings.timer.description": "Nilai awal yang digunakan ketika membuat ruang timer baru.",
