@@ -671,4 +671,6 @@ window.TS_LOCALES.id = Object.freeze({
   "settings.workspace.name.placeholder": "Workspace saya",
   "help.search.empty": "Belum ada panduan yang cocok. Coba kata kunci lain.",
   "help.search.results": "{count} hasil panduan ditemukan."
+  "home.page.title": "TIMER STUDIO — Timer Online Gratis untuk Presentasi dan Acara",
+  "home.brand.home": "Beranda Timer Studio"
 });
