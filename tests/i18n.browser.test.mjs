@@ -128,6 +128,19 @@ try {
   await page.locator('[data-min="3"]').click();
   assert.equal(await page.locator("#demoClock").innerText(), "03:00", "Changing preset should update the timer duration");
   assert.equal(await page.locator("#statusText").innerText(), "READY TO START", "Reset/preset should return demo timer to ready state in the persisted English language");
+  // Verify manual duration input normalization at the supported minimum and maximum.
+  await page.locator("#minutes").fill("0");
+  await page.locator("#minutes").dispatchEvent("change");
+  assert.equal(await page.locator("#minutes").inputValue(), "1", "Manual duration should clamp values below one minute");
+  assert.equal(await page.locator("#demoClock").innerText(), "01:00", "Minimum manual duration should set one minute");
+  await page.locator("#minutes").fill("240");
+  await page.locator("#minutes").dispatchEvent("change");
+  assert.equal(await page.locator("#minutes").inputValue(), "180", "Manual duration should clamp values above 180 minutes");
+  assert.equal(await page.locator("#demoClock").innerText(), "180:00", "Maximum manual duration should set 180 minutes");
+  await page.locator("#minutes").fill("5");
+  await page.locator("#minutes").dispatchEvent("change");
+  assert.equal(await page.locator("#demoClock").innerText(), "05:00", "Manual duration should restore a valid selected duration");
+
 
   // Exercise the Display live-preview boot and incoming configuration message.
   await page.goto(baseUrl + "/display.html?preview=1", { waitUntil: "domcontentloaded" });
