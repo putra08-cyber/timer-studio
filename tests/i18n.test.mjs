@@ -85,6 +85,7 @@ for (const page of pages) {
   assert.ok(html.includes("locales/id.js"), page + " must load Indonesian dictionary");
   assert.ok(html.includes("locales/en.js"), page + " must load English dictionary");
   assert.ok(html.includes("i18n.js"), page + " must load i18n runtime");
+  assert.match(html, /<title[^>]*data-i18n="[^"]+"/, page + " title must be translated");
   const idPos = html.indexOf("locales/id.js");
   const enPos = html.indexOf("locales/en.js");
   const runtimePos = html.indexOf("i18n.js");
@@ -99,6 +100,12 @@ for (const key of translatedRefs) {
   assert.ok(Object.hasOwn(id, key), "Missing Indonesian translation: " + key);
   assert.ok(Object.hasOwn(en, key), "Missing English translation: " + key);
 }
+
+const settingsHtml = read("../settings.html");
+assert.match(settingsHtml, /<select id="language">[\\s\\S]*?<option value="id" data-i18n="settings\\.language\\.indonesian">[\\s\\S]*?<option value="en" data-i18n="settings\\.language\\.english">/, "Language selector must preserve id/en values and translated labels");
+const settingsSource = read("../settings.js");
+assert.ok(settingsSource.includes('window.TSI18n.setLanguage(prefs.appearance.language||"id")'), "Saved language preference must be applied by Settings");
+
 const remoteSource = read("../remote.js");
 assert.ok(remoteSource.includes("setInterval(()=>{if(room)paint()},250)"), "Remote paint interval must remain 250ms");
 assert.ok(remoteSource.includes("setInterval(()=>{refresh()},5000)"), "Remote room refresh must remain 5s");
