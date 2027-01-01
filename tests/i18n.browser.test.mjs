@@ -128,6 +128,22 @@ try {
   await page.waitForFunction(() => window.scrollY < 20, { timeout: 5000 });
   assert.ok(await page.locator("header .brand").count(), "Home page header brand should remain available after returning to the top");
 
+  // Verify desktop header navigation scrolls to each intended home-page section.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  for (const item of [
+    { href: "#features", target: "#features" },
+    { href: "#demo", target: "#demo" },
+    { href: "#how", target: "#how" }
+  ]) {
+    const link = page.locator("header .nav-links a[href='" + item.href + "']");
+    await link.click();
+    await page.waitForFunction(selector => {
+      const target = document.querySelector(selector);
+      return target && target.getBoundingClientRect().top < window.innerHeight;
+    }, item.target, { timeout: 5000 });
+    assert.ok(await page.locator(item.target).count(), "Header navigation should provide the " + item.href + " destination");
+  }
+
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
