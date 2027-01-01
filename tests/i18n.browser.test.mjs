@@ -358,6 +358,26 @@ try {
   assert.equal(appliedSettings.progress, "off", "Display should apply configured progress setting");
   assert.equal(appliedSettings.trackDisplay, "none", "Display should hide progress when configured OFF");
 
+  // Verify the actual Display countdown advances for a locally stored running room.
+  await page.addInitScript(() => {
+    const endsAt = Date.now() + 30_000;
+    localStorage.setItem("timerstudio.rooms.browser-running-room", JSON.stringify([{
+      id: "browser-running-room",
+      name: "Running Countdown Test",
+      duration: 1,
+      remaining: 30,
+      status: "running",
+      endsAt,
+      displayConfig: {}
+    }]));
+  });
+  await page.goto(baseUrl + "/display.html?room=browser-running-room", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:30");
+  await page.waitForTimeout(1400);
+  const runningDisplayTime = await page.locator("#clock").innerText();
+  assert.match(runningDisplayTime, /^00:(2[0-9])$/, "Running Display should count down from its endsAt timestamp");
+  assert.equal(await page.locator("#name").innerText(), "Running Countdown Test", "Display should load the locally stored running room");
+
   // Check Display fit-to-viewport behavior across representative portrait and landscape sizes.
   for (const viewport of [
     { name: "phone portrait", width: 390, height: 844 },
