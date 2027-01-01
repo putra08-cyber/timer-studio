@@ -468,6 +468,7 @@ window.TS_LOCALES.id = Object.freeze({
   "help.footer": "© 2026 Timer Studio · Pusat Bantuan",
   "about.crumb": "Workspace saya",
   "about.title.eyebrow": "ABOUT THE APPLICATION",
+  "about.tagline": "Buat. Sesuaikan. Kendalikan.",
   "about.description": "Timer Studio adalah aplikasi pengelolaan timer yang dirancang untuk membantu sesi kegiatan berjalan teratur, mudah dikendalikan, dan tampil jelas di layar audiens. Dashboard, Display, dan Remote bekerja sebagai satu pengalaman terpadu.",
   "about.creator.eyebrow": "THE CREATOR",
   "about.creator.title": "Di balik Timer Studio",
