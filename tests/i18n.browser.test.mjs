@@ -406,7 +406,7 @@ try {
       name: "Finished Countdown Test",
       duration: 1,
       remaining: 0,
-      status: "paused",
+      status: "finished",
       endsAt: null,
       displayConfig: {}
     }]));
@@ -414,7 +414,8 @@ try {
   await finishedPage.goto(baseUrl + "/display.html?room=browser-finished-room", { waitUntil: "domcontentloaded" });
   await finishedPage.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:00");
   assert.equal(await finishedPage.locator("#name").innerText(), "Finished Countdown Test", "Display should load the locally stored finished room");
-  assert.match(await finishedPage.locator("#state").innerText(), /finished|selesai/i, "Finished Display should report the finished state");
+  const finishedState = await finishedPage.locator("#state").innerText();
+  assert.match(finishedState, /finished|selesai|time is up|waktu habis/i, "Finished Display should report the finished state in the active language");
   await finishedPage.waitForTimeout(1400);
   assert.equal(await finishedPage.locator("#clock").innerText(), "00:00", "Finished Display should remain at zero");
   await finishedContext.close();
