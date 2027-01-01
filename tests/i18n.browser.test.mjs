@@ -378,6 +378,24 @@ try {
   assert.match(runningDisplayTime, /^00:(2[0-9])$/, "Running Display should count down from its endsAt timestamp");
   assert.equal(await page.locator("#name").innerText(), "Running Countdown Test", "Display should load the locally stored running room");
 
+  // Verify a paused Display room holds its remaining time instead of counting down.
+  await page.addInitScript(() => {
+    localStorage.setItem("timerstudio.rooms.browser-paused-room", JSON.stringify([{
+      id: "browser-paused-room",
+      name: "Paused Countdown Test",
+      duration: 1,
+      remaining: 45,
+      status: "paused",
+      endsAt: null,
+      displayConfig: {}
+    }]));
+  });
+  await page.goto(baseUrl + "/display.html?room=browser-paused-room", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:45");
+  await page.waitForTimeout(1400);
+  assert.equal(await page.locator("#clock").innerText(), "00:45", "Paused Display should preserve remaining time without counting down");
+  assert.match(await page.locator("#state").innerText(), /active|paused|aktif|dijeda/i, "Paused Display should show a non-running active state");
+
   // Check Display fit-to-viewport behavior across representative portrait and landscape sizes.
   for (const viewport of [
     { name: "phone portrait", width: 390, height: 844 },
