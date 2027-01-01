@@ -40,19 +40,31 @@
 
   function apply(root) {
     const scope = root || document;
-    if (!scope || !scope.querySelectorAll) return;
-    scope.querySelectorAll("[data-i18n]").forEach(node => {
-      node.textContent = t(node.getAttribute("data-i18n"));
+    if (!scope) return;
+    const selectors = [
+      ["data-i18n", node => { node.textContent = t(node.getAttribute("data-i18n")); }],
+      ["data-i18n-placeholder", node => { node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder"))); }],
+      ["data-i18n-title", node => { node.setAttribute("title", t(node.getAttribute("data-i18n-title"))); }],
+      ["data-i18n-aria-label", node => { node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria-label"))); }]
+    ];
+    selectors.forEach(([attribute, update]) => {
+      if (scope.nodeType === 1 && scope.hasAttribute(attribute)) update(scope);
+      if (typeof scope.querySelectorAll === "function") {
+        scope.querySelectorAll("[" + attribute + "]").forEach(update);
+      }
     });
-    scope.querySelectorAll("[data-i18n-placeholder]").forEach(node => {
-      node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder")));
+  }
+
+  function observeDynamicContent() {
+    if (!global.MutationObserver || !document.body) return;
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === 1) apply(node);
+        });
+      });
     });
-    scope.querySelectorAll("[data-i18n-title]").forEach(node => {
-      node.setAttribute("title", t(node.getAttribute("data-i18n-title")));
-    });
-    scope.querySelectorAll("[data-i18n-aria-label]").forEach(node => {
-      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria-label")));
-    });
+    observer.observe(document.body, { childList: true, subtree: true });
   }
 
   function setLanguage(value, options) {
@@ -81,9 +93,11 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.documentElement.lang = language;
       apply();
+      observeDynamicContent();
     }, { once: true });
   } else {
     document.documentElement.lang = language;
     apply();
+    observeDynamicContent();
   }
 })(window);
