@@ -27,3 +27,19 @@ jobs:
           done
       - name: Run i18n behavior tests
         run: node tests/i18n.test.mjs
+
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright http-server
+          npx playwright install --with-deps chromium
+      - name: Run browser i18n smoke tests
+        run: node tests/i18n.browser.test.mjs
