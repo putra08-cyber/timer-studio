@@ -75,11 +75,31 @@ try {
     assert.ok(state.title.trim(), route + " should have a non-empty title");
   }
 
+  // Exercise the public local demo timer controls in a real browser.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
+  await page.locator('[data-min="1"]').click();
+  assert.equal(await page.locator("#demoClock").innerText(), "01:00", "One-minute preset should update the demo timer");
+  await page.locator("#startPause").click();
+  await page.waitForFunction(() => document.querySelector("#demoClock")?.textContent !== "01:00", { timeout: 3000 });
+  const runningTime = await page.locator("#demoClock").innerText();
+  assert.match(runningTime, /^00:(5[0-9])$/, "Demo timer should count down after starting");
+  await page.locator("#startPause").click();
+  const pausedTime = await page.locator("#demoClock").innerText();
+  await page.waitForTimeout(1200);
+  assert.equal(await page.locator("#demoClock").innerText(), pausedTime, "Paused demo timer should stop counting down");
+  await page.locator("#resetBtn").click();
+  assert.equal(await page.locator("#demoClock").innerText(), "01:00", "Reset should restore the selected duration");
+  await page.locator('[data-min="3"]').click();
+  assert.equal(await page.locator("#demoClock").innerText(), "03:00", "Changing preset should update the timer duration");
+  assert.equal(await page.locator("#statusText").innerText(), "SIAP DIMULAI", "Reset/preset should return demo timer to ready state");
+
   assert.deepEqual(pageErrors, [], "Browser pages should not emit uncaught JavaScript errors");
   console.log("Browser i18n smoke tests: PASS");
   console.log("Pages visited: " + routes.join(", "));
   console.log("Language switch, dynamic node translation, reload persistence, and runtime boot: PASS");
   console.log("Uncaught page errors: 0");
+  console.log("Demo timer preset, start, pause, reset: PASS");
 } finally {
   if (browser) await browser.close();
   server.kill();
