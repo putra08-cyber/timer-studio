@@ -151,6 +151,7 @@ try {
   const displayStage = page.locator(".stage");
   assert.equal(await displayStage.evaluate(stage => stage.hidden), true, "Unpaired Display should remain behind the pairing screen");
   await displayStage.evaluate(stage => { stage.hidden = false; });
+  await page.locator("#pairingScreen").evaluate(screen => { screen.hidden = true; });
 
   // Verify that a cross-tab settings update is applied by the production storage listener.
   await page.evaluate(() => {
