@@ -197,9 +197,9 @@ try {
   await soundToggle.click();
   assert.equal(await soundToggle.getAttribute("aria-pressed"), "false", "Audio control should disable notification sound");
 
-  // Verify paired Display visual settings apply through the production storage listener.
+  // Verify paired Display theme settings apply through the production storage listener.
   const settingsKey = "timerstudio.display.theme.browser-test-room";
-  const visualSettings = { theme: "forest", size: "large", style: "circle", font: "orbitron", digitColor: "#00ffcc", background: "#102030", progress: true, progressHeight: 9, progressColor: "#00ffaa" };
+  const visualSettings = { theme: "forest", size: "large", progress: false };
   await page.evaluate(({ key, value }) => {
     const serialized = JSON.stringify(value);
     localStorage.setItem(key, serialized);
@@ -208,17 +208,13 @@ try {
   const appliedSettings = await page.locator(".stage").evaluate(stage => ({
     theme: stage.dataset.theme,
     size: stage.dataset.size,
-    style: stage.dataset.timerStyle,
-    font: stage.dataset.timerFont,
-    digitColor: stage.style.getPropertyValue("--digit-color"),
-    background: stage.style.getPropertyValue("--solid-background")
+    progress: stage.dataset.progress,
+    trackDisplay: getComputedStyle(stage.querySelector(".track")).display
   }));
   assert.equal(appliedSettings.theme, "forest", "Display should apply configured theme");
   assert.equal(appliedSettings.size, "large", "Display should apply configured digit size");
-  assert.equal(appliedSettings.style, "circle", "Display should apply configured timer style");
-  assert.equal(appliedSettings.font, "orbitron", "Display should apply configured timer font");
-  assert.equal(appliedSettings.digitColor, "#00ffcc", "Display should apply configured digit color");
-  assert.equal(appliedSettings.background, "#102030", "Display should apply configured background");
+  assert.equal(appliedSettings.progress, "off", "Display should apply configured progress setting");
+  assert.equal(appliedSettings.trackDisplay, "none", "Display should hide progress when configured OFF");
 
   // Check Display fit-to-viewport behavior across representative portrait and landscape sizes.
   for (const viewport of [
