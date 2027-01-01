@@ -119,6 +119,15 @@ try {
   await page.locator("#authClose").click();
   assert.equal(await page.locator("#authOverlay").getAttribute("aria-hidden"), "true", "Authentication dialog should close after using the bottom signup CTA");
 
+  // Verify the footer brand link returns visitors to the top of the home page.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("footer .footer-brand"));
+  await page.locator("footer .footer-brand").scrollIntoViewIfNeeded();
+  assert.ok(await page.locator("footer .footer-brand").isVisible(), "Footer brand link should be visible");
+  await page.locator("footer .footer-brand").click();
+  await page.waitForFunction(() => window.scrollY < 20, { timeout: 5000 });
+  assert.ok(await page.locator("header .brand").count(), "Home page header brand should remain available after returning to the top");
+
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
