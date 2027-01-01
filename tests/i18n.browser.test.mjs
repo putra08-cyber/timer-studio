@@ -414,6 +414,7 @@ try {
   await finishedPage.goto(baseUrl + "/display.html?room=browser-finished-room", { waitUntil: "domcontentloaded" });
   await finishedPage.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:00");
   assert.equal(await finishedPage.locator("#name").innerText(), "Finished Countdown Test", "Display should load the locally stored finished room");
+  await finishedPage.waitForFunction(() => /finished|selesai|time is up|waktu habis/i.test(document.querySelector("#state")?.textContent || ""), { timeout: 3000 });
   const finishedState = await finishedPage.locator("#state").innerText();
   const finishedDiagnostics = await finishedPage.evaluate(() => ({
     roomKeys: Object.keys(localStorage).filter(key => key.startsWith("timerstudio.rooms.")),
