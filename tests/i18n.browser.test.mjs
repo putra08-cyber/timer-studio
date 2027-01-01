@@ -85,6 +85,11 @@ try {
   await page.waitForURL(url => url.pathname.endsWith("/index.html"), { timeout: 5000 });
   assert.ok(new URL(page.url()).pathname.endsWith("/index.html"), "Unauthenticated Settings access should return to the home page");
 
+  // Verify that protected Remote access redirects unauthenticated visitors.
+  await page.goto(baseUrl + "/remote.html", { waitUntil: "domcontentloaded" });
+  await page.waitForURL(url => url.pathname.endsWith("/index.html"), { timeout: 5000 });
+  assert.ok(new URL(page.url()).pathname.endsWith("/index.html"), "Unauthenticated Remote access should return to the home page");
+
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
