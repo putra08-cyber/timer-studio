@@ -397,7 +397,8 @@ try {
   assert.match(await page.locator("#state").innerText(), /active|paused|aktif|dijeda/i, "Paused Display should show a non-running active state");
 
   // Verify a finished Display room remains at zero and reports the finished state.
-  await page.addInitScript(() => {
+  await page.goto(baseUrl + "/display.html?room=browser-finished-room", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => {
     localStorage.setItem("timerstudio.rooms.browser-finished-room", JSON.stringify([{
       id: "browser-finished-room",
       name: "Finished Countdown Test",
@@ -408,7 +409,7 @@ try {
       displayConfig: {}
     }]));
   });
-  await page.goto(baseUrl + "/display.html?room=browser-finished-room", { waitUntil: "domcontentloaded" });
+  await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:00");
   assert.match(await page.locator("#state").innerText(), /finished|selesai/i, "Finished Display should report the finished state");
   await page.waitForTimeout(1400);
