@@ -60,7 +60,7 @@
     }
     textNodes.forEach(node => {
       const key = node.getAttribute("data-i18n");
-      const directText = Array.from(node.childNodes).find(child => child.nodeType === 3);
+      const directText = Array.from(node.childNodes).find(child => child.nodeType === 3 && child.nodeValue.trim());
       if (directText) directText.nodeValue = t(key);
       else node.insertBefore(document.createTextNode(t(key)), node.firstChild);
     });
