@@ -415,7 +415,14 @@ try {
   await finishedPage.waitForFunction(() => document.querySelector("#clock")?.textContent === "00:00");
   assert.equal(await finishedPage.locator("#name").innerText(), "Finished Countdown Test", "Display should load the locally stored finished room");
   const finishedState = await finishedPage.locator("#state").innerText();
-  assert.match(finishedState, /finished|selesai|time is up|waktu habis/i, "Finished Display should report the finished state in the active language");
+  const finishedDiagnostics = await finishedPage.evaluate(() => ({
+    roomKeys: Object.keys(localStorage).filter(key => key.startsWith("timerstudio.rooms.")),
+    roomRecords: Object.keys(localStorage).filter(key => key.startsWith("timerstudio.rooms.")).map(key => ({ key, value: localStorage.getItem(key) })),
+    language: document.documentElement.lang,
+    clock: document.querySelector("#clock")?.textContent,
+    state: document.querySelector("#state")?.textContent
+  }));
+  assert.match(finishedState, /finished|selesai|time is up|waktu habis/i, "Finished Display should report the finished state in the active language; diagnostics: " + JSON.stringify(finishedDiagnostics));
   await finishedPage.waitForTimeout(1400);
   assert.equal(await finishedPage.locator("#clock").innerText(), "00:00", "Finished Display should remain at zero");
   await finishedContext.close();
