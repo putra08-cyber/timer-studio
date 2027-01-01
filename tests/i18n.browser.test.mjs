@@ -144,6 +144,15 @@ try {
     assert.ok(await page.locator(item.target).count(), "Header navigation should provide the " + item.href + " destination");
   }
 
+  // Verify the home-page section anchors resolve to real, visible destinations.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  for (const selector of ["#features", "#demo", "#how"]) {
+    const target = page.locator(selector);
+    assert.equal(await target.count(), 1, "Home page should contain exactly one " + selector + " destination");
+    await target.scrollIntoViewIfNeeded();
+    assert.ok(await target.isVisible(), "Home page destination " + selector + " should be visible after navigation");
+  }
+
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
