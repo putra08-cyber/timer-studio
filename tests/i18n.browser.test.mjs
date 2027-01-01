@@ -92,7 +92,7 @@ try {
   assert.equal(await page.locator("#demoClock").innerText(), "01:00", "Reset should restore the selected duration");
   await page.locator('[data-min="3"]').click();
   assert.equal(await page.locator("#demoClock").innerText(), "03:00", "Changing preset should update the timer duration");
-  assert.equal(await page.locator("#statusText").innerText(), "SIAP DIMULAI", "Reset/preset should return demo timer to ready state");
+  assert.equal(await page.locator("#statusText").innerText(), "READY TO START", "Reset/preset should return demo timer to ready state in the persisted English language");
 
   assert.deepEqual(pageErrors, [], "Browser pages should not emit uncaught JavaScript errors");
   console.log("Browser i18n smoke tests: PASS");
