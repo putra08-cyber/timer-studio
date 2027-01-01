@@ -168,6 +168,19 @@ try {
   await page.waitForFunction(() => !document.fullscreenElement);
   assert.equal(await page.evaluate(() => document.fullscreenElement), null, "Fullscreen control should exit demo fullscreen");
 
+  // Verify mobile navigation opens, closes after choosing a section,
+  // and responds to Escape without changing the production navigation code.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileNav = page.locator("#mobileNav");
+  await page.locator("#menuBtn").click();
+  assert.ok(await mobileNav.evaluate(el => el.classList.contains("open")), "Mobile navigation should open from its menu button");
+  await mobileNav.locator('a[href="#demo"]').click();
+  assert.equal(await mobileNav.evaluate(el => el.classList.contains("open")), false, "Selecting a mobile navigation link should close the menu");
+  await page.locator("#menuBtn").click();
+  assert.ok(await mobileNav.evaluate(el => el.classList.contains("open")), "Mobile navigation should reopen");
+  await page.keyboard.press("Escape");
+  assert.equal(await mobileNav.evaluate(el => el.classList.contains("open")), false, "Escape should close mobile navigation");
+
   // Exercise the Display live-preview boot and incoming configuration message.
   await page.goto(baseUrl + "/display.html?preview=1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "10:00");
