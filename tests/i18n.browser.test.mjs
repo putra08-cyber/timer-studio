@@ -404,7 +404,7 @@ try {
       name: "Finished Countdown Test",
       duration: 1,
       remaining: 0,
-      status: "finished",
+      status: "paused",
       endsAt: null,
       displayConfig: {}
     }]));
