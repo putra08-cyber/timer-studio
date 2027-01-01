@@ -529,19 +529,18 @@ try {
   assert.ok(crudRecord, "Dashboard create should persist a new room through Supabase upsert");
   assert.equal(crudRecord.duration_seconds, 420, "Created room should persist the selected duration");
   const crudCard = dashboardPage.locator("#roomGrid .room-card").filter({ has: dashboardPage.locator(".room-name", { hasText: "CI CRUD Room" }) });
-  await crudCard.locator('[data-act="edit"]').click();
-  await dashboardPage.locator("#roomName").fill("CI CRUD Room Updated");
-  await dashboardPage.locator("#roomDuration").fill("9");
-  await dashboardPage.locator("#roomForm button[type=submit]").click();
-  await dashboardPage.waitForFunction(() => Array.from(document.querySelectorAll("#roomGrid .room-card .room-name")).some(el => el.textContent === "CI CRUD Room Updated"));
-  crudRecord = await dashboardPage.evaluate(() => window.__dashboardMockStore.timer_rooms.find(row => row.name === "CI CRUD Room Updated"));
-  assert.ok(crudRecord, "Dashboard edit should update the room in Supabase");
-  assert.equal(crudRecord.duration_seconds, 540, "Edited room should persist the updated duration");
-  const updatedCard = dashboardPage.locator("#roomGrid .room-card").filter({ has: dashboardPage.locator(".room-name", { hasText: "CI CRUD Room Updated" }) });
+  await crudCard.locator("[data-room-duration]").fill("9");
+  await crudCard.locator("[data-room-duration]").dispatchEvent("change");
+  await crudCard.locator('[data-act="save-preset"]').click();
+  await dashboardPage.waitForFunction(() => window.__dashboardMockStore.timer_rooms.some(row => row.name === "CI CRUD Room" && row.duration_seconds === 540));
+  crudRecord = await dashboardPage.evaluate(() => window.__dashboardMockStore.timer_rooms.find(row => row.name === "CI CRUD Room"));
+  assert.ok(crudRecord, "Dashboard room settings should update the room in Supabase");
+  assert.equal(crudRecord.duration_seconds, 540, "Updated room duration should persist");
+  const updatedCard = dashboardPage.locator("#roomGrid .room-card").filter({ has: dashboardPage.locator(".room-name", { hasText: "CI CRUD Room" }) });
   await updatedCard.locator('[data-act="delete"]').click();
   await dashboardPage.locator("#confirmDeleteRoom").click();
   await dashboardPage.waitForFunction(() => !Array.from(document.querySelectorAll("#roomGrid .room-card .room-name")).some(el => el.textContent === "CI CRUD Room Updated"));
-  assert.equal(await dashboardPage.evaluate(() => window.__dashboardMockStore.timer_rooms.some(row => row.name === "CI CRUD Room Updated")), false, "Dashboard delete should remove the room from Supabase");
+  assert.equal(await dashboardPage.evaluate(() => window.__dashboardMockStore.timer_rooms.some(row => row.name === "CI CRUD Room")), false, "Dashboard delete should remove the room from Supabase");
   assert.deepEqual(dashboardErrors, [], "Authenticated Dashboard CRUD should not emit uncaught JavaScript errors");
   await dashboardContext.close();
 
