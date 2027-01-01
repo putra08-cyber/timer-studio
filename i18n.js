@@ -53,6 +53,17 @@
         scope.querySelectorAll("[" + attribute + "]").forEach(update);
       }
     });
+    const textNodes = [];
+    if (scope.nodeType === 1 && scope.hasAttribute("data-i18n")) textNodes.push(scope);
+    if (typeof scope.querySelectorAll === "function") {
+      scope.querySelectorAll("[data-i18n]").forEach(node => textNodes.push(node));
+    }
+    textNodes.forEach(node => {
+      const key = node.getAttribute("data-i18n");
+      const directText = Array.from(node.childNodes).find(child => child.nodeType === 3);
+      if (directText) directText.nodeValue = t(key);
+      else node.insertBefore(document.createTextNode(t(key)), node.firstChild);
+    });
   }
 
   function observeDynamicContent() {
