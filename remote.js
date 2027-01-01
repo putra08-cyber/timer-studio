@@ -30,7 +30,7 @@ document.querySelectorAll("button[data-seconds]").forEach(b=>b.addEventListener(
 $("undo").addEventListener("click",async()=>{if(!room||controlsLocked||adjustmentHistory.length===0)return;const previous=adjustmentHistory[adjustmentHistory.length-1];const ok=await save({status:previous.status,remaining_seconds:previous.remaining_seconds,ends_at:previous.status==="running"?new Date(serverNow()+previous.remaining_seconds*1000).toISOString():null});if(ok){adjustmentHistory.pop();paint();$("notice").textContent=tr("remote.adjust.undone",{n:adjustmentHistory.length,max:MAX_UNDO_STEPS})}});
 $("lock").addEventListener("click",()=>{controlsLocked=!controlsLocked;$("lock").textContent=controlsLocked?window.TSI18n.t("remote.unlock"):window.TSI18n.t("remote.lock");$("lock").setAttribute("aria-pressed",String(controlsLocked));$("notice").textContent=controlsLocked?window.TSI18n.t("remote.lock.notice"):window.TSI18n.t("remote.unlock.notice");paint()});
 if(!token){$("roomName").textContent=window.TSI18n.t("remote.token.missing");$("notice").textContent=window.TSI18n.t("remote.token.help")}else{syncClock();refresh()}
-window.addEventListener("timerstudio:languagechange",()=>{if(room)paint();$("lock").textContent=controlsLocked?window.TSI18n.t("remote.unlock"):window.TSI18n.t("remote.lock");});
+window.addEventListener("timerstudio:languagechange",()=>{if(room)paint();else if(!token){$("roomName").textContent=window.TSI18n.t("remote.token.missing");$("notice").textContent=window.TSI18n.t("remote.token.help")}else refresh();$("lock").textContent=controlsLocked?window.TSI18n.t("remote.unlock"):window.TSI18n.t("remote.lock");});
 setInterval(()=>{if(room)paint()},250);
 setInterval(()=>{refresh()},5000);
 setInterval(()=>{syncClock()},2000);
