@@ -75,6 +75,14 @@ try {
     assert.ok(state.title.trim(), route + " should have a non-empty title");
   }
 
+  // Verify the Dashboard's key room-management controls exist in the delivered HTML.
+  const dashboardResponse = await fetch(baseUrl + "/dashboard.html");
+  assert.equal(dashboardResponse.status, 200, "Dashboard document should be served successfully");
+  const dashboardMarkup = await dashboardResponse.text();
+  for (const id of ["roomGrid", "createRoom", "roomForm", "roomName", "roomDuration", "searchRooms", "activityFilter", "createActivity", "qrModal", "createDisplayPairCode"]) {
+    assert.match(dashboardMarkup, new RegExp("\\\\bid=[\\\\\"']" + id + "[\\\\\"']"), "Dashboard should include the " + id + " control");
+  }
+
   // Verify that protected Dashboard access redirects unauthenticated visitors.
   await page.goto(baseUrl + "/dashboard.html", { waitUntil: "domcontentloaded" });
   await page.waitForURL(url => url.pathname.endsWith("/index.html"), { timeout: 5000 });
