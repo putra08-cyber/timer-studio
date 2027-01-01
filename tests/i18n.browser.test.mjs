@@ -110,6 +110,15 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await authOverlay.getAttribute("aria-hidden"), "true", "Escape should dismiss the authentication dialog");
 
+  // Verify the lower-page signup CTA opens the same authentication dialog.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#ctaSignup") && document.querySelector("#authOverlay"));
+  await page.locator("#ctaSignup").click();
+  await page.waitForFunction(() => document.querySelector("#authOverlay")?.getAttribute("aria-hidden") === "false");
+  assert.ok(await page.locator("#authOverlay").evaluate(el => el.classList.contains("open")), "Bottom signup CTA should open the authentication dialog");
+  await page.locator("#authClose").click();
+  assert.equal(await page.locator("#authOverlay").getAttribute("aria-hidden"), "true", "Authentication dialog should close after using the bottom signup CTA");
+
   // Exercise the public local demo timer controls in a real browser.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.TSI18n && document.querySelector("#demoClock") && document.querySelector("#startPause"));
