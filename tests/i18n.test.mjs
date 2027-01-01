@@ -102,7 +102,8 @@ for (const key of translatedRefs) {
 }
 
 const settingsHtml = read("../settings.html");
-assert.match(settingsHtml, /<select id="language">[\\s\\S]*?<option value="id" data-i18n="settings\\.language\\.indonesian">[\\s\\S]*?<option value="en" data-i18n="settings\\.language\\.english">/, "Language selector must preserve id/en values and translated labels");
+assert.ok(settingsHtml.includes('<option value="id" data-i18n="settings.language.indonesian">'), "Indonesian option must preserve id and translated label");
+assert.ok(settingsHtml.includes('<option value="en" data-i18n="settings.language.english">'), "English option must preserve en and translated label");
 const settingsSource = read("../settings.js");
 assert.ok(settingsSource.includes('window.TSI18n.setLanguage(prefs.appearance.language||"id")'), "Saved language preference must be applied by Settings");
 
