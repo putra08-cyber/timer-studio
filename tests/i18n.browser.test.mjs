@@ -114,6 +114,65 @@ try {
   assert.equal(await page.locator(".track").isVisible(), false, "Display preview should apply progress visibility");
   assert.equal(await page.locator(".stage").evaluate(el => el.style.getPropertyValue("--digit-color")), "#ffcc00", "Display preview should apply digit color");
 
+  // Exercise real Display initialization with a locally stored room (no Supabase
+  // account/token required). This path runs the production theme and audio UI.
+  await page.addInitScript(() => {
+    localStorage.setItem("timerstudio.rooms.browser-test-room", JSON.stringify([{
+      id: "browser-test-room",
+      name: "Browser Test Room",
+      duration: 10,
+      remaining: 600,
+      status: "paused",
+      endsAt: null,
+      displayConfig: {}
+    }]));
+    localStorage.setItem("timerstudio.display.theme.browser-test-room", JSON.stringify({
+      theme: "ocean",
+      size: "huge",
+      progress: false
+    }));
+  });
+  await page.goto(baseUrl + "/display.html?room=browser-test-room", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "10:00");
+  const displayThemeState = await page.locator(".stage").evaluate(stage => ({
+    theme: stage.dataset.theme,
+    size: stage.dataset.size,
+    progress: stage.dataset.progress,
+    trackDisplay: getComputedStyle(stage.querySelector(".track")).display,
+    clockFontSize: getComputedStyle(stage.querySelector("#clock")).fontSize
+  }));
+  assert.equal(displayThemeState.theme, "ocean", "Display should restore the saved theme");
+  assert.equal(displayThemeState.size, "huge", "Display should restore the saved digit size");
+  assert.equal(displayThemeState.progress, "off", "Display should restore the saved progress setting");
+  assert.equal(displayThemeState.trackDisplay, "none", "Disabled progress should be hidden by the real Display CSS");
+
+  // Verify that a cross-tab settings update is applied by the production storage listener.
+  await page.evaluate(() => {
+    const key = "timerstudio.display.theme.browser-test-room";
+    const value = JSON.stringify({ theme: "forest", size: "large", progress: true });
+    localStorage.setItem(key, value);
+    window.dispatchEvent(new StorageEvent("storage", { key, newValue: value }));
+  });
+  const updatedDisplayState = await page.locator(".stage").evaluate(stage => ({
+    theme: stage.dataset.theme,
+    size: stage.dataset.size,
+    progress: stage.dataset.progress,
+    trackDisplay: getComputedStyle(stage.querySelector(".track")).display
+  }));
+  assert.equal(updatedDisplayState.theme, "forest", "Display should apply a changed theme from storage");
+  assert.equal(updatedDisplayState.size, "large", "Display should apply a changed digit size from storage");
+  assert.equal(updatedDisplayState.progress, "on", "Display should restore enabled progress");
+  assert.notEqual(updatedDisplayState.trackDisplay, "none", "Enabled progress should be visible");
+
+  // Audio control state is testable in headless Chromium; actual audible output
+  // still requires a real audio device and is intentionally not claimed here.
+  const soundToggle = page.locator("#notificationSoundToggle");
+  assert.equal(await soundToggle.getAttribute("aria-pressed"), "false");
+  await soundToggle.click();
+  assert.equal(await soundToggle.getAttribute("aria-pressed"), "true", "Audio control should enable notification sound");
+  await soundToggle.click();
+  assert.equal(await soundToggle.getAttribute("aria-pressed"), "false", "Audio control should disable notification sound");
+
   assert.deepEqual(pageErrors, [], "Browser pages should not emit uncaught JavaScript errors");
   console.log("Browser i18n smoke tests: PASS");
   console.log("Pages visited: " + routes.join(", "));
