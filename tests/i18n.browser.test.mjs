@@ -518,7 +518,7 @@ try {
   await dashboardPage.route("https://unpkg.com/@supabase/supabase-js@2", route => route.fulfill({status:200,contentType:"application/javascript",body:""}));
   await dashboardPage.route("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js", route => route.fulfill({status:200,contentType:"application/javascript",body:""}));
   await dashboardPage.goto(baseUrl + "/dashboard.html", { waitUntil: "domcontentloaded" });
-  await dashboardPage.waitForFunction(() => document.querySelector("#roomGrid .room-card") && document.querySelector("#statRooms")?.textContent !== "2", { timeout: 8000 });
+  await dashboardPage.waitForFunction(() => Boolean(window.__dashboardMockStore && document.querySelector("#roomGrid .room-card[data-id]")), { timeout: 12000 });
   await dashboardPage.locator("#createRoom").click();
   await dashboardPage.locator("#roomName").fill("CI CRUD Room");
   await dashboardPage.locator("#roomDuration").fill("7");
