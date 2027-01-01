@@ -77,3 +77,30 @@ assert.equal(dynamicNode.childNodes[0].nodeValue, "Pusat Bantuan", "Newly insert
 console.log("TIMER STUDIO i18n tests: PASS");
 console.log(`Dictionary entries: ${Object.keys(id).length} ID / ${Object.keys(en).length} EN`);
 console.log(`JavaScript syntax checks: ${jsFiles.length} files`);
+
+const pages = ["index.html", "dashboard.html", "settings.html", "display.html", "remote.html", "bantuan.html", "tentang.html"];
+const translatedRefs = new Set();
+for (const page of pages) {
+  const html = read("../" + page);
+  assert.match(html, /locales\\/id\\.js/, page + " must load Indonesian dictionary");
+  assert.match(html, /locales\\/en\\.js/, page + " must load English dictionary");
+  assert.match(html, /i18n\\.js/, page + " must load i18n runtime");
+  for (const match of html.matchAll(/data-i18n(?:-placeholder|-title|-aria-label)?=["']([^"']+)["']/g)) translatedRefs.add(match[1]);
+}
+for (const file of ["../app.js", "../dashboard.js", "../settings.js", "../display.js", "../remote.js", "../remote-fullscreen.js", "../sidebar.js", "../bantuan.js"]) {
+  const source = read(file);
+  for (const match of source.matchAll(/TSI18n\\.t\\(["']([^"']+)["']/g)) translatedRefs.add(match[1]);
+}
+for (const key of translatedRefs) {
+  assert.ok(Object.hasOwn(id, key), "Missing Indonesian translation: " + key);
+  assert.ok(Object.hasOwn(en, key), "Missing English translation: " + key);
+}
+const remoteSource = read("../remote.js");
+assert.ok(remoteSource.includes("setInterval(()=>{if(room)paint()},250)"), "Remote paint interval must remain 250ms");
+assert.ok(remoteSource.includes("setInterval(()=>{refresh()},5000)"), "Remote room refresh must remain 5s");
+assert.ok(remoteSource.includes("setInterval(()=>{syncClock()},2000)"), "Remote clock calibration must remain 2s");
+
+console.log("HTML pages checked: " + pages.length);
+console.log("Translation references checked: " + translatedRefs.size);
+console.log("Remote core intervals: PASS");
+
