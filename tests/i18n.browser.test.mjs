@@ -181,6 +181,18 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await mobileNav.evaluate(el => el.classList.contains("open")), false, "Escape should close mobile navigation");
 
+  // Verify the home-page hero calls to action navigate to their intended
+  // sections through the production smooth-scroll handlers.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#tryBtn") && document.querySelector("#learnBtn"));
+  await page.locator("#tryBtn").click();
+  await page.waitForFunction(() => window.scrollY > 0 && document.querySelector("#demo").getBoundingClientRect().top < window.innerHeight, { timeout: 5000 });
+  assert.ok(await page.locator("#demo").count(), "Try demo CTA should target the demo section");
+  await page.locator("#learnBtn").click();
+  await page.waitForFunction(() => document.querySelector("#features").getBoundingClientRect().top < window.innerHeight, { timeout: 5000 });
+  assert.ok(await page.locator("#features").count(), "Explore features CTA should target the features section");
+
   // Exercise the Display live-preview boot and incoming configuration message.
   await page.goto(baseUrl + "/display.html?preview=1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "10:00");
