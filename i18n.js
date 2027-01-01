@@ -42,7 +42,7 @@
     const scope = root || document;
     if (!scope) return;
     const selectors = [
-      ["data-i18n", node => { node.textContent = t(node.getAttribute("data-i18n")); }],
+      ["data-i18n", node => { /* Text is updated below so nested icons remain intact. */ }],
       ["data-i18n-placeholder", node => { node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder"))); }],
       ["data-i18n-title", node => { node.setAttribute("title", t(node.getAttribute("data-i18n-title"))); }],
       ["data-i18n-aria-label", node => { node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria-label"))); }]
