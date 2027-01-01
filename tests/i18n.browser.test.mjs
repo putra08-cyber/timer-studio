@@ -471,6 +471,79 @@ try {
     assert.ok(layout.timerTop >= -1 && layout.timerBottom <= layout.stageHeight + 1, viewport.name + " timer card should fit vertically: " + JSON.stringify(layout));
   }
 
+
+  // Exercise authenticated Dashboard room CRUD against an isolated in-memory
+  // Supabase-compatible mock. No production account or database is contacted.
+  const dashboardContext = await browser.newContext();
+  const dashboardPage = await dashboardContext.newPage();
+  const dashboardErrors = [];
+  dashboardPage.on("pageerror", error => dashboardErrors.push(error.message));
+  await dashboardPage.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript",
+    body: `
+      (() => {
+        const store = { timer_rooms: [], activities: [], user_preferences: [], user_profiles: [] };
+        const user = { id: "ci-dashboard-user", email: "ci@example.test", user_metadata: { full_name: "CI Dashboard" } };
+        class Query {
+          constructor(table) { this.table=table; this.op="select"; this.filters=[]; this.payload=null; this.returnRows=false; }
+          select() { this.returnRows=true; return this; }
+          eq(k,v) { this.filters.push([k,v]); return this; }
+          order() { return this; }
+          maybeSingle() { const rows=this.rows(); return Promise.resolve({data:rows[0]||null,error:null}); }
+          insert(value) { this.op="insert"; this.payload=value; return this; }
+          upsert(value) { this.op="upsert"; this.payload=value; return this; }
+          delete() { this.op="delete"; return this; }
+          rows() { return (store[this.table]||[]).filter(row=>this.filters.every(([k,v])=>row[k]===v)); }
+          single() { const rows=this.apply(); return Promise.resolve({data:rows[0]||null,error:null}); }
+          apply() {
+            const rows=store[this.table]||(store[this.table]=[]);
+            if(this.op==="insert") { const values=Array.isArray(this.payload)?this.payload:[this.payload]; rows.push(...values.map(v=>({...v,created_at:v.created_at||new Date().toISOString()}))); return values; }
+            if(this.op==="upsert") { const values=Array.isArray(this.payload)?this.payload:[this.payload]; for(const v of values){const i=rows.findIndex(x=>x.id&&x.id===v.id||x.user_id&&x.user_id===v.user_id);if(i>=0)rows[i]={...rows[i],...v};else rows.push({...v});} return values; }
+            if(this.op==="delete") { const matched=this.rows(); store[this.table]=rows.filter(row=>!matched.includes(row)); return matched; }
+            return this.rows();
+          }
+          then(resolve,reject) { try { resolve(Promise.resolve({data:this.apply(),error:null})); } catch(e) { reject(e); } }
+        }
+        window.__dashboardMockStore=store;
+        window.supabase={createClient:()=>({
+          auth:{getSession:async()=>({data:{session:{user}},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({error:null})},
+          from:(table)=>new Query(table),
+          rpc:async(name,args)=> name==="get_or_create_timer_room_access_tokens"?({data:[{display_token:"ci-display-token",remote_token:"ci-remote-token"}],error:null}):({data:0,error:null}),
+          channel:()=>({on(){return this},subscribe(){return this}})
+        })};
+      })();
+    `
+  }));
+  await dashboardPage.route("https://unpkg.com/@supabase/supabase-js@2", route => route.fulfill({status:200,contentType:"application/javascript",body:""}));
+  await dashboardPage.route("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js", route => route.fulfill({status:200,contentType:"application/javascript",body:""}));
+  await dashboardPage.goto(baseUrl + "/dashboard.html", { waitUntil: "domcontentloaded" });
+  await dashboardPage.waitForFunction(() => document.querySelector("#roomGrid .room-card") && document.querySelector("#statRooms")?.textContent !== "2", { timeout: 8000 });
+  await dashboardPage.locator("#createRoom").click();
+  await dashboardPage.locator("#roomName").fill("CI CRUD Room");
+  await dashboardPage.locator("#roomDuration").fill("7");
+  await dashboardPage.locator("#roomForm button[type=submit]").click();
+  await dashboardPage.waitForFunction(() => Array.from(document.querySelectorAll("#roomGrid .room-card .room-name")).some(el => el.textContent === "CI CRUD Room"));
+  let crudRecord = await dashboardPage.evaluate(() => window.__dashboardMockStore.timer_rooms.find(row => row.name === "CI CRUD Room"));
+  assert.ok(crudRecord, "Dashboard create should persist a new room through Supabase upsert");
+  assert.equal(crudRecord.duration_seconds, 420, "Created room should persist the selected duration");
+  const crudCard = dashboardPage.locator("#roomGrid .room-card").filter({ has: dashboardPage.locator(".room-name", { hasText: "CI CRUD Room" }) });
+  await crudCard.locator('[data-act="edit"]').click();
+  await dashboardPage.locator("#roomName").fill("CI CRUD Room Updated");
+  await dashboardPage.locator("#roomDuration").fill("9");
+  await dashboardPage.locator("#roomForm button[type=submit]").click();
+  await dashboardPage.waitForFunction(() => Array.from(document.querySelectorAll("#roomGrid .room-card .room-name")).some(el => el.textContent === "CI CRUD Room Updated"));
+  crudRecord = await dashboardPage.evaluate(() => window.__dashboardMockStore.timer_rooms.find(row => row.name === "CI CRUD Room Updated"));
+  assert.ok(crudRecord, "Dashboard edit should update the room in Supabase");
+  assert.equal(crudRecord.duration_seconds, 540, "Edited room should persist the updated duration");
+  const updatedCard = dashboardPage.locator("#roomGrid .room-card").filter({ has: dashboardPage.locator(".room-name", { hasText: "CI CRUD Room Updated" }) });
+  await updatedCard.locator('[data-act="delete"]').click();
+  await dashboardPage.locator("#confirmDeleteRoom").click();
+  await dashboardPage.waitForFunction(() => !Array.from(document.querySelectorAll("#roomGrid .room-card .room-name")).some(el => el.textContent === "CI CRUD Room Updated"));
+  assert.equal(await dashboardPage.evaluate(() => window.__dashboardMockStore.timer_rooms.some(row => row.name === "CI CRUD Room Updated")), false, "Dashboard delete should remove the room from Supabase");
+  assert.deepEqual(dashboardErrors, [], "Authenticated Dashboard CRUD should not emit uncaught JavaScript errors");
+  await dashboardContext.close();
+
   assert.deepEqual(pageErrors, [], "Browser pages should not emit uncaught JavaScript errors");
   console.log("Browser i18n smoke tests: PASS");
   console.log("Pages visited: " + routes.join(", "));
