@@ -94,6 +94,26 @@ try {
   assert.equal(await page.locator("#demoClock").innerText(), "03:00", "Changing preset should update the timer duration");
   assert.equal(await page.locator("#statusText").innerText(), "READY TO START", "Reset/preset should return demo timer to ready state in the persisted English language");
 
+  // Exercise the Display live-preview boot and incoming configuration message.
+  await page.goto(baseUrl + "/display.html?preview=1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "10:00");
+  assert.equal(await page.locator("#name").innerText(), "Timer Studio");
+  await page.evaluate(() => window.postMessage({
+    type: "TIMER_STUDIO_LIVE_PREVIEW",
+    config: {
+      name: "Uji Display",
+      duration: 2,
+      remaining: 120,
+      activityName: "Tes Preview",
+      displayConfig: { showActivity: false, showRoomName: false, showProgress: false, digitColor: "#ffcc00" }
+    }
+  }, location.origin));
+  await page.waitForFunction(() => document.querySelector("#clock")?.textContent === "02:00");
+  assert.equal(await page.locator("#name").isVisible(), false, "Display preview should apply room-name visibility");
+  assert.equal(await page.locator("#activityCaption").isVisible(), false, "Display preview should apply activity visibility");
+  assert.equal(await page.locator(".track").isVisible(), false, "Display preview should apply progress visibility");
+  assert.equal(await page.locator(".stage").evaluate(el => el.style.getPropertyValue("--digit-color")), "#ffcc00", "Display preview should apply digit color");
+
   assert.deepEqual(pageErrors, [], "Browser pages should not emit uncaught JavaScript errors");
   console.log("Browser i18n smoke tests: PASS");
   console.log("Pages visited: " + routes.join(", "));
