@@ -691,5 +691,7 @@ window.TS_LOCALES.id = Object.freeze({
   "home.brand.home": "Beranda Timer Studio",
   "settings.msg.genericError": "Terjadi kesalahan.",
   "settings.msg.timerSaveFailed": "Gagal menyimpan: {message}",
-  "dash.msg.accessTokensMissing": "Database tidak mengembalikan token akses ruang."
+  "dash.msg.accessTokensMissing": "Database tidak mengembalikan token akses ruang.",
+  "common.footer.tagline": "Create. Customize. Control.",
+  "common.footer.copyright": "© 2026 Timer Studio"
 });
