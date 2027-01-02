@@ -694,4 +694,6 @@ window.TS_LOCALES.id = Object.freeze({
   "dash.msg.accessTokensMissing": "Basis data tidak mengembalikan token akses ruang.",
   "common.footer.tagline": "Buat. Sesuaikan. Kendalikan.",
   "common.footer.copyright": "© 2026 Timer Studio"
+  "dash.inspiration.label": "INSPIRASI HARI INI · DAILY INSPIRATION",
+  "dash.inspiration.change": "Ganti kutipan"
 });
