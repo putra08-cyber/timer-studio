@@ -1,0 +1,146 @@
+/* TIMER STUDIO — shared button design system
+   Loaded last on non-Remote/Display pages. Keeps existing classes, IDs and handlers intact. */
+:root{
+  --ts-btn-radius:11px;
+  --ts-btn-height:40px;
+  --ts-btn-primary-bg:var(--mint,#45e0bd);
+  --ts-btn-primary-fg:#071a18;
+  --ts-btn-primary-border:color-mix(in srgb,var(--mint,#45e0bd) 82%,#000);
+  --ts-btn-secondary-bg:color-mix(in srgb,var(--panel2,#1c2733) 88%,var(--mint,#45e0bd) 12%);
+  --ts-btn-secondary-fg:var(--text,#edf3f8);
+  --ts-btn-border:var(--line,rgba(130,150,170,.28));
+  --ts-btn-focus:color-mix(in srgb,var(--mint,#45e0bd) 70%,white);
+}
+html[data-theme="light"]{
+  --ts-btn-primary-fg:#fff;
+  --ts-btn-primary-border:color-mix(in srgb,var(--mint,#008a70) 86%,#17232c);
+  --ts-btn-secondary-bg:color-mix(in srgb,var(--panel,#fff) 94%,var(--mint,#008a70) 6%);
+  --ts-btn-secondary-fg:#263744;
+  --ts-btn-focus:color-mix(in srgb,var(--mint,#008a70) 72%,#20313d);
+}
+body button,
+body input[type="button"],
+body input[type="submit"],
+body input[type="reset"],
+body a.btn{
+  min-height:var(--ts-btn-height);
+  border-radius:var(--ts-btn-radius);
+  font-family:inherit;
+  font-weight:700;
+  letter-spacing:-.01em;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease,filter .18s ease;
+}
+body button:focus-visible,
+body input[type="button"]:focus-visible,
+body input[type="submit"]:focus-visible,
+body input[type="reset"]:focus-visible,
+body a.btn:focus-visible{
+  outline:2px solid var(--ts-btn-focus);
+  outline-offset:3px;
+}
+body button:disabled,
+body input:disabled{
+  cursor:not-allowed;
+  opacity:.48;
+  filter:saturate(.55);
+  transform:none!important;
+  box-shadow:none!important;
+}
+/* Primary actions */
+body button.primary,
+body button.btn-primary,
+body input[type="submit"],
+body a.btn-primary,
+body .auth-submit{
+  background:var(--ts-btn-primary-bg)!important;
+  color:var(--ts-btn-primary-fg)!important;
+  border:1px solid var(--ts-btn-primary-border)!important;
+  box-shadow:0 2px 5px color-mix(in srgb,var(--mint,#45e0bd) 16%,transparent),inset 0 1px 0 #ffffff38;
+  font-weight:800;
+}
+body button.primary:hover:not(:disabled),
+body button.btn-primary:hover:not(:disabled),
+body input[type="submit"]:hover:not(:disabled),
+body a.btn-primary:hover,
+body .auth-submit:hover:not(:disabled){
+  filter:brightness(1.07) saturate(1.04);
+  box-shadow:0 5px 14px color-mix(in srgb,var(--mint,#45e0bd) 23%,transparent),inset 0 1px 0 #ffffff48;
+  transform:translateY(-1px);
+}
+/* Secondary and outline actions */
+body button.secondary,
+body button.btn-outline,
+body a.btn-outline,
+body button.filter-btn,
+body button.qr-copy,
+body button#copyDisplayPairCode,
+body button#createDisplayPairCode{
+  background:var(--ts-btn-secondary-bg)!important;
+  color:var(--ts-btn-secondary-fg)!important;
+  border:1px solid var(--ts-btn-border)!important;
+  box-shadow:inset 0 1px 0 #ffffff0c;
+}
+body button.secondary:hover:not(:disabled),
+body button.btn-outline:hover:not(:disabled),
+body a.btn-outline:hover,
+body button.filter-btn:hover:not(:disabled),
+body button.qr-copy:hover:not(:disabled),
+body button#copyDisplayPairCode:hover:not(:disabled),
+body button#createDisplayPairCode:hover:not(:disabled){
+  border-color:color-mix(in srgb,var(--mint,#45e0bd) 48%,var(--ts-btn-border))!important;
+  background:color-mix(in srgb,var(--mint,#45e0bd) 9%,var(--ts-btn-secondary-bg))!important;
+}
+/* Quiet/icon controls retain their compact geometry, but share focus and hover language. */
+body button.close-modal,
+body button.dots,
+body button.inspiration-change,
+body button.icon-btn,
+body button.profile-menu,
+body button.sidebar-toggle,
+body button.ts-language-trigger,
+body button.ts-language-option,
+body button.auth-close,
+body button#clearSearch{
+  box-shadow:none;
+}
+body button.close-modal:hover,
+body button.dots:hover,
+body button.icon-btn:hover,
+body button.profile-menu:hover,
+body button.sidebar-toggle:hover,
+body button.ts-language-trigger:hover,
+body button.ts-language-option:hover,
+body button.auth-close:hover,
+body button#clearSearch:hover{
+  border-color:color-mix(in srgb,var(--mint,#45e0bd) 38%,var(--ts-btn-border));
+}
+/* Destructive actions: preserve unmistakable danger semantics in both themes. */
+body button.danger,
+body button#confirmDeleteRoom{
+  background:#b8324b!important;
+  border:1px solid #a92840!important;
+  color:#fff!important;
+  box-shadow:0 2px 6px #8f203326;
+}
+body button.danger:hover:not(:disabled),
+body button#confirmDeleteRoom:hover:not(:disabled){
+  background:#cf3854!important;
+  border-color:#b92c47!important;
+  box-shadow:0 5px 14px #a9284033;
+  transform:translateY(-1px);
+}
+/* Selected controls use the active accent without turning every utility into a primary CTA. */
+body .activity-chip[aria-pressed="true"],
+body .activity-chip.active,
+body .activity-chip.selected{
+  border-color:color-mix(in srgb,var(--mint,#45e0bd) 68%,var(--ts-btn-border))!important;
+  background:color-mix(in srgb,var(--mint,#45e0bd) 14%,var(--ts-btn-secondary-bg))!important;
+  color:var(--mint,#45e0bd)!important;
+}
+@media(hover:none){
+  body button.primary:active:not(:disabled),
+  body button.btn-primary:active:not(:disabled){filter:brightness(.96);transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  body button,body input[type="button"],body input[type="submit"],body input[type="reset"],body a.btn{transition:none}
+}
