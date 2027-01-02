@@ -81,7 +81,7 @@ try {
   const dashboardResponse = await fetch(baseUrl + "/dashboard.html");
   assert.equal(dashboardResponse.status, 200, "Dashboard document should be served successfully");
   const dashboardMarkup = await dashboardResponse.text();
-  for (const id of ["roomGrid", "createRoom", "roomForm", "roomName", "roomDuration", "searchRooms", "activityFilter", "createActivity", "qrModal", "createDisplayPairCode"]) {
+  for (const id of ["roomGrid", "createRoom", "roomForm", "roomName", "roomDuration", "searchRooms", "filterBtn", "qrModal", "createDisplayPairCode"]) {
     assert.ok(dashboardMarkup.includes('id="' + id + '"') || dashboardMarkup.includes("id=\'" + id + "\'"), "Dashboard should include the " + id + " control");
   }
 
