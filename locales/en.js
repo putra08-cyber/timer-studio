@@ -694,4 +694,6 @@ window.TS_LOCALES.en = Object.freeze({
   "dash.msg.accessTokensMissing": "The database did not return the room access tokens.",
   "common.footer.tagline": "Create. Customize. Control.",
   "common.footer.copyright": "© 2026 Timer Studio"
+  "dash.inspiration.label": "DAILY INSPIRATION",
+  "dash.inspiration.change": "Show another quote"
 });
