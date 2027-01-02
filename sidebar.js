@@ -17,7 +17,7 @@ const html=`<aside class="sidebar" id="sharedSidebar">
 <div class="sidebar-bottom"><div class="profile"><div class="avatar" id="sidebarAvatar">TM</div><div class="profile-text"><strong id="sidebarProfileName">Timer Studio User</strong><small id="sidebarProfileEmail">Preview account</small></div><button class="profile-menu" id="sidebarLogout" type="button" aria-label="Menu profil">···</button></div></div></aside>`;
 document.write(html);
 const navItems={dashboard:document.getElementById("sidebarDashboard"),rooms:document.getElementById("sidebarRooms"),activities:document.getElementById("sidebarActivities"),settings:document.getElementById("sidebarSettings"),help:document.getElementById("helpLink"),about:document.getElementById("sidebarAbout")};
-const resolveActive=()=>{if(settings)return "settings";if(help)return "help";if(about)return "about";if(page!=="dashboard"&&page!=="index")return null;return hash==="#rooms"?"rooms":hash==="#activities"?"activities":"dashboard";};
+const resolveActive=()=>{if(settings)return "settings";if(help)return "help";if(about)return "about";if(page!=="dashboard"&&page!=="index")return null;const hash=location.hash.toLowerCase();return hash==="#rooms"?"rooms":hash==="#activities"?"activities":"dashboard";};
 const syncActive=()=>{const active=resolveActive();Object.entries(navItems).forEach(([key,link])=>{if(!link)return;const selected=key===active;link.classList.toggle("active",selected);if(selected)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");});};
 syncActive();window.addEventListener("hashchange",syncActive);window.addEventListener("popstate",syncActive);
 const profileMenu=document.getElementById("sidebarLogout");
