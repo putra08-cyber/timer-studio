@@ -225,7 +225,7 @@ window.TS_LOCALES.id = Object.freeze({
   "dash.dynamic.activityNone": "Tanpa aktivitas",
   "dash.dynamic.roomCount": "{n} ruang timer",
   "dash.dynamic.libraryError": "Pustaka koneksi gagal dimuat. Periksa internet, lalu muat ulang halaman.",
-  "dash.dynamic.deleteConfirm": "Hapus ruang \"{name}\"?"{name}\"?",
+  "dash.dynamic.deleteConfirm": "Hapus ruang \"{name}\"?",
   "dash.dynamic.syncLocalError": "Perubahan tersimpan di perangkat ini, tetapi sinkronisasi gagal: {message}",
   "dash.dynamic.deleteSyncError": "Ruang dihapus dari perangkat ini, tetapi penghapusan di server gagal.",
   "dash.dynamic.previewSoundError": "Pratinjau suara notifikasi gagal.",
