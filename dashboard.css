@@ -959,3 +959,9 @@ html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-ico
 
 /* Daily Inspiration spans the full available Dashboard width; keep the create action on its own row. */
 @media (orientation:landscape){.welcome{display:flex;flex-direction:column;align-items:stretch;gap:12px}.welcome>div:first-child{width:100%;flex:0 0 auto}.welcome .inspiration-line{width:100%}.welcome>.create-btn{align-self:flex-end;margin:0}}
+
+/* Daily Inspiration refresh control: compact and unobtrusive in the panel corner. */
+.welcome .inspiration-line{position:relative}
+.welcome .inspiration-change{flex:0 0 25px;width:25px;height:25px;min-width:25px;padding:0;margin:0;align-self:flex-start;margin-top:1px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:15px;opacity:.48;transition:opacity .18s ease,color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease}
+.welcome .inspiration-change:hover{opacity:1;color:var(--mint);background:color-mix(in srgb,var(--mint) 9%,transparent);border-color:color-mix(in srgb,var(--mint) 18%,transparent);transform:rotate(35deg)}
+.welcome .inspiration-change:focus-visible{opacity:1;outline:2px solid var(--mint);outline-offset:2px}
