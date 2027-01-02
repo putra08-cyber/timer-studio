@@ -971,3 +971,10 @@ html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-ico
 .welcome .inspiration-line .inspiration-quote{display:block;width:100%;max-width:none;min-width:0;margin:0}
 .welcome .inspiration-line .inspiration-change{position:absolute;top:8px;right:8px;z-index:1;flex:none;align-self:auto;margin:0}
 @media (orientation:portrait){.welcome .inspiration-line{padding-right:44px}.welcome .inspiration-line .inspiration-change{top:7px;right:7px}}
+
+/* Dashboard statistic icons — larger, refined, and adaptive to theme/accent. */
+.stats .stat-label{align-items:center}
+.stats .stat-label .stat-icon{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 19%,var(--panel)),color-mix(in srgb,var(--mint) 9%,var(--panel)));border:1px solid color-mix(in srgb,var(--mint) 30%,var(--line));color:var(--mint);box-shadow:0 3px 10px color-mix(in srgb,var(--mint) 10%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 24%,transparent)}
+.stats .stat-label .stat-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stats .stat-label .stat-icon-rooms,.stats .stat-label .stat-icon-activities,.stats .stat-label .stat-icon-running,.stats .stat-label .stat-icon-connection{background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 19%,var(--panel)),color-mix(in srgb,var(--mint) 8%,var(--panel)));border-color:color-mix(in srgb,var(--mint) 30%,var(--line));color:var(--mint)}
+@media (max-width:520px){.stats .stat-label .stat-icon{flex-basis:34px;width:34px;height:34px;border-radius:10px}.stats .stat-label .stat-icon svg{width:19px;height:19px}}
