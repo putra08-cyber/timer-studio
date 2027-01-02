@@ -965,3 +965,9 @@ html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-ico
 .welcome .inspiration-change{flex:0 0 25px;width:25px;height:25px;min-width:25px;padding:0;margin:0;align-self:flex-start;margin-top:1px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:15px;opacity:.48;transition:opacity .18s ease,color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease}
 .welcome .inspiration-change:hover{opacity:1;color:var(--mint);background:color-mix(in srgb,var(--mint) 9%,transparent);border-color:color-mix(in srgb,var(--mint) 18%,transparent);transform:rotate(35deg)}
 .welcome .inspiration-change:focus-visible{opacity:1;outline:2px solid var(--mint);outline-offset:2px}
+
+/* Daily Inspiration: prevent the generic welcome paragraph width cap from moving the refresh control. */
+.welcome .inspiration-line{position:relative;display:block;padding-right:48px}
+.welcome .inspiration-line .inspiration-quote{display:block;width:100%;max-width:none;min-width:0;margin:0}
+.welcome .inspiration-line .inspiration-change{position:absolute;top:8px;right:8px;z-index:1;flex:none;align-self:auto;margin:0}
+@media (orientation:portrait){.welcome .inspiration-line{padding-right:44px}.welcome .inspiration-line .inspiration-change{top:7px;right:7px}}
