@@ -309,7 +309,6 @@ window.TS_LOCALES.id = Object.freeze({
   "settings.theme.dark": "Gelap",
   "settings.theme.light": "Terang",
   "settings.theme.system": "Mengikuti sistem",
-  "settings.theme.hint": "Tema diterapkan pada halaman Pengaturan dan Dashboard.",
   "settings.accent": "Warna aksen",
   "settings.accent.mint": "Mint (default)",
   "settings.accent.blue": "Biru",
