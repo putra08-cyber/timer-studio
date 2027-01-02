@@ -24,8 +24,6 @@ body[data-theme="light"]{color-scheme:light;--bg:#edf1f3;--panel:#f7f9f9;--panel
 #appearanceForm .toggle-row small{font-size:11px;line-height:1.6;margin-top:3px}
 #appearanceForm .toggle-row input{width:20px;height:20px;cursor:pointer;accent-color:var(--mint);flex:0 0 auto}
 #appearanceForm .actions{margin-top:24px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-#appearanceForm .primary{min-height:44px;padding:11px 20px;border-radius:12px;box-shadow:0 5px 18px color-mix(in srgb,var(--mint) 16%,transparent);transition:transform .18s,box-shadow .18s,filter .18s}
-#appearanceForm .primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px color-mix(in srgb,var(--mint) 24%,transparent);filter:brightness(1.04)}
 #appearanceForm .notice{padding:8px 0 0;color:var(--mint);font-weight:600}
 body[data-theme="light"] .panel{background:linear-gradient(145deg,#f7f9f9,#f0f4f4);box-shadow:0 8px 22px #1c293406}
 body[data-theme="light"] #appearanceForm .field:not(.full){background:linear-gradient(145deg,#f8faf9,#eef3f3);border-color:#d5dfe3}
@@ -36,11 +34,7 @@ body[data-theme="light"] #appearanceForm .toggle-row{background:linear-gradient(
 
 
 #profileForm .actions{margin-top:22px;display:flex;justify-content:flex-end}
-#profileForm .primary{min-height:44px;padding:11px 21px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 5px 18px color-mix(in srgb,var(--mint) 15%,transparent);transition:transform .18s,box-shadow .18s,filter .18s}
-#profileForm .primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px color-mix(in srgb,var(--mint) 23%,transparent);filter:brightness(1.04)}
-#profileForm .primary:disabled{cursor:default;opacity:.58;box-shadow:none;filter:none}#profileForm .primary:disabled:hover{transform:none;border-color:var(--mint);box-shadow:none;filter:none}
 /* Saved state uses the shared primary button palette. */
-#profileForm .primary.is-error{background:linear-gradient(135deg,#c94f67,#e66b7d);color:#fff}
 #profileForm .primary .save-icon{width:17px;height:17px;flex:0 0 auto}
 #profileForm .primary.is-saving .save-icon{animation:profileSaveSpin .8s linear infinite}
 @keyframes profileSaveSpin{to{transform:rotate(360deg)}}
@@ -51,8 +45,6 @@ body[data-theme="light"] #appearanceForm .toggle-row{background:linear-gradient(
 #profileForm .notice svg{width:16px;height:16px;flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){#profileForm .primary,#profileForm .notice{transition:none!important}#profileForm .primary.is-saving .save-icon{animation:none!important}}
 /* Shared save UX for appearance, timer preferences, and workspace */
-#appearanceForm .primary:disabled,#timerForm .primary:disabled,#workspaceForm .primary:disabled{cursor:default;opacity:.58;box-shadow:none;filter:none;transform:none}
-#appearanceForm .primary:disabled:hover,#timerForm .primary:disabled:hover,#workspaceForm .primary:disabled:hover{cursor:default;transform:none;border-color:var(--mint);box-shadow:none;filter:none}
 #appearanceForm .notice,#timerForm .notice,#workspaceForm .notice{min-height:22px;margin-top:12px;padding:10px 13px;border-radius:11px;font-size:12px;font-weight:600}
 #appearanceForm .notice.success,#timerForm .notice.success,#workspaceForm .notice.success{background:color-mix(in srgb,var(--mint) 9%,var(--panel2));border:1px solid color-mix(in srgb,var(--mint) 22%,var(--line));color:var(--mint)}
 #appearanceForm .notice.error,#timerForm .notice.error,#workspaceForm .notice.error{background:color-mix(in srgb,#ef6478 9%,var(--panel2));border:1px solid color-mix(in srgb,#ef6478 25%,var(--line));color:#ff9caa}
@@ -67,8 +59,6 @@ body[data-theme="light"] #appearanceForm .toggle-row{background:linear-gradient(
 #profileForm .field small,#timerForm .field small,#workspaceForm .field small{line-height:1.55;margin-top:1px}
 #profileForm input.readonly{opacity:.72;cursor:not-allowed}
 #profileForm .actions,#timerForm .actions,#workspaceForm .actions{margin-top:24px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-#profileForm .primary,#timerForm .primary,#workspaceForm .primary{min-height:44px;padding:11px 20px;border-radius:12px;box-shadow:0 5px 18px color-mix(in srgb,var(--mint) 16%,transparent);transition:transform .18s,box-shadow .18s,filter .18s}
-#profileForm .primary:hover:not(:disabled),#timerForm .primary:hover:not(:disabled),#workspaceForm .primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px color-mix(in srgb,var(--mint) 24%,transparent);filter:brightness(1.04)}
 #profileForm .toggle-row,#timerForm .toggle-row,#workspace .toggle-row{background:linear-gradient(105deg,var(--panel2),color-mix(in srgb,var(--panel2) 88%,var(--mint) 12%));padding:15px 17px;border-radius:14px;transition:border-color .18s,background .18s,transform .18s}
 #profileForm .toggle-row:hover,#timerForm .toggle-row:hover,#workspace .toggle-row:hover{border-color:color-mix(in srgb,var(--mint) 45%,var(--line));transform:translateY(-1px)}
 #profileForm .toggle-row strong,#timerForm .toggle-row strong,#workspace .toggle-row strong{font-size:13px;letter-spacing:-.1px}
@@ -309,7 +299,7 @@ body[data-theme="light"] .tabs button:not(.active):hover{
 </style><link rel="stylesheet" href="dashboard.css?v=settings-shared-design-20270102">
 <link rel="stylesheet" href="sidebar.css?v=refined-help-about-icons-20270102">
 <link rel="stylesheet" href="settings.css?v=live-accent-reactive-20270102">
-<link rel="stylesheet" href="footer.css?v=shared-footer-20270102"><link rel="stylesheet" href="button-system.css?v=shared-primary-buttons-20270102"></head><body><script>/* Apply cached theme before first paint on Settings to prevent dark/light flash. */try{const p=JSON.parse(localStorage.getItem("timerStudioAppearanceCache")||"null");const a=p?.accent||"mint";let t=p?.theme||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";const c=t==="light"?({mint:"#008a70",blue:"#2563eb",purple:"#7c3aed",amber:"#b45309"}):({mint:"#45e0bd",blue:"#60a5fa",purple:"#b7a0ff",amber:"#f2c879"});document.documentElement.dataset.theme=t;document.body.dataset.theme=t;document.body.style.setProperty("--mint",c[a]||c.mint);if(localStorage.getItem("timerStudioDashboardSidebarCollapsed")==="1")document.currentScript.parentElement.classList.add("sidebar-collapsed")}catch{}</script><div class="shell" id="appShell"><script>try{if(localStorage.getItem("timerStudioDashboardSidebarCollapsed")==="1")document.currentScript.parentElement.classList.add("sidebar-collapsed")}catch{}</script>
+<link rel="stylesheet" href="footer.css?v=shared-footer-20270102"><link rel="stylesheet" href="button-system.css?v=all-settings-primary-global-20270102"></head><body><script>/* Apply cached theme before first paint on Settings to prevent dark/light flash. */try{const p=JSON.parse(localStorage.getItem("timerStudioAppearanceCache")||"null");const a=p?.accent||"mint";let t=p?.theme||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";const c=t==="light"?({mint:"#008a70",blue:"#2563eb",purple:"#7c3aed",amber:"#b45309"}):({mint:"#45e0bd",blue:"#60a5fa",purple:"#b7a0ff",amber:"#f2c879"});document.documentElement.dataset.theme=t;document.body.dataset.theme=t;document.body.style.setProperty("--mint",c[a]||c.mint);if(localStorage.getItem("timerStudioDashboardSidebarCollapsed")==="1")document.currentScript.parentElement.classList.add("sidebar-collapsed")}catch{}</script><div class="shell" id="appShell"><script>try{if(localStorage.getItem("timerStudioDashboardSidebarCollapsed")==="1")document.currentScript.parentElement.classList.add("sidebar-collapsed")}catch{}</script>
 <script src="locales/id.js?v=theme-hint-removed-20270102"></script>
 <script src="locales/en.js?v=theme-hint-removed-20270102"></script>
 <script src="i18n.js?v=visitor-region-language-20270102"></script>
