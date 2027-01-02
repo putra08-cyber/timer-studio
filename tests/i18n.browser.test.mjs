@@ -24,7 +24,9 @@ try {
   assert.ok(serverReady, "Local HTTP server did not become ready within 20 seconds");
 
   browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage();
+  // Match the Indonesian first-visit expectation: production detects language from device timezone.
+  const context = await browser.newContext({ timezoneId: "Asia/Jakarta", locale: "id-ID" });
+  const page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
 
