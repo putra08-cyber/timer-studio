@@ -5,13 +5,38 @@
   const SUPPORTED = ["id", "en"];
   const dictionaries = global.TS_LOCALES || {};
   const cleanLanguage = value => SUPPORTED.includes(String(value || "").toLowerCase()) ? String(value).toLowerCase() : "id";
-  let language = "id";
+  function detectVisitorLanguage() {
+    // Static hosting has no trustworthy server-side country header.
+    // Use the visitor's device timezone as the primary country/region signal,
+    // then the browser's regional language as a fallback.
+    try {
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      const indonesiaTimezones = ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"];
+      if (indonesiaTimezones.includes(timezone)) return "id";
+      if (timezone) return "en";
+    } catch (_) {}
 
+    try {
+      const locales = Array.isArray(global.navigator?.languages) && global.navigator.languages.length
+        ? global.navigator.languages
+        : [global.navigator?.language || ""];
+      const hasIndonesianRegion = locales.some(locale => /^id(?:-|$)/i.test(String(locale)));
+      return hasIndonesianRegion ? "id" : "en";
+    } catch (_) {
+      return "en";
+    }
+  }
+
+  let language = detectVisitorLanguage();
+  let hasExplicitLanguage = false;
   try {
     const stored = global.localStorage.getItem(STORAGE_KEY);
-    language = cleanLanguage(stored);
+    if (stored !== null && stored !== "") {
+      language = cleanLanguage(stored);
+      hasExplicitLanguage = true;
+    }
   } catch (_) {
-    language = "id";
+    // If storage is unavailable, use automatic detection for this session.
   }
 
   function lookup(dictionary, key) {
@@ -80,6 +105,7 @@
 
   function setLanguage(value, options) {
     language = cleanLanguage(value);
+    hasExplicitLanguage = true;
     try {
       global.localStorage.setItem(STORAGE_KEY, language);
     } catch (_) {
@@ -97,7 +123,9 @@
     setLanguage,
     getLanguage: () => language,
     storageKey: STORAGE_KEY,
-    supportedLanguages: SUPPORTED.slice()
+    supportedLanguages: SUPPORTED.slice(),
+    isLanguageManuallySelected: () => hasExplicitLanguage,
+    detectVisitorLanguage
   });
 
   if (document.readyState === "loading") {
