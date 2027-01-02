@@ -18,7 +18,7 @@ html[data-theme="light"]{
   --ts-btn-secondary-fg:#263744;
   --ts-btn-focus:color-mix(in srgb,var(--mint,#008a70) 72%,#20313d);
 }
-body button,
+body button:not(.dots):not(.close-modal):not(.inspiration-change):not(.sidebar-toggle):not(.profile-menu):not(.ts-language-trigger):not(.ts-language-option):not(.auth-close):not(#clearSearch),
 body input[type="button"],
 body input[type="submit"],
 body input[type="reset"],
