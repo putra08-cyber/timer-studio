@@ -26,7 +26,5 @@
  };
  change.addEventListener("click",choose);
  window.addEventListener("timerstudio:languagechange",render);
- const history=readHistory();
- current=history.length?history[history.length-1]:0;
- if(!current)choose();else render();
+ choose();
 })();
