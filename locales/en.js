@@ -691,5 +691,7 @@ window.TS_LOCALES.en = Object.freeze({
   "home.brand.home": "Timer Studio home",
   "settings.msg.genericError": "Something went wrong.",
   "settings.msg.timerSaveFailed": "Failed to save: {message}",
-  "dash.msg.accessTokensMissing": "The database did not return the room access tokens."
+  "dash.msg.accessTokensMissing": "The database did not return the room access tokens.",
+  "common.footer.tagline": "Create. Customize. Control.",
+  "common.footer.copyright": "© 2026 Timer Studio"
 });
