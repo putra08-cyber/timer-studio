@@ -1,4 +1,4 @@
-/* Daily Inspiration — five-minute rotation with word-by-word reveal. */
+/* Daily Inspiration — welcome message, then five-minute inspiration rotation. */
 (()=>{
  const list=window.TIMER_STUDIO_INSPIRATIONS;
  const quote=document.getElementById("dailyInspirationQuote");
@@ -9,7 +9,7 @@
  const WORD_DELAY_MS=115;
  const lang=()=>window.TSI18n?.getLanguage?.()||document.documentElement.lang||"id";
  const readHistory=()=>{try{const v=JSON.parse(localStorage.getItem(historyKey)||"[]");return Array.isArray(v)?[...new Set(v.filter(n=>Number.isInteger(n)&&n>=1&&n<=500))]:[]}catch{return[]}};
- let current=0, animationTimers=[];
+ let current=0, animationTimers=[],welcomeTimer=null,rotationTimer=null,hasInspiration=false;
  const clearAnimation=()=>{animationTimers.forEach(window.clearTimeout);animationTimers=[]};
  const render=(animate=true)=>{
   clearAnimation();
@@ -57,8 +57,24 @@
   try{localStorage.setItem(historyKey,JSON.stringify(history))}catch{}
   render(true);
  };
- change.addEventListener("click",choose);
- window.addEventListener("timerstudio:languagechange",()=>render(true));
- choose();
- window.setInterval(choose,ROTATION_MS);
+ const startAfterWelcome=(message)=>{
+  if(welcomeTimer!==null)window.clearTimeout(welcomeTimer);
+  if(rotationTimer!==null)window.clearInterval(rotationTimer);
+  clearAnimation();
+  hasInspiration=false;
+  quote.textContent=String(message||"");
+  quote.lang=String(lang()).toLowerCase().startsWith("en")?"en":"id";
+  delete quote.dataset.quoteId;
+  quote.setAttribute("aria-label",quote.textContent);
+  welcomeTimer=window.setTimeout(()=>{
+   welcomeTimer=null;
+   hasInspiration=true;
+   choose();
+   rotationTimer=window.setInterval(choose,ROTATION_MS);
+  },3000);
+ };
+ change.addEventListener("click",()=>{if(hasInspiration)choose()});
+ window.addEventListener("timerstudio:dashboardwelcome",event=>startAfterWelcome(event.detail?.message));
+ window.addEventListener("timerstudio:languagechange",()=>{if(hasInspiration)render(true)});
+
 })();
