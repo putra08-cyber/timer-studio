@@ -34,8 +34,6 @@
 #appShell .toggle-row{padding:13px 15px;border-radius:12px;background:#141e29;transition:border-color .18s}
 #appShell .toggle-row:hover{border-color:color-mix(in srgb,var(--mint) 35%,var(--line));transform:none}
 #appShell .actions{margin-top:20px;padding-top:16px;border-top:1px solid #25313d}
-#appShell .primary{min-height:42px;padding:10px 16px;border-radius:10px;box-shadow:none}
-#appShell .primary:hover:not(:disabled){transform:none;box-shadow:none;filter:none}
 #appShell .notice{font-weight:600}
 body[data-theme="light"] #appShell .panel{background:#f7f9f9;border-color:#d5dfe3;box-shadow:0 2px 12px #1c293408}
 body[data-theme="light"] #appShell .tabs{background:#f7f9f9;border-color:#d5dfe3}
