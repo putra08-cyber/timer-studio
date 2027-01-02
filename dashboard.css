@@ -953,3 +953,6 @@ html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-ico
 .welcome .inspiration-quote.is-changing{opacity:0;transform:translateY(7px);filter:blur(2px)}
 @media(prefers-reduced-motion:reduce){.welcome .inspiration-quote,.welcome .inspiration-change{transition:none!important}.welcome .inspiration-quote.is-changing{transform:none;filter:none}}
 @media(orientation:portrait){.welcome .inspiration-line{width:100%;min-height:62px;padding:11px 12px;gap:10px}.welcome .inspiration-quote{font-size:14px}.welcome .inspiration-label{font-size:8px;letter-spacing:1.1px}}
+
+/* Keep the primary action visually separate from the Daily Inspiration panel. */
+@media (orientation:landscape){.welcome{align-items:flex-end}.welcome>.create-btn{align-self:flex-end;margin-bottom:2px}}
