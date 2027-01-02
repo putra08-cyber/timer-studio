@@ -211,3 +211,16 @@ body .activity-chips .activity-chip[aria-pressed="true"]{
   color:var(--ts-activity-active-fg)!important;
   border-color:var(--mint,#45e0bd)!important;
 }
+
+/* Normalize successful primary actions: feedback must not replace the shared theme/accent palette. */
+body button.primary.is-saved,
+body button.btn-primary.is-saved{
+  background:var(--ts-btn-primary-bg)!important;
+  color:var(--ts-btn-primary-fg)!important;
+  border-color:var(--ts-btn-primary-border)!important;
+  box-shadow:0 2px 5px color-mix(in srgb,var(--mint,#45e0bd) 16%,transparent),inset 0 1px 0 #ffffff38!important;
+}
+body button.primary.is-saved:hover:not(:disabled){
+  filter:brightness(1.07) saturate(1.04)!important;
+  transform:translateY(-1px)!important;
+}
