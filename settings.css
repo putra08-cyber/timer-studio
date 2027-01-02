@@ -1,0 +1,62 @@
+/* TIMER STUDIO SETTINGS — aligned with shared Dashboard design system.
+   dashboard.css supplies the common page shell, typography, spacing, colors and responsive behavior.
+   sidebar.css remains the single shared navigation implementation. */
+
+/* Keep settings form controls readable while inheriting the shared input treatment. */
+.settings-welcome{padding:30px 0 24px}
+.settings-welcome h1{font-size:clamp(25px,2.4vw,36px);letter-spacing:-1.3px;line-height:1.2;margin:7px 0}
+.settings-welcome p{margin:0;color:var(--muted);font-size:12px}
+.settings-welcome .eyebrow{font-size:9px;letter-spacing:1.8px;color:#8a9aaa}
+#appShell .main{min-width:0;padding:0 clamp(22px,3vw,44px);max-width:1800px;width:100%;margin:0 auto}
+#appShell .topbar{height:68px;display:flex;align-items:center;border-bottom:1px solid #202c38}
+#appShell .crumb{display:flex;gap:10px;align-items:center;margin:0;color:#8292a3;font-size:12px}
+#appShell .crumb b{color:#526273}
+#appShell .crumb strong{color:#e4edf5}
+#appShell input,#appShell select,#appShell textarea{text-align:left}
+#appShell .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#appShell .tabs{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+#appShell .tabs button{flex:0 0 auto;justify-content:center;white-space:nowrap;padding:10px 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:#a6b4c2;transition:background .18s,border-color .18s,color .18s}
+#appShell .tabs button.active{background:color-mix(in srgb,var(--mint) 16%,transparent);border-color:color-mix(in srgb,var(--mint) 24%,var(--line));color:var(--mint);font-weight:700}
+#appShell .tabs button:hover:not(.active){background:color-mix(in srgb,var(--mint) 6%,var(--panel2));border-color:color-mix(in srgb,var(--mint) 14%,var(--line))}
+#appShell .panel{position:relative;overflow:hidden;padding:clamp(16px,2.5vw,26px);background:linear-gradient(145deg,#141e29,#111923);border:1px solid #293746;border-radius:17px;box-shadow:none}
+#appShell .panel::before{display:none}
+#appShell .panel-head{align-items:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #25313d}
+#appShell .panel-head .ico{width:42px;height:42px;border:1px solid color-mix(in srgb,var(--mint) 20%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--mint) 10%,var(--panel2));color:var(--mint);box-shadow:none}
+#appShell .panel-head h2{font-size:17px;letter-spacing:-.4px}
+#appShell .panel-head p{font-size:11px;line-height:1.7}
+#appShell .fields{gap:13px}
+#appShell .field:not(.full){padding:14px 15px;border:1px solid #293746;border-radius:13px;background:#141e29;transition:border-color .18s}
+#appShell .field:not(.full):hover{border-color:color-mix(in srgb,var(--mint) 35%,#293746);box-shadow:none;transform:none}
+#appShell .field label{color:#c5d1dc;font-size:11px;font-weight:700;letter-spacing:0}
+#appShell .field label::before{display:none}
+#appShell input,#appShell select,#appShell textarea{min-height:42px;border-radius:10px;background:#0d151e;border:1px solid #2a3949;box-shadow:none}
+#appShell input:focus,#appShell select:focus,#appShell textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px #45e0bd18}
+#appShell .toggle-row{padding:13px 15px;border-radius:12px;background:#141e29;transition:border-color .18s}
+#appShell .toggle-row:hover{border-color:color-mix(in srgb,var(--mint) 35%,var(--line));transform:none}
+#appShell .actions{margin-top:20px;padding-top:16px;border-top:1px solid #25313d}
+#appShell .primary{min-height:42px;padding:10px 16px;border-radius:10px;box-shadow:none}
+#appShell .primary:hover:not(:disabled){transform:none;box-shadow:none;filter:none}
+#appShell .notice{font-weight:600}
+body[data-theme="light"] #appShell .panel{background:#f7f9f9;border-color:#d5dfe3;box-shadow:0 2px 12px #1c293408}
+body[data-theme="light"] #appShell .tabs{background:#f7f9f9;border-color:#d5dfe3}
+body[data-theme="light"] #appShell .tabs button{color:#586875}
+body[data-theme="light"] #appShell .tabs button.active{background:color-mix(in srgb,var(--mint) 12%,#edf1f3);color:color-mix(in srgb,var(--mint) 78%,#35424d)}
+body[data-theme="light"] #appShell .field:not(.full),body[data-theme="light"] #appShell .toggle-row{background:#f0f3f4;border-color:#d5dfe3}
+body[data-theme="light"] #appShell input,body[data-theme="light"] #appShell select,body[data-theme="light"] #appShell textarea{background:#f1f4f5;border-color:#d1dce0;color:#293541}
+body[data-theme="light"] #appShell .panel-head{border-bottom-color:#d5dfe3}
+@media(orientation:portrait){
+ #appShell .main{padding:0 16px}
+ #appShell .welcome{padding:22px 0 20px}
+ #appShell .layout{grid-template-columns:minmax(0,1fr)}
+ #appShell .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain}
+ #appShell .tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 11px}
+ #appShell .fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(orientation:portrait) and (max-width:560px){
+ #appShell .panel{padding:15px}
+ #appShell .field:not(.full){padding:13px}
+ #appShell .toggle-row{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #appShell .tabs button,#appShell .field,#appShell .toggle-row{transition:none!important}
+}
