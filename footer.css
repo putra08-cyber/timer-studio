@@ -1,0 +1,19 @@
+/* Shared TIMER STUDIO footer */
+.ts-app-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;margin:30px 0 0;padding:17px 0 4px;
+  border-top:1px solid color-mix(in srgb,var(--line,#344657) 82%,transparent);
+  color:var(--muted,#91a0b1);font-family:inherit;font-size:10px;line-height:1.5;
+}
+.ts-app-footer__brand{display:flex;align-items:center;gap:7px;min-width:0}
+.ts-app-footer__mark{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--mint,#45e0bd);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint,#45e0bd) 12%,transparent)}
+.ts-app-footer__copyright{white-space:nowrap;text-align:right}
+html[data-theme="light"] .ts-app-footer{border-top-color:#d5dfe3;color:#748391}
+@media(orientation:portrait){
+ .ts-app-footer{margin-top:24px;padding-top:14px;gap:10px;font-size:9px}
+}
+@media(max-width:480px){
+ .ts-app-footer{align-items:flex-start;flex-direction:column;gap:6px}
+ .ts-app-footer__copyright{text-align:left;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.ts-app-footer *{transition:none!important}}
