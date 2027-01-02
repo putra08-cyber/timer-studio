@@ -956,3 +956,6 @@ html[data-theme="light"] .shell.sidebar-collapsed .sidebar nav a.active .nav-ico
 
 /* Keep the primary action visually separate from the Daily Inspiration panel. */
 @media (orientation:landscape){.welcome{align-items:flex-end}.welcome>.create-btn{align-self:flex-end;margin-bottom:2px}}
+
+/* Daily Inspiration spans the full available Dashboard width; keep the create action on its own row. */
+@media (orientation:landscape){.welcome{display:flex;flex-direction:column;align-items:stretch;gap:12px}.welcome>div:first-child{width:100%;flex:0 0 auto}.welcome .inspiration-line{width:100%}.welcome>.create-btn{align-self:flex-end;margin:0}}
