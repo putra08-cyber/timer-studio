@@ -30,7 +30,7 @@
 #appShell .field label{color:#c5d1dc;font-size:11px;font-weight:700;letter-spacing:0}
 #appShell .field label::before{display:none}
 #appShell input,#appShell select,#appShell textarea{min-height:42px;border-radius:10px;background:#0d151e;border:1px solid #2a3949;box-shadow:none}
-#appShell input:focus,#appShell select:focus,#appShell textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px #45e0bd18}
+#appShell input:focus,#appShell select:focus,#appShell textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 18%,transparent)}
 #appShell .toggle-row{padding:13px 15px;border-radius:12px;background:#141e29;transition:border-color .18s}
 #appShell .toggle-row:hover{border-color:color-mix(in srgb,var(--mint) 35%,var(--line));transform:none}
 #appShell .actions{margin-top:20px;padding-top:16px;border-top:1px solid #25313d}
@@ -60,3 +60,10 @@ body[data-theme="light"] #appShell .panel-head{border-bottom-color:#d5dfe3}
 @media(prefers-reduced-motion:reduce){
  #appShell .tabs button,#appShell .field,#appShell .toggle-row{transition:none!important}
 }
+/* Live theme/accent tokens for all settings controls. */
+#appShell .tabs button.active{background:color-mix(in srgb,var(--mint) 15%,var(--panel2));border-color:color-mix(in srgb,var(--mint) 48%,var(--line));color:var(--mint)}
+#appShell .panel-head .ico{background:color-mix(in srgb,var(--mint) 12%,var(--panel2));border-color:color-mix(in srgb,var(--mint) 35%,var(--line));color:var(--mint)}
+#appShell .field:hover,#appShell .toggle-row:hover{border-color:color-mix(in srgb,var(--mint) 42%,var(--line))}
+#appShell input:focus,#appShell select:focus,#appShell textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 18%,transparent)}
+#appShell input[type="checkbox"],#appShell input[type="radio"]{accent-color:var(--mint)}
+body[data-theme="light"] #appShell .tabs button.active{background:color-mix(in srgb,var(--mint) 12%,#fff);border-color:color-mix(in srgb,var(--mint) 48%,#d5dfe3);color:color-mix(in srgb,var(--mint) 82%,#263746)}
