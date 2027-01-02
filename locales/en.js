@@ -309,7 +309,6 @@ window.TS_LOCALES.en = Object.freeze({
   "settings.theme.dark": "Dark",
   "settings.theme.light": "Light",
   "settings.theme.system": "Use system setting",
-  "settings.theme.hint": "The theme is applied to Settings and Dashboard.",
   "settings.accent": "Accent color",
   "settings.accent.mint": "Mint (default)",
   "settings.accent.blue": "Blue",
